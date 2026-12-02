@@ -211,9 +211,9 @@
       <article id="p7" class="pj">
         <div class="media">
 <pre class="code" aria-label="Commands to create a MySQL container in Docker and connect to it from Python"><span class="cm"># MySQL en un contenedor, publicado en el puerto 33060</span>
-<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-bd \
+<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-dbejem \
   -e MYSQL_ROOT_PASSWORD=****** mysql
-<span class="kw">docker exec</span> -it mysql-bd mysql -p
+<span class="kw">docker exec</span> -it mysql-dbejem mysql -p
 
 <span class="cm"># Python: alta con consulta parametrizada</span>
 query = <span class="s">"insert into almacen (nom_almacen, ubi_almacen,
@@ -495,7 +495,7 @@ conexion.<span class="kw">commit</span>()</pre>
       <div class="lab-info">
         <p>Final project for the Network Planning and Administration module (1st year of ASIR at Digitech FP), done in a pair with Marco Roblin. The company, “RoboticsMasters S.L.”, is made up: a fictional company based in Madrid with two floors, eight departments and about a hundred employees. It has nothing to do with the robot from the ASTI Robotics Challenge.</p>
         <h4>What we designed</h4>
-        <ul><li>Star topology: a Cisco 2811 router as the core, a 3560 multilayer switch as the backbone, a central distribution switch and one switch per department</li><li>One VLAN per department (10 to 80), VLAN 90 for the servers and voice VLAN 100 for IP telephony</li><li>Router-on-a-stick with 802.1Q subinterfaces: inter-VLAN routing, centralised DHCP and IP telephony service</li><li>DNS, HTTP and TFTP servers in the IT and Cybersecurity department</li><li>VLSM so no addresses are wasted: /27 for PCs, /28 for voice and /29 for servers</li><li>Remote management of every switch through the IP of its VLAN, with encrypted passwords</li><li>Floor plans of both floors showing where each department sits</li></ul>
+        <ul><li>Star topology: a Cisco 2811 router as the core, a 3560 multilayer switch as the backbone, a central distribution switch and one switch per department</li><li>One VLAN per department (10 to 80), VLAN 90 for the servers and voice VLAN 100 for IP telephony</li><li>Router-on-a-stick with 802.1Q subinterfaces: inter-VLAN routing, centralised DHCP and IP telephony service</li><li>DNS, HTTP and TFTP servers in the IT and Cybersecurity department</li><li>VLSM so no addresses are wasted: /27 for PCs, /28 for voice and /29 for servers</li><li>Remote management of every switch through the IP of its VLAN, with the <code>enable</code> password encrypted (<code>enable secret</code>)</li><li>Floor plans of both floors showing where each department sits</li></ul>
         <h4>Executive Management switch · excerpt</h4><pre class="code"><span class="kw">interface</span> Vlan60
  ip address 192.60.60.2 255.255.255.224
 <span class="kw">ip default-gateway</span> 192.60.60.1
@@ -543,35 +543,40 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B
     <header><span>Python + MySQL on Docker · 1st year of ASIR</span><button class="x" type="button" data-close>Close ✕</button></header>
     <div class="lab-dl">
       <div class="lab-big"><pre class="code" style="height:auto;max-height:70vh;border-radius:8px"><span class="cm"># 1. Contenedor MySQL a partir de la imagen oficial</span>
-<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-bd \
+<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-dbejem \
   -e MYSQL_ROOT_PASSWORD=****** mysql
-<span class="kw">docker exec</span> -it mysql-bd mysql -p
+<span class="kw">docker exec</span> -it mysql-dbejem mysql -p
 
 <span class="cm">-- 2. Base de datos y usuario propio</span>
 <span class="kw">CREATE DATABASE</span> bdex;
-<span class="kw">CREATE USER IF NOT EXISTS</span> <span class="s">'hugo'@'%'</span> <span class="kw">IDENTIFIED BY</span> <span class="s">'******'</span>;
-<span class="kw">GRANT ALL PRIVILEGES ON</span> bdex.* <span class="kw">TO</span> <span class="s">'hugo'@'%'</span>;
+<span class="kw">CREATE USER</span> <span class="s">'hugo'@'localhost'</span> <span class="kw">IDENTIFIED BY</span> <span class="s">'******'</span>;
+<span class="kw">GRANT ALL PRIVILEGES ON</span> *.* <span class="kw">TO</span> <span class="s">'hugo'@'localhost'</span> <span class="kw">WITH GRANT OPTION</span>;
+<span class="kw">FLUSH PRIVILEGES</span>;
 
 <span class="cm"># 3. Python se conecta al puerto publicado</span>
-config = {<span class="s">'host'</span>: <span class="s">'127.0.0.1'</span>, <span class="s">'port'</span>: 33060,
-          <span class="s">'user'</span>: <span class="s">'hugo'</span>, <span class="s">'database'</span>: <span class="s">'bdex'</span>, ...}
+config = {<span class="s">'user'</span>: <span class="s">'hugo'</span>, <span class="s">'password'</span>: <span class="s">'******'</span>,
+          <span class="s">'host'</span>: <span class="s">'127.0.0.1'</span>, <span class="s">'port'</span>: 33060, <span class="s">'database'</span>: <span class="s">'bdex'</span>}
 
-<span class="kw">def</span> insertarprod(denominacion, ubicacion, unidades, idalmacen):
-    conexion = mysql.connector.<span class="kw">connect</span>(**config)
-    cursor = conexion.cursor()
-    <span class="kw">try</span>:
-        cursor.<span class="kw">execute</span>(<span class="s">"insert into productos (den_producto, ubi_producto,"
-                       " uni_producto, id_almacen) values (%s,%s,%s,%s)"</span>,
-                       (denominacion, ubicacion, unidades, idalmacen))
-        conexion.<span class="kw">commit</span>()
-    <span class="kw">except</span> mysql.connector.Error <span class="kw">as</span> err:
-        print(f<span class="s">"Error: {err}"</span>)
-    <span class="kw">finally</span>:
-        cursor.close(); conexion.close()</pre></div>
+<span class="kw">def</span> conectar():
+  <span class="kw">return</span> mysql.connector.<span class="kw">connect</span>(**config)
+
+<span class="kw">def</span> insertar(nombre, ciudad):
+  conexion = conectar()
+  cursor = conexion.cursor()
+  <span class="kw">try</span>:
+    query = <span class="s">"insert into aeropuertos (nom_aeropuerto, ciu_aeropuerto) values (%s,%s)"</span>
+    cursor.<span class="kw">execute</span>(query, (nombre, ciudad))
+    conexion.<span class="kw">commit</span>()
+    print(f<span class="s">"Registro insertado con id: {cursor.lastrowid}"</span>)
+  <span class="kw">except</span> mysql.connector.Error <span class="kw">as</span> err:
+    print(f<span class="s">"Error: {err}"</span>)
+  <span class="kw">finally</span>:
+    cursor.close()
+    conexion.close()</pre></div>
       <div class="lab-info">
         <p>Databases and Programming project from the 1st year of ASIR. The database is not installed on the computer: it runs in a Docker container and the Python programs connect to it through the published port.</p>
         <h4>What I did</h4>
-        <ul><li>A MySQL container from the official image, with port 3306 published on port 33060 of the host</li><li>A database, its own user with permissions and tables linked by foreign keys (warehouses and products, airports, terminals, flights…)</li><li>A Python console program with a menu to add and look up warehouses and products</li><li>Parameterised queries with <code>%s</code>, which prevent SQL injection, and error handling with <code>try / except / finally</code></li><li>A Tkinter window that loads the records of a table into a scrollable view</li></ul>
+        <ul><li>A MySQL container from the official image, with port 3306 published on port 33060 of the host</li><li>A database, its own user with permissions and tables related to each other through their IDs (warehouses and products, airports, terminals, flights…)</li><li>A Python console program with a menu to add and look up warehouses and products</li><li>Parameterised queries with <code>%s</code>, which prevent SQL injection, and error handling with <code>try / except / finally</code></li><li>A Tkinter window that loads the records of a table into a scrollable view</li></ul>
         <h4>Research on Docker</h4>
         <ul><li>Differences between virtual machines and containers</li><li>Images, containers, Dockerfiles and registries such as Docker Hub</li><li>Volumes so data persists and can be shared between containers</li><li>Docker networks and Docker Compose for multi-container applications</li></ul>
       </div>

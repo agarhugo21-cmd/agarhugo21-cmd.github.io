@@ -210,9 +210,9 @@
       <article id="p7" class="pj">
         <div class="media">
 <pre class="code" aria-label="Comandos para crear un contenedor MySQL en Docker y conectarse desde Python"><span class="cm"># MySQL en un contenedor, publicado en el puerto 33060</span>
-<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-bd \
+<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-dbejem \
   -e MYSQL_ROOT_PASSWORD=****** mysql
-<span class="kw">docker exec</span> -it mysql-bd mysql -p
+<span class="kw">docker exec</span> -it mysql-dbejem mysql -p
 
 <span class="cm"># Python: alta con consulta parametrizada</span>
 query = <span class="s">"insert into almacen (nom_almacen, ubi_almacen,
@@ -494,7 +494,7 @@ conexion.<span class="kw">commit</span>()</pre>
       <div class="lab-info">
         <p>Trabajo final de la asignatura de Planificación y administración de redes (1.º de ASIR en Digitech FP), hecho en pareja con Marco Roblin. La empresa, «RoboticsMasters S.L.», es inventada: una empresa ficticia con sede en Madrid, dos plantas, ocho departamentos y unos cien empleados. No tiene relación con el proyecto del robot del ASTI Robotics Challenge.</p>
         <h4>Qué diseñamos</h4>
-        <ul><li>Topología en estrella: router Cisco 2811 como núcleo, switch multicapa 3560 como backbone, un switch central de distribución y un switch por departamento</li><li>Una VLAN por departamento (de la 10 a la 80), la VLAN 90 para los servidores y la VLAN 100 de voz para la telefonía IP</li><li>Router-on-a-stick con subinterfaces 802.1Q: enrutamiento entre VLAN, DHCP centralizado y servicio de telefonía IP</li><li>Servidores DNS, HTTP y TFTP en el departamento de Informática y Ciberseguridad</li><li>VLSM para no desperdiciar direcciones: /27 para los PC, /28 para la voz y /29 para los servidores</li><li>Gestión remota de cada switch por la IP de su VLAN y contraseñas cifradas</li><li>Planos de las dos plantas con la ubicación de cada departamento</li></ul>
+        <ul><li>Topología en estrella: router Cisco 2811 como núcleo, switch multicapa 3560 como backbone, un switch central de distribución y un switch por departamento</li><li>Una VLAN por departamento (de la 10 a la 80), la VLAN 90 para los servidores y la VLAN 100 de voz para la telefonía IP</li><li>Router-on-a-stick con subinterfaces 802.1Q: enrutamiento entre VLAN, DHCP centralizado y servicio de telefonía IP</li><li>Servidores DNS, HTTP y TFTP en el departamento de Informática y Ciberseguridad</li><li>VLSM para no desperdiciar direcciones: /27 para los PC, /28 para la voz y /29 para los servidores</li><li>Gestión remota de cada switch por la IP de su VLAN, con la contraseña de <code>enable</code> cifrada (<code>enable secret</code>)</li><li>Planos de las dos plantas con la ubicación de cada departamento</li></ul>
         <h4>Switch de Dirección General · fragmento</h4><pre class="code"><span class="kw">interface</span> Vlan60
  ip address 192.60.60.2 255.255.255.224
 <span class="kw">ip default-gateway</span> 192.60.60.1
@@ -542,35 +542,40 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B
     <header><span>Python + MySQL en Docker · 1.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
     <div class="lab-dl">
       <div class="lab-big"><pre class="code" style="height:auto;max-height:70vh;border-radius:8px"><span class="cm"># 1. Contenedor MySQL a partir de la imagen oficial</span>
-<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-bd \
+<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-dbejem \
   -e MYSQL_ROOT_PASSWORD=****** mysql
-<span class="kw">docker exec</span> -it mysql-bd mysql -p
+<span class="kw">docker exec</span> -it mysql-dbejem mysql -p
 
 <span class="cm">-- 2. Base de datos y usuario propio</span>
 <span class="kw">CREATE DATABASE</span> bdex;
-<span class="kw">CREATE USER IF NOT EXISTS</span> <span class="s">'hugo'@'%'</span> <span class="kw">IDENTIFIED BY</span> <span class="s">'******'</span>;
-<span class="kw">GRANT ALL PRIVILEGES ON</span> bdex.* <span class="kw">TO</span> <span class="s">'hugo'@'%'</span>;
+<span class="kw">CREATE USER</span> <span class="s">'hugo'@'localhost'</span> <span class="kw">IDENTIFIED BY</span> <span class="s">'******'</span>;
+<span class="kw">GRANT ALL PRIVILEGES ON</span> *.* <span class="kw">TO</span> <span class="s">'hugo'@'localhost'</span> <span class="kw">WITH GRANT OPTION</span>;
+<span class="kw">FLUSH PRIVILEGES</span>;
 
 <span class="cm"># 3. Python se conecta al puerto publicado</span>
-config = {<span class="s">'host'</span>: <span class="s">'127.0.0.1'</span>, <span class="s">'port'</span>: 33060,
-          <span class="s">'user'</span>: <span class="s">'hugo'</span>, <span class="s">'database'</span>: <span class="s">'bdex'</span>, ...}
+config = {<span class="s">'user'</span>: <span class="s">'hugo'</span>, <span class="s">'password'</span>: <span class="s">'******'</span>,
+          <span class="s">'host'</span>: <span class="s">'127.0.0.1'</span>, <span class="s">'port'</span>: 33060, <span class="s">'database'</span>: <span class="s">'bdex'</span>}
 
-<span class="kw">def</span> insertarprod(denominacion, ubicacion, unidades, idalmacen):
-    conexion = mysql.connector.<span class="kw">connect</span>(**config)
-    cursor = conexion.cursor()
-    <span class="kw">try</span>:
-        cursor.<span class="kw">execute</span>(<span class="s">"insert into productos (den_producto, ubi_producto,"
-                       " uni_producto, id_almacen) values (%s,%s,%s,%s)"</span>,
-                       (denominacion, ubicacion, unidades, idalmacen))
-        conexion.<span class="kw">commit</span>()
-    <span class="kw">except</span> mysql.connector.Error <span class="kw">as</span> err:
-        print(f<span class="s">"Error: {err}"</span>)
-    <span class="kw">finally</span>:
-        cursor.close(); conexion.close()</pre></div>
+<span class="kw">def</span> conectar():
+  <span class="kw">return</span> mysql.connector.<span class="kw">connect</span>(**config)
+
+<span class="kw">def</span> insertar(nombre, ciudad):
+  conexion = conectar()
+  cursor = conexion.cursor()
+  <span class="kw">try</span>:
+    query = <span class="s">"insert into aeropuertos (nom_aeropuerto, ciu_aeropuerto) values (%s,%s)"</span>
+    cursor.<span class="kw">execute</span>(query, (nombre, ciudad))
+    conexion.<span class="kw">commit</span>()
+    print(f<span class="s">"Registro insertado con id: {cursor.lastrowid}"</span>)
+  <span class="kw">except</span> mysql.connector.Error <span class="kw">as</span> err:
+    print(f<span class="s">"Error: {err}"</span>)
+  <span class="kw">finally</span>:
+    cursor.close()
+    conexion.close()</pre></div>
       <div class="lab-info">
         <p>Proyecto de Bases de datos y Programación de 1.º de ASIR. La base de datos no está instalada en el equipo: corre en un contenedor Docker y los programas en Python se conectan a ella por el puerto publicado.</p>
         <h4>Qué hice</h4>
-        <ul><li>Contenedor MySQL a partir de la imagen oficial, con el puerto 3306 publicado en el 33060 del equipo</li><li>Base de datos, usuario propio con permisos y tablas relacionadas con claves ajenas (almacenes y productos, aeropuertos, terminales, vuelos…)</li><li>Programa de consola en Python con menú para dar de alta almacenes y productos y consultarlos</li><li>Consultas parametrizadas con <code>%s</code>, que evitan la inyección SQL, y gestión de errores con <code>try / except / finally</code></li><li>Ventana con Tkinter que carga los registros de una tabla en una vista con scroll</li></ul>
+        <ul><li>Contenedor MySQL a partir de la imagen oficial, con el puerto 3306 publicado en el 33060 del equipo</li><li>Base de datos, usuario propio con permisos y tablas relacionadas entre sí por sus identificadores (almacenes y productos, aeropuertos, terminales, vuelos…)</li><li>Programa de consola en Python con menú para dar de alta almacenes y productos y consultarlos</li><li>Consultas parametrizadas con <code>%s</code>, que evitan la inyección SQL, y gestión de errores con <code>try / except / finally</code></li><li>Ventana con Tkinter que carga los registros de una tabla en una vista con scroll</li></ul>
         <h4>Investigación sobre Docker</h4>
         <ul><li>Diferencias entre máquinas virtuales y contenedores</li><li>Imágenes, contenedores, Dockerfile y registros como Docker Hub</li><li>Volúmenes para que los datos persistan y se compartan entre contenedores</li><li>Redes de Docker y Docker Compose para aplicaciones de varios contenedores</li></ul>
       </div>
