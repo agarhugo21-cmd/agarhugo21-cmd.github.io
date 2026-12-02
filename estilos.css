@@ -195,7 +195,7 @@ table.if td.area{color:var(--fg);font-family:var(--body);font-weight:500;font-si
 .trace-cmd b{color:var(--cyan);font-weight:400}
 
 /* certificaciones */
-.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
 .cert{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .cert .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#122233;color:var(--cyan)}
 .cert .ic svg{width:22px;height:22px}
