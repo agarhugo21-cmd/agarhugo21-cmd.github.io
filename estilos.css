@@ -545,3 +545,24 @@ table.if .ev a{color:var(--cyan)}
 .pg-ayuda .ay-card ul{color:var(--fg-2);font-size:18px}
 .pg-ayuda .ay-btn{min-height:60px;font-size:20px}
 .pg-ayuda .bot-cols ul{font-size:16px}
+
+/* ---------- cookies: aviso, panel y verificación bajo demanda ---------- */
+.ck-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:16px 18px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.ck-bar p{margin:0;flex:1 1 380px;font-size:14.5px;line-height:1.55;color:var(--fg-2)}
+.ck-bar .ck-t{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-right:6px}
+.ck-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ck-bar .btn,.ck-dlg .btn{padding:9px 16px;font-size:14px}
+.ck-dlg{width:min(560px,94vw)}
+.ck-body{padding:8px 18px 18px}
+.ck-row{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ck-row b{font-weight:600}
+.ck-row p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--fg-2)}
+.ck-on{flex:none;font:500 12px var(--mono);color:var(--up);padding-top:3px}
+.ck-sw{flex:none;appearance:none;width:42px;height:24px;margin:2px 0 0;border-radius:12px;background:var(--line-2);position:relative;cursor:pointer;transition:background .2s}
+.ck-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--fg);transition:transform .2s}
+.ck-sw:checked{background:var(--cyan)}.ck-sw:checked::after{transform:translateX(18px);background:#04121b}
+.ck-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;font-size:14px}
+.hc-gate{margin:4px 0 12px;padding:14px 16px;border:1px dashed var(--line-2);border-radius:8px;background:var(--panel)}
+.hc-gate p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:var(--fg-2)}
+.hc-gate .btn{padding:8px 14px;font-size:14px}
+@media (max-width:560px){.ck-bar{left:8px;right:8px;bottom:8px}.ck-acts{width:100%}.ck-acts .btn{flex:1;justify-content:center}}

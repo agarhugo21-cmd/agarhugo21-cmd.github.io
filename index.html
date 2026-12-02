@@ -31,10 +31,8 @@
 "sameAs":["https://www.linkedin.com/in/hugo-gonz%C3%A1lez-garc%C3%ADa-54010b175/","https://github.com/agarhugo21-cmd"]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/estilos.css?v=202611271309">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="/estilos.css?v=202612030100">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -163,7 +161,6 @@
         <label class="ay-ok"><input type="checkbox" name="acepto" required><span>He leído la <a href="/privacidad/">política de privacidad</a> y acepto que mis datos se usen solo para responder a mi mensaje. No se publicarán ni se compartirán con nadie.</span></label>
         <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-theme="dark" style="margin:4px 0 12px;min-height:78px"></div>
         <script>if(window.innerWidth<440)document.currentScript.previousElementSibling.setAttribute("data-size","compact");</script>
-        <script src="https://js.hcaptcha.com/1/api.js?hl=es" async defer></script>
         <button class="btn pri" type="submit">Enviar</button>
         <p class="ay-msg" id="ay-msg" aria-live="polite"></p>
       </form>
@@ -180,9 +177,10 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/privacidad/">Privacidad y aviso legal</a> · HUGO-R1 · todas las interfaces up</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/privacidad/">Privacidad y aviso legal</a> · <a href="/privacidad/#cookies" data-cookies>Cookies</a> · HUGO-R1 · todas las interfaces up</span></div></footer>
 
 <script src="/main.js?v=202611271304"></script>
+<script src="/cookies.js?v=202612030100"></script>
 <script>
 /* ---------- formulario de ayuda ---------- */
 (function(){
@@ -194,7 +192,7 @@
     if(!f.checkValidity()){msg.className='ay-msg err';msg.textContent='Rellena tu nombre, cómo contactarte y tu mensaje, y marca la casilla.';return;}
     if(f.botcheck.checked) return;
     var cap=(window.hcaptcha&&hcaptcha.getResponse())||'';
-    if(!cap){msg.className='ay-msg err';msg.textContent='Marca la casilla de verificación («Soy humano») antes de enviar.';return;}
+    if(!cap){msg.className='ay-msg err';msg.textContent=window.hcaptcha?'Marca la casilla de verificación («Soy humano») antes de enviar.':'Activa la verificación de hCaptcha (encima del botón Enviar) para poder enviar.';return;}
     var d={nombre:f.nombre.value.trim(),contacto:f.contacto.value.trim(),motivo:f.motivo.value,preferencia:f.preferencia.value,mensaje:f.mensaje.value.trim()};
     var texto='Nombre: '+d.nombre+'\nContacto: '+d.contacto+'\nMotivo: '+d.motivo+'\nPrefiere: '+d.preferencia+'\n\n'+d.mensaje;
     if(!W3F_KEY){
