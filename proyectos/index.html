@@ -105,16 +105,16 @@
 
       <article id="p4" class="pj">
         <div class="media">
-          <img src="/trabajos/roboticsmasters-topologia.webp" alt="Topología en estrella de la red de RoboticsMasters en Packet Tracer" loading="lazy" style="object-fit:contain;background:#9b9b9b">
+          <img src="/trabajos/red-empresarial-topologia.webp" alt="Topología en estrella de la red empresarial en Packet Tracer" loading="lazy" style="object-fit:contain;background:#9b9b9b">
           <span class="badge"><span class="led amber"></span>Trabajo final</span>
         </div>
         <div class="bd">
           <p class="if-line">Gi0/2 · <b>up/up</b> · redes · en pareja</p>
-          <h3>Red empresarial: RoboticsMasters S.L.</h3>
-          <p>Trabajo final de Planificación y administración de redes (1.º de ASIR), hecho con mi compañero Marco Roblin. Diseñamos en Packet Tracer la red de una empresa de robótica ficticia con dos plantas, ocho departamentos y unos cien empleados.</p>
+          <h3>Red empresarial en Packet Tracer</h3>
+          <p>Trabajo final de la asignatura de Planificación y administración de redes (1.º de ASIR), hecho con mi compañero Marco Roblin. Diseñamos la red completa de una empresa ficticia, «RoboticsMasters S.L.», con dos plantas, ocho departamentos y unos cien empleados. El nombre es inventado para el trabajo: no tiene relación con el robot del ASTI.</p>
           <div class="nums"><div><b>8</b><span>departamentos</span></div><div><b>10</b><span>VLAN</span></div><div><b>11</b><span>equipos de red</span></div></div>
           <div class="chips"><span>Packet Tracer</span><span>VLAN</span><span>Router-on-a-stick</span><span>DHCP</span><span>Telefonía IP</span><span>VLSM</span></div>
-          <div class="acts"><button class="btn pri" type="button" data-open="redes">Ver el diseño</button><a class="btn" href="/trabajos/hugo-gonzalez-trabajo-final-redes-roboticsmasters.pdf" target="_blank" rel="noopener">Memoria (PDF)</a></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="redes">Ver el diseño</button><a class="btn" href="/trabajos/hugo-gonzalez-trabajo-final-red-empresarial.pdf" target="_blank" rel="noopener">Memoria (PDF)</a></div>
         </div>
       </article>
 
@@ -465,13 +465,13 @@ conexion.<span class="kw">commit</span>()</pre>
 </pre>
   </div>
 </dialog>
-<dialog id="dlg-redes" aria-label="Red empresarial RoboticsMasters S.L.">
+<dialog id="dlg-redes" aria-label="Red empresarial en Packet Tracer">
   <div class="vw lab-vw">
-    <header><span>Red empresarial · RoboticsMasters S.L.</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <header><span>Red empresarial en Packet Tracer · trabajo de asignatura</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
     <div class="lab-dl">
-      <div class="lab-big"><img src="/trabajos/roboticsmasters-topologia.webp" alt="Topología completa de la red de RoboticsMasters en Packet Tracer" loading="lazy" style="width:100%;height:auto;border-radius:8px;background:#9b9b9b"><p class="k">1 router 2811 · 1 switch multicapa 3560 · 9 switches 2960 · 16 PCs · 8 teléfonos IP · 3 servidores</p></div>
+      <div class="lab-big"><img src="/trabajos/red-empresarial-topologia.webp" alt="Topología completa de la red empresarial en Packet Tracer" loading="lazy" style="width:100%;height:auto;border-radius:8px;background:#9b9b9b"><p class="k">1 router 2811 · 1 switch multicapa 3560 · 9 switches 2960 · 16 PCs · 8 teléfonos IP · 3 servidores</p></div>
       <div class="lab-info">
-        <p>Trabajo final de Planificación y administración de redes (1.º de ASIR), hecho en pareja con Marco Roblin. Una empresa de robótica ficticia con sede en Madrid: dos plantas, ocho departamentos y unos cien empleados.</p>
+        <p>Trabajo final de la asignatura de Planificación y administración de redes (1.º de ASIR), hecho en pareja con Marco Roblin. La empresa, «RoboticsMasters S.L.», es inventada: una empresa ficticia con sede en Madrid, dos plantas, ocho departamentos y unos cien empleados. No tiene relación con el proyecto del robot del ASTI Robotics Challenge.</p>
         <h4>Qué diseñamos</h4>
         <ul><li>Topología en estrella: router Cisco 2811 como núcleo, switch multicapa 3560 como backbone, un switch central de distribución y un switch por departamento</li><li>Una VLAN por departamento (de la 10 a la 80), la VLAN 90 para los servidores y la VLAN 100 de voz para la telefonía IP</li><li>Router-on-a-stick con subinterfaces 802.1Q: enrutamiento entre VLAN, DHCP centralizado y servicio de telefonía IP</li><li>Servidores DNS, HTTP y TFTP en el departamento de Informática y Ciberseguridad</li><li>VLSM para no desperdiciar direcciones: /27 para los PCs, /28 para la voz y /29 para los servidores</li><li>Gestión remota de cada switch por la IP de su VLAN y contraseñas cifradas</li><li>Planos de las dos plantas con la ubicación de cada departamento</li></ul>
         <h4>Switch de Dirección General · fragmento</h4><pre class="code"><span class="kw">interface</span> Vlan60
@@ -480,7 +480,7 @@ conexion.<span class="kw">commit</span>()</pre>
 <span class="kw">enable secret</span> 5 $1$mERr$...
 <span class="kw">line vty</span> 0 4
  login</pre>
-        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-trabajo-final-redes-roboticsmasters.pdf" target="_blank" rel="noopener">Ver la memoria (PDF, 16 págs.)</a></div>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-trabajo-final-red-empresarial.pdf" target="_blank" rel="noopener">Ver la memoria (PDF, 16 págs.)</a></div>
       </div>
     </div>
   </div>
@@ -794,7 +794,7 @@ config = {<span class="s">'host'</span>: <span class="s">'127.0.0.1'</span>, <sp
     </div>
   </div>
 </dialog>
-<script src="/main.js?v=202612030200"></script>
+<script src="/main.js?v=202612030300"></script>
 <script src="/vigenere.js?v=202612030100"></script>
 <script src="/cookies.js?v=202612030100"></script>
 <script>

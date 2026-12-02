@@ -15,7 +15,7 @@ tick();setInterval(tick,30000);
 
 /* ---------- habilidades (niveles tomados de su CV en Notion) ---------- */
 var IFS=[
-  ['Gi0/1','Redes',['Packet Tracer','Cisco IOS','RIP','OSPF','EIGRP','VLAN e inter-VLAN','TCP/IP','Subnetting'],'labs',[['Red empresarial RoboticsMasters','/proyectos/#p4'],['Laboratorios de Packet Tracer','/proyectos/#laboratorios']]],
+  ['Gi0/1','Redes',['Packet Tracer','Cisco IOS','RIP','OSPF','EIGRP','VLAN e inter-VLAN','TCP/IP','Subnetting'],'labs',[['Red empresarial en Packet Tracer','/proyectos/#p4'],['Laboratorios de Packet Tracer','/proyectos/#laboratorios']]],
   ['Gi0/2','Hardware',['Montaje de equipos','Mantenimiento'],'solida'],
   ['Gi0/3','Sistemas',['Windows Server','Active Directory','Linux','Usuarios y permisos'],'labs',[['Laboratorio de sistemas','/proyectos/#p5']]],
   ['Gi0/4','Servicios',['DHCP','DNS','Servidor web'],'labs',[['Laboratorio de sistemas','/proyectos/#p5']]],
@@ -140,7 +140,7 @@ var C={
   'show version':function(){out('Hugo González García, versión <span class="w">ASIR 2.º curso</span>\nuptime is <span class="a">'+uptime()+'</span>\nIdiomas: inglés B2 · Madrid · Carnet B\nEstado: <span class="g">disponible para prácticas</span>');},
   'show ip interface brief':function(){var s='<span class="d">Interface   Área              Status    Protocol</span>\n';
     IFS.forEach(function(r){s+=(r[0]+'      ').slice(0,12)+(r[1]+'                  ').slice(0,18)+'<span class="g">up        up</span>\n';});out(s.replace(/\n$/,''));},
-  proyectos:function(){out(['<span class="d">#  Proyecto                        Área</span>','1  Robotics Masters (finalista)    robótica','2  La Casa Antigua 1899            web','3  Triggers para una tienda        bases de datos','4  Red empresarial RoboticsMasters redes','5  Laboratorio de sistemas         sistemas','6  Laboratorios de Packet Tracer  redes · ciberseguridad','7  Seguridad y alta disponib.    ciberseguridad','8  Python + MySQL en Docker      bases de datos','','Escribe <span class="c">proyecto 1</span> para abrir uno.'].join('\n'));},
+  proyectos:function(){out(['<span class="d">#  Proyecto                        Área</span>','1  Robotics Masters (finalista)    robótica','2  La Casa Antigua 1899            web','3  Triggers para una tienda        bases de datos','4  Red empresarial (PT)          redes','5  Laboratorio de sistemas         sistemas','6  Laboratorios de Packet Tracer  redes · ciberseguridad','7  Seguridad y alta disponib.    ciberseguridad','8  Python + MySQL en Docker      bases de datos','','Escribe <span class="c">proyecto 1</span> para abrir uno.'].join('\n'));},
   traceroute:function(){var h=[['1','Bachillerato de Ciencias','2019-21'],['2','ASIR · Digitech FP','2025-27'],['3','Finalista ASTI Challenge','2026'],['4','Cisco Ciberseguridad','2026'],['5','AWS Skill Builder (IAM, S3)','2026']],i=0;
     out('traceroute to futuro.empresa.es, 30 hops max');
     (function nx(){if(i<h.length){out(' '+h[i][0]+'  '+(h[i][1]+'                          ').slice(0,28)+'<span class="a">'+h[i][2]+'</span>');i++;setTimeout(nx,reduce?0:220);}
