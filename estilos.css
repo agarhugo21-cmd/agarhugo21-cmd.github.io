@@ -579,3 +579,6 @@ table.if .ev a{color:var(--cyan)}
 .lab-big.vg .code{height:auto;min-height:3.2em;white-space:pre-wrap;word-break:break-all;border-radius:8px;border:1px solid var(--line);font-size:15px;color:var(--up)}
 .lab-info code{font:500 13px var(--mono);color:var(--fg)}
 @media (max-width:860px){.lab-dl{grid-template-columns:1fr}.lab-big{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* Fila «Descargar todos (ZIP)» + nota de versión: separación entre botón y texto */
+.labs-sec .wrap>.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
