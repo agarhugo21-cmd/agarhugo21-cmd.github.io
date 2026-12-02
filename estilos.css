@@ -494,7 +494,10 @@ table.if .ev a{color:var(--cyan)}
 .lab-info ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .lab-info .code{height:auto;max-height:300px;border-radius:8px;border:1px solid var(--line)}
 .lab-info .acts{display:flex;flex-wrap:wrap;gap:10px}
-@media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-dl{grid-template-columns:minmax(0,1fr)}.lab-big{border-right:0;border-bottom:1px solid var(--line)}}
+/* si un laboratorio queda solo en su fila, ocupa todo el ancho */
+.labs>.lab:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.labs>.lab:last-child:nth-child(3n+1) .lab-topo{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid var(--line);padding:22px}
+@media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.labs>.lab:last-child:nth-child(3n+1){grid-column:auto;display:flex}.labs>.lab:last-child:nth-child(3n+1) .lab-topo{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:10px}.labs>.lab:last-child:nth-child(odd){grid-column:1/-1}.lab-dl{grid-template-columns:minmax(0,1fr)}.lab-big{border-right:0;border-bottom:1px solid var(--line)}}
 @media (max-width:640px){.labs{grid-template-columns:minmax(0,1fr)}}
 
 /* niveles de habilidades */
