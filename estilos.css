@@ -582,3 +582,7 @@ table.if .ev a{color:var(--cyan)}
 
 /* Fila «Descargar todos (ZIP)» + nota de versión: separación entre botón y texto */
 .labs-sec .wrap>.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+
+/* Agradecimiento en la tarjeta de Robotics Masters */
+.pj p.thanks{font-size:14.5px;color:var(--fg-2);border-left:2px solid var(--amber);padding-left:12px;margin:0}
+.pj p.thanks a{color:var(--amber)}
