@@ -598,3 +598,15 @@ table.if .ev a{color:var(--cyan)}
 .lang-sw span.on{background:var(--panel);color:var(--fg)}
 .lang-sw:hover span:not(.on){color:var(--cyan)}
 .mnav-ctas .lang-sw.m{align-self:flex-start}
+
+/* ---------- ¿Hablamos?: tarjetas a la izquierda, formulario a la derecha ---------- */
+/* Las etiquetas de las tarjetas usan la clase .lab: se anulan los estilos de las tarjetas de laboratorio */
+.cc .lab{background:none;border:0;border-radius:0;overflow:visible;display:block;min-width:0;transition:none;padding:0}
+.cc .lab:hover{border-color:transparent}
+#contacto .contact{align-items:stretch}
+#contacto .cards{margin-top:8px}
+#contacto .ping{min-height:0;margin:22px 0 26px}
+#contacto .c-form{display:flex;flex-direction:column}
+#contacto .c-form .ay-form{margin-top:0;flex:1;align-content:start}
+@media (max-width:980px){#contacto .c-form .ay-form{flex:none}}
+#contacto .contact h2{font-size:clamp(40px,6vw,72px)}
