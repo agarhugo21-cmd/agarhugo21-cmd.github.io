@@ -23,7 +23,8 @@ var IFS=[
   ['Gi0/6','Bases de datos',['MySQL','Oracle','MySQL Workbench','Triggers'],'labs',[['Triggers para una tienda','/proyectos/#p3']]],
   ['Gi0/7','Desarrollo',['HTML','CSS','JavaScript','Python','Arduino'],'labs',[['La Casa Antigua 1899','/proyectos/#p2'],['Robotics Masters','/proyectos/#p1'],['Bots de Discord y Telegram (servicio gratuito)','/ayuda/#bots']]],
   ['Gi0/8','Ciberseguridad',['VPN IPsec','Cisco ASA','RADIUS / AAA','Port security'],'labs',[['Laboratorios de ciberseguridad','/proyectos/#laboratorios']]],
-  ['Gi0/9','Idiomas',['Inglés B2'],'b2']
+  ['Gi0/9','Cloud',['AWS','IAM','Amazon S3','Consola de AWS'],'aprendiendo',[['Laboratorios de AWS Skill Builder','/trayectoria/']]],
+  ['Gi0/10','Idiomas',['Inglés B2'],'b2']
 ];
 var tb=$('#if-body');
 if(!tb.children.length)IFS.forEach(function(r){var tr=document.createElement('tr');var LV={solida:['Base sólida','ok'],labs:['En prácticas y labs','lab'],aprendiendo:['Aprendiendo','new'],b2:['Nivel B2','ok']};var lv=LV[r[3]]||[r[3],'lab'];
@@ -140,11 +141,11 @@ var C={
   'show ip interface brief':function(){var s='<span class="d">Interface   Área              Status    Protocol</span>\n';
     IFS.forEach(function(r){s+=(r[0]+'      ').slice(0,12)+(r[1]+'                  ').slice(0,18)+'<span class="g">up        up</span>\n';});out(s.replace(/\n$/,''));},
   proyectos:function(){out(['<span class="d">#  Proyecto                        Área</span>','1  Robotics Masters (finalista)    robótica','2  La Casa Antigua 1899            web','3  Triggers para una tienda        bases de datos','4  Proyecto final de redes         redes','5  Laboratorio de sistemas         sistemas','6  Laboratorios de Packet Tracer  redes · ciberseguridad','','Escribe <span class="c">proyecto 1</span> para abrir uno.'].join('\n'));},
-  traceroute:function(){var h=[['1','Bachillerato de Ciencias','2019-21'],['2','ASIR · Digitech FP','2025-27'],['3','Finalista ASTI Challenge','2026'],['4','Cisco Ciberseguridad','2026']],i=0;
+  traceroute:function(){var h=[['1','Bachillerato de Ciencias','2019-21'],['2','ASIR · Digitech FP','2025-27'],['3','Finalista ASTI Challenge','2026'],['4','Cisco Ciberseguridad','2026'],['5','AWS Skill Builder (IAM, S3)','2026']],i=0;
     out('traceroute to futuro.empresa.es, 30 hops max');
     (function nx(){if(i<h.length){out(' '+h[i][0]+'  '+(h[i][1]+'                          ').slice(0,28)+'<span class="a">'+h[i][2]+'</span>');i++;setTimeout(nx,reduce?0:220);}
-      else out(' 5  <span class="a">* * *</span>  Request timed out. ¿Tu empresa? → <span class="c">contacto</span>');})();},
-  certificaciones:function(){out('<span class="g">✓</span> Finalista ASTI Robotics Challenge (10.ª edición, 2026)\n<span class="g">✓</span> Introducción a la Ciberseguridad · Cisco Networking Academy  <a href="https://www.credly.com/badges/9e4b54c9-1e8d-414b-a5e9-50c37e8c5df9" target="_blank" rel="noopener">[verificar]</a>\n<span class="a">…</span> Fundamentos de Ciberseguridad · Cisco Networking Academy · en curso\n<span class="a">…</span> Grado Superior en ASIR · en curso (2027)');},
+      else out(' 6  <span class="a">* * *</span>  Request timed out. ¿Tu empresa? → <span class="c">contacto</span>');})();},
+  certificaciones:function(){out('<span class="g">✓</span> Finalista ASTI Robotics Challenge (10.ª edición, 2026)\n<span class="g">✓</span> Introducción a la Ciberseguridad · Cisco Networking Academy  <a href="https://www.credly.com/badges/9e4b54c9-1e8d-414b-a5e9-50c37e8c5df9" target="_blank" rel="noopener">[verificar]</a>\n<span class="a">…</span> Fundamentos de Ciberseguridad · Cisco Networking Academy · en curso\n<span class="g">✓</span> Introduction to AWS IAM · AWS Skill Builder (100/100)\n<span class="g">✓</span> Introduction to Amazon S3 · AWS Skill Builder (100/100)\n<span class="a">…</span> Grado Superior en ASIR · en curso (2027)');},
   contacto:function(){out('Email     <span class="w">agarhugo21@gmail.com</span>\nTeléfono  <span class="w">+34 620 591 880</span>\nLinkedIn  <a href="https://www.linkedin.com/in/hugo-gonz%C3%A1lez-garc%C3%ADa-54010b175/" target="_blank" rel="noopener">Hugo González García</a>\nGitHub    <a href="https://github.com/agarhugo21-cmd" target="_blank" rel="noopener">agarhugo21-cmd</a>');},
   'ping hugo':function(){out('Sending 5, 100-byte ICMP Echos to hugo, timeout is 2 seconds:');var r=document.createElement('div');r.className='ln g';scr.appendChild(r);var n=0;
     var iv=setInterval(function(){r.textContent+='!';n++;scr.scrollTop=scr.scrollHeight;if(n===5){clearInterval(iv);out('Success rate is <span class="g">100 percent (5/5)</span>. Hugo está disponible.');}},reduce?0:200);},
