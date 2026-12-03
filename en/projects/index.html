@@ -36,7 +36,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612030430">
+<link rel="stylesheet" href="/estilos.css?v=202612030500">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -649,6 +649,9 @@ cp .env.example .env
 <span class="kw">line vty</span> 0 4
  login local
  transport input ssh</pre>
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>Console and VTY lines: <code>12345678</code></li><li>Privileged mode (enable): <code>12345678</code></li><li>SSH · local user: <code>admin</code> / <code>cisco</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-ospf-vlan-ssh-acl.pkt" download>Download .pkt</a></div>
       </div>
     </div>
@@ -677,6 +680,9 @@ cp .env.example .env
 <span class="kw">ipv6 access-list</span> ADMIN-SSH6
  permit ipv6 2001:DB8:ACAD:30::/64 any
  permit ipv6 2001:DB8:ACAD:60::/64 any</pre>
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>Local user: <code>admin</code></li><li>Console, VTY, enable and SSH: <code>12345678</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-dual-stack-ipv4-ipv6.pkt" download>Download .pkt</a></div>
       </div>
     </div>
@@ -705,6 +711,9 @@ cp .env.example .env
 <span class="kw">line vty</span> 0 4
  access-class SSH_ADMIN in
  ipv6 access-class SSH_ADMIN6 in</pre>
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>Local user: <code>admin</code></li><li>Console, VTY, enable and SSH: <code>12345678</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-vlsm.pkt" download>Download .pkt</a><a class="btn" href="/labs/hugo-gonzalez-vlsm-calculo.pdf" download>VLSM calculation (PDF)</a></div>
       </div>
     </div>
@@ -740,6 +749,9 @@ cp .env.example .env
  deny udp 192.168.8.0 0.0.0.63 192.168.8.224 0.0.0.15 eq snmp
  deny udp 192.168.8.0 0.0.0.63 192.168.8.224 0.0.0.15 eq tftp
  permit ip any any</pre>
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>Local user: <code>admin</code></li><li>Console, VTY, enable and SSH: <code>0123456789</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-simulacro-redes-1.pkt" download>Download .pkt</a><a class="btn" href="/labs/hugo-gonzalez-simulacro-redes-1-vlsm.pdf" download>VLSM calculation (PDF)</a></div>
       </div>
     </div>
@@ -770,6 +782,9 @@ cp .env.example .env
  match address 101
 <span class="kw">access-list</span> 101 permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
 <span class="kw">ip route</span> 192.168.10.0 255.255.255.0 50.0.0.1</pre>
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>The routers have no password: you go straight into the configuration</li><li>IPsec pre-shared key Router0–Router1: <code>nombre1_p10</code></li><li>IPsec pre-shared key Router1–Router2: <code>nombre1_p20</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-reparar-vpn-ipsec.pkt" download>Download .pkt</a></div>
       </div>
     </div>
@@ -785,6 +800,9 @@ cp .env.example .env
         <h4>What I configured</h4>
         <ul><li>WPA2-Enterprise Wi-Fi networks authenticated against a RADIUS (AAA) server</li><li>Separate users on the AAA server for each site</li><li>IoT registration server: doors, garage, windows, webcam and RFID reader</li><li>Static routing between the two sites</li></ul>
         
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>Wi-Fi: SSID <code>juegos</code> (site 1) and <code>rrhh</code> (site 2), WPA2 password <code>123456789</code></li><li>AAA server (RADIUS): user <code>cisco</code> / <code>cisco</code></li><li>Wireless router (administration): <code>admin</code> / <code>admin</code></li><li>IoT devices and server: user <code>remigia</code> / <code>1234</code>, gateway <code>HomeGateway</code> / <code>1234</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-wifi-aaa-iot.pkt" download>Download .pkt</a></div>
       </div>
     </div>
@@ -820,6 +838,9 @@ cp .env.example .env
  switchport mode access
  switchport port-security
  switchport port-security mac-address sticky</pre>
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>Routers and ASA firewall with no password: you go straight in</li><li>IPsec pre-shared key Administration–Technicians: <code>nombre1_p30</code></li><li>ASA WebVPN users: <code>claudio</code> and <code>claudia</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-simulacro-ciberseguridad.pkt" download>Download .pkt</a></div>
       </div>
     </div>
@@ -855,6 +876,9 @@ cp .env.example .env
 <span class="kw">tunnel-group</span> Vhugo type remote-access
 <span class="kw">tunnel-group</span> Vhugo general-attributes
  default-group-policy Ghugo</pre>
+        <h4>Access credentials</h4>
+        <p class="k">To open the lab you only need Cisco Packet Tracer; these credentials are for logging in to the devices to see their configuration. They are lab passwords.</p>
+        <ul class="creds"><li>Routers and ASA firewall with no password: you go straight in</li><li>IPsec pre-shared key EMPRESA–CLIENTES: <code>VARIABLE1</code></li><li>WebVPN users and their site: <code>hugo</code> (arte.es), <code>carol</code> (camisas.es), <code>samuel</code> (pisos.es), <code>soledad</code> (pintura.es)</li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-reparar-red-asa-vpn.pkt" download>Download .pkt (solved)</a><a class="btn" href="/labs/reparar-red-asa-vpn-enunciado.pkt" download>Original exercise with errors (.pkt)</a></div>
       </div>
     </div>

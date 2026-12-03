@@ -618,3 +618,8 @@ table.if .ev a{color:var(--cyan)}
   table.if tr{grid-template-columns:auto minmax(0,1fr)}
   table.if td:nth-child(4){grid-column:1 / -1;grid-row:3}
 }
+
+/* ---------- credenciales de acceso en las fichas de laboratorio ---------- */
+ul.creds{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+ul.creds li{font-size:14.5px}
+ul.creds code{font:500 13px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--cyan)}

@@ -35,7 +35,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612030430">
+<link rel="stylesheet" href="/estilos.css?v=202612030500">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -648,6 +648,9 @@ cp .env.example .env
 <span class="kw">line vty</span> 0 4
  login local
  transport input ssh</pre>
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Consola y líneas VTY: <code>12345678</code></li><li>Modo privilegiado (enable): <code>12345678</code></li><li>SSH · usuario local: <code>admin</code> / <code>cisco</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-ospf-vlan-ssh-acl.pkt" download>Descargar .pkt</a></div>
       </div>
     </div>
@@ -676,6 +679,9 @@ cp .env.example .env
 <span class="kw">ipv6 access-list</span> ADMIN-SSH6
  permit ipv6 2001:DB8:ACAD:30::/64 any
  permit ipv6 2001:DB8:ACAD:60::/64 any</pre>
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Usuario local: <code>admin</code></li><li>Consola, VTY, enable y SSH: <code>12345678</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-dual-stack-ipv4-ipv6.pkt" download>Descargar .pkt</a></div>
       </div>
     </div>
@@ -704,6 +710,9 @@ cp .env.example .env
 <span class="kw">line vty</span> 0 4
  access-class SSH_ADMIN in
  ipv6 access-class SSH_ADMIN6 in</pre>
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Usuario local: <code>admin</code></li><li>Consola, VTY, enable y SSH: <code>12345678</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-vlsm.pkt" download>Descargar .pkt</a><a class="btn" href="/labs/hugo-gonzalez-vlsm-calculo.pdf" download>Cálculo VLSM (PDF)</a></div>
       </div>
     </div>
@@ -739,6 +748,9 @@ cp .env.example .env
  deny udp 192.168.8.0 0.0.0.63 192.168.8.224 0.0.0.15 eq snmp
  deny udp 192.168.8.0 0.0.0.63 192.168.8.224 0.0.0.15 eq tftp
  permit ip any any</pre>
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Usuario local: <code>admin</code></li><li>Consola, VTY, enable y SSH: <code>0123456789</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-simulacro-redes-1.pkt" download>Descargar .pkt</a><a class="btn" href="/labs/hugo-gonzalez-simulacro-redes-1-vlsm.pdf" download>Cálculo VLSM (PDF)</a></div>
       </div>
     </div>
@@ -769,6 +781,9 @@ cp .env.example .env
  match address 101
 <span class="kw">access-list</span> 101 permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
 <span class="kw">ip route</span> 192.168.10.0 255.255.255.0 50.0.0.1</pre>
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Los routers no tienen contraseña: entras directo a la configuración</li><li>Clave precompartida IPsec Router0–Router1: <code>nombre1_p10</code></li><li>Clave precompartida IPsec Router1–Router2: <code>nombre1_p20</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-reparar-vpn-ipsec.pkt" download>Descargar .pkt</a></div>
       </div>
     </div>
@@ -784,6 +799,9 @@ cp .env.example .env
         <h4>Qué configuré</h4>
         <ul><li>Redes wifi WPA2-Enterprise autenticadas contra un servidor RADIUS (AAA)</li><li>Usuarios propios en el servidor AAA para cada sede</li><li>Servidor de registro IoT: puertas, garaje, ventanas, webcam y lector RFID</li><li>Enrutamiento estático entre las dos sedes</li></ul>
         
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Wi-Fi: SSID <code>juegos</code> (sede 1) y <code>rrhh</code> (sede 2), contraseña WPA2 <code>123456789</code></li><li>Servidor AAA (RADIUS): usuario <code>cisco</code> / <code>cisco</code></li><li>Router inalámbrico (administración): <code>admin</code> / <code>admin</code></li><li>Dispositivos y servidor IoT: usuario <code>remigia</code> / <code>1234</code>, pasarela <code>HomeGateway</code> / <code>1234</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-wifi-aaa-iot.pkt" download>Descargar .pkt</a></div>
       </div>
     </div>
@@ -819,6 +837,9 @@ cp .env.example .env
  switchport mode access
  switchport port-security
  switchport port-security mac-address sticky</pre>
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Routers y cortafuegos ASA sin contraseña: entras directo</li><li>Clave precompartida IPsec Administración–Técnicos: <code>nombre1_p30</code></li><li>Usuarios de la WebVPN del ASA: <code>claudio</code> y <code>claudia</code></li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-simulacro-ciberseguridad.pkt" download>Descargar .pkt</a></div>
       </div>
     </div>
@@ -854,6 +875,9 @@ cp .env.example .env
 <span class="kw">tunnel-group</span> Vhugo type remote-access
 <span class="kw">tunnel-group</span> Vhugo general-attributes
  default-group-policy Ghugo</pre>
+        <h4>Credenciales de acceso</h4>
+        <p class="k">Para abrir la práctica solo necesitas Cisco Packet Tracer; estas credenciales sirven para entrar a los equipos y ver su configuración. Son contraseñas de laboratorio.</p>
+        <ul class="creds"><li>Routers y cortafuegos ASA sin contraseña: entras directo</li><li>Clave precompartida IPsec EMPRESA–CLIENTES: <code>VARIABLE1</code></li><li>Usuarios de la WebVPN y su web: <code>hugo</code> (arte.es), <code>carol</code> (camisas.es), <code>samuel</code> (pisos.es), <code>soledad</code> (pintura.es)</li></ul>
         <div class="acts"><a class="btn pri" href="/labs/hugo-gonzalez-reparar-red-asa-vpn.pkt" download>Descargar .pkt (resuelto)</a><a class="btn" href="/labs/reparar-red-asa-vpn-enunciado.pkt" download>Enunciado con errores (.pkt)</a></div>
       </div>
     </div>
