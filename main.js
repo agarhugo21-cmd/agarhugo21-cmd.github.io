@@ -133,6 +133,11 @@ var C={
     '  <span class="c">proyecto &lt;n&gt;</span>             abre un proyecto (1-8)',
     '  <span class="c">cv</span>                       descarga mi CV (PDF)',
     '  <span class="c">traceroute</span>               mi trayectoria',
+    '  <span class="c">show interfaces</span>          mis habilidades con su evidencia',
+    '  <span class="c">show inventory</span>           proyectos, laboratorios y CV',
+    '  <span class="c">subnet &lt;ip/prefijo&gt;</span>     calcula una subred',
+    '  <span class="c">history</span>                  comandos que has escrito',
+    '  <span class="c">help &lt;comando&gt;</span>           ayuda de un comando',
     '  <span class="c">certificaciones</span>          cursos y logros',
     '  <span class="c">contacto</span>                 cómo escribirme',
     '  <span class="c">ping hugo</span>                ¿estoy disponible?',
@@ -163,17 +168,35 @@ var C={
 };
 C['sobre-mi']=function(){go('sobre-mi','sobre mí');};C.about=C['sobre-mi'];C.skills=C['show ip interface brief'];C.habilidades=C.skills;
 C.trayectoria=C.traceroute;C.cv=C['cat cv.txt'];C.cv=function(){out('Descargando CV… <a href="/CV-Hugo-Gonzalez-Garcia.pdf" download>CV-Hugo-Gonzalez-Garcia.pdf</a>');location.href='/CV-Hugo-Gonzalez-Garcia.pdf';};C['show projects']=C.proyectos;C['show skills']=C['show ip interface brief'];C['show contact']=C.contacto;C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
+/* ---------- comandos añadidos: interfaces, inventario, subredes, historial y ayuda ---------- */
+function pad(s,n){s=String(s);while(s.length<n)s+=' ';return s;}
+var LVL={labs:'En prácticas y labs',solida:'Base sólida',aprendiendo:'Aprendiendo',b2:'Nivel B2'};
+C['show interfaces']=function(){var s='';IFS.forEach(function(r){
+  s+='<span class="w">'+r[0]+'</span> <span class="g">is up, line protocol is up</span>\n  Área: '+esc(r[1])+'\n  Conocimientos: '+r[2].map(esc).join(', ')+'\n  Nivel: '+(LVL[r[3]]||r[3])+'\n';
+  s+='  Lo demuestro en: '+(r[4]?r[4].map(function(e){return '<a href="'+e[1]+'">'+esc(e[0])+'</a>';}).join(' · '):'<span class="d">sin proyecto publicado todavía</span>')+'\n\n';});
+  out(s.replace(/\n+$/,''));};
+C['show inventory']=function(){out('<span class="d">'+pad('#',3)+pad('NAME',34)+'DESCR</span>'+'\n'+pad('1',3)+pad('Robotics Masters',34)+'<span class="d">robot finalista del ASTI 2026 · Arduino y Python</span>'+'\n'+pad('2',3)+pad('La Casa Antigua 1899',34)+'<span class="d">web de un restaurante ficticio</span>'+'\n'+pad('3',3)+pad('Triggers para una tienda',34)+'<span class="d">MySQL · 10 triggers</span>'+'\n'+pad('4',3)+pad('Red empresarial',34)+'<span class="d">Packet Tracer · 8 departamentos y 10 VLAN</span>'+'\n'+pad('5',3)+pad('Laboratorio de sistemas',34)+'<span class="d">Windows Server, AD y altas con PowerShell</span>'+'\n'+pad('6',3)+pad('ReservaHoteles',34)+'<span class="d">aplicación de reservas en Docker</span>'+'\n'+pad('7',3)+pad('Laboratorios de Packet Tracer',34)+'<span class="d">8 laboratorios con su archivo .pkt</span>'+'\n'+pad('8',3)+pad('Seguridad y alta disponibilidad',34)+'<span class="d">6 trabajos: Nmap, malware, PKI, criptografía</span>'+'\n\nCV en PDF: <a href="/CV-Hugo-Gonzalez-Garcia.pdf" download>español</a> · <a href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>inglés</a>\nAbre cualquiera con <span class="c">proyecto &lt;n&gt;</span>.');};
+C.history=function(){if(!hist.length){out('<span class="d">Todavía no has escrito ningún comando.</span>');return;}out(hist.map(function(h,i){return pad(i+1,4)+esc(h);}).join('\n'));};
+C.subnet=function(arg){if(!arg){out('<span class="r">Uso:</span> subnet 192.168.10.0/26  o  subnet 192.168.10.0 255.255.255.192');return;}
+  if(!window.Subred){out('<span class="d">Más detalle en la <a href="/herramientas/">calculadora de subredes</a>.</span>');return;}
+  try{var r=window.Subred.calc(arg);
+    out(pad('Red',11)+'<span class="w">'+r.network+'/'+r.prefix+'</span>\n'+pad('Broadcast',11)+r.broadcast+'\n'+pad('Hosts',11)+r.first+' – '+r.last+'  <span class="d">('+r.hosts+' útiles)</span>\n'+pad('Máscara',11)+r.mask+'\n'+pad('Wildcard',11)+r.wildcard+'\n<span class="d">Más detalle en la <a href="/herramientas/">calculadora de subredes</a>.</span>');
+  }catch(e){out('<span class="r">% '+esc(e.message)+'</span>');}};
+var HELP={"whoami": "Muestra quién soy en dos líneas.", "show version": "Ficha rápida: estudios, idiomas y disponibilidad.", "show ip interface brief": "Mis áreas de conocimiento en formato de tabla de interfaces.", "show interfaces": "Cada área con sus tecnologías, su nivel y dónde lo demuestro.", "show inventory": "Proyectos, laboratorios y CV.", "proyectos": "Lista numerada de proyectos. Ábrelos con proyecto <n>.", "cv": "Descarga mi CV en PDF.", "subnet": "Calcula red, broadcast, hosts, máscara y wildcard. Ejemplo: subnet 10.0.0.0/30", "traceroute": "Mi trayectoria, salto a salto.", "certificaciones": "Cursos y logros con enlace para verificarlos.", "contacto": "Email, teléfono, LinkedIn y GitHub.", "ping hugo": "Comprueba si estoy disponible.", "history": "Lista de comandos que has escrito. Usa las flechas para repetirlos.", "clear": "Limpia la pantalla (también con Ctrl+L)."};
+C.robot=function(){out('<span class="c">'+"         .---------.\n         |  o   o  |   ( beep )\n         |   ___   |\n         '---|_|---'\n       .-----------.\n   [O]=|  ARDUINO  |=[O]\n   [O]=|  MEGA2560 |=[O]\n       '-----------'".replace(/</g,'&lt;')+'</span>\nFinalista del ASTI Robotics Challenge 2026 con Robotics Masters.\nRuedas mecanum: se mueve en cualquier dirección. Lo programé yo.');};
 var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">Si no se abre:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">abrir la web del restaurante</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/proyectos/#p5';},function(){location.href='/proyectos/#laboratorios';},function(){location.href='/proyectos/#seguridad';},function(){openDlg('hoteles');}];
 function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var l=c.toLowerCase();
   if(c){hist.push(c);hi=hist.length;}
   var m=l.match(/^proyecto\s+(\d)$/);
   if(m){var n=+m[1];if(n>=1&&n<=PJ.length){out('<span class="d">→ abriendo proyecto '+n+'…</span>');PJ[n-1]();}else out('<span class="r">% Proyecto no encontrado.</span> Usa un número del 1 al '+PJ.length+'.');return;}
   if(/^echo /.test(l)){out(esc(c.slice(5)));return;}
+  var sa=c.match(/^subnet(?:\s+(.+))?$/i);if(sa){C.subnet(sa[1]);return;}
+  var hx=l.match(/^help\s+(.+)$/);if(hx){var k=hx[1].trim();out(HELP[k]?'<span class="c">'+esc(k)+'</span>  '+esc(HELP[k]):'No hay ayuda para ese comando. Escribe <span class="c">help</span> para ver la lista.');return;}
   if(C[l]){C[l]();return;}
   out('<span class="r">% Invalid input detected at \'^\' marker.</span>\n<span class="d">Comando desconocido: "'+esc(c)+'". Escribe</span> <span class="c">help</span>');
 }
 form.addEventListener('submit',function(e){e.preventDefault();run(inp.value);inp.value='';});
-var ALL=Object.keys(C).concat(['proyecto 1','proyecto 2','proyecto 3','proyecto 4','proyecto 5','proyecto 6','proyecto 7','proyecto 8']);
+var ALL=Object.keys(C).filter(function(k){return k!=='robot';}).concat(['proyecto 1','proyecto 2','proyecto 3','proyecto 4','proyecto 5','proyecto 6','proyecto 7','proyecto 8']);
 inp.addEventListener('keydown',function(e){
   if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];}e.preventDefault();}
   else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi];}else{hi=hist.length;inp.value='';}e.preventDefault();}

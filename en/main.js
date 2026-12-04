@@ -133,6 +133,11 @@ var C={
     '  <span class="c">project &lt;n&gt;</span>              open a project (1-8)',
     '  <span class="c">cv</span>                       download my CV (PDF)',
     '  <span class="c">traceroute</span>               my journey',
+    '  <span class="c">show interfaces</span>          my skills and their evidence',
+    '  <span class="c">show inventory</span>           projects, labs and CV',
+    '  <span class="c">subnet &lt;ip/prefix&gt;</span>       work out a subnet',
+    '  <span class="c">history</span>                  commands you have typed',
+    '  <span class="c">help &lt;command&gt;</span>           help for one command',
     '  <span class="c">certifications</span>           courses and achievements',
     '  <span class="c">contact</span>                  how to reach me',
     '  <span class="c">ping hugo</span>                am I available?',
@@ -163,17 +168,35 @@ var C={
 };
 C.about=function(){go('sobre-mi','about me');};C['sobre-mi']=C.about;C.skills=C['show ip interface brief'];C.habilidades=C.skills;
 C.experience=C.traceroute;C.trayectoria=C.traceroute;C.proyectos=C.projects;C.contacto=C.contact;C.certificaciones=C.certifications;C['sudo contratar']=C['sudo hire'];C.cv=C['cat cv.txt'];C.cv=function(){out('Downloading CV… <a href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>CV-Hugo-Gonzalez-Garcia-EN.pdf</a>');location.href='/CV-Hugo-Gonzalez-Garcia-EN.pdf';};C['show projects']=C.projects;C['show skills']=C['show ip interface brief'];C['show contact']=C.contact;C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
+/* ---------- comandos añadidos: interfaces, inventario, subredes, historial y ayuda ---------- */
+function pad(s,n){s=String(s);while(s.length<n)s+=' ';return s;}
+var LVL={labs:'Used in labs and coursework',solida:'Solid base',aprendiendo:'Learning',b2:'B2 level'};
+C['show interfaces']=function(){var s='';IFS.forEach(function(r){
+  s+='<span class="w">'+r[0]+'</span> <span class="g">is up, line protocol is up</span>\n  Area: '+esc(r[1])+'\n  Skills: '+r[2].map(esc).join(', ')+'\n  Level: '+(LVL[r[3]]||r[3])+'\n';
+  s+='  Shown in: '+(r[4]?r[4].map(function(e){return '<a href="'+e[1]+'">'+esc(e[0])+'</a>';}).join(' · '):'<span class="d">no published project yet</span>')+'\n\n';});
+  out(s.replace(/\n+$/,''));};
+C['show inventory']=function(){out('<span class="d">'+pad('#',3)+pad('NAME',34)+'DESCR</span>'+'\n'+pad('1',3)+pad('Robotics Masters',34)+'<span class="d">ASTI 2026 finalist robot · Arduino and Python</span>'+'\n'+pad('2',3)+pad('La Casa Antigua 1899',34)+'<span class="d">website for a fictional restaurant</span>'+'\n'+pad('3',3)+pad('Triggers for a shop',34)+'<span class="d">MySQL · 10 triggers</span>'+'\n'+pad('4',3)+pad('Company network',34)+'<span class="d">Packet Tracer · 8 departments and 10 VLANs</span>'+'\n'+pad('5',3)+pad('Systems lab',34)+'<span class="d">Windows Server, AD and PowerShell user creation</span>'+'\n'+pad('6',3)+pad('ReservaHoteles',34)+'<span class="d">booking app in Docker</span>'+'\n'+pad('7',3)+pad('Packet Tracer labs',34)+'<span class="d">8 labs with their .pkt file</span>'+'\n'+pad('8',3)+pad('Security and high availability',34)+'<span class="d">6 assignments: Nmap, malware, PKI, cryptography</span>'+'\n\nCV in PDF: <a href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>English</a> · <a href="/CV-Hugo-Gonzalez-Garcia.pdf" download>Spanish</a>\nOpen any of them with <span class="c">project &lt;n&gt;</span>.');};
+C.history=function(){if(!hist.length){out('<span class="d">You have not typed any commands yet.</span>');return;}out(hist.map(function(h,i){return pad(i+1,4)+esc(h);}).join('\n'));};
+C.subnet=function(arg){if(!arg){out('<span class="r">Usage:</span> subnet 192.168.10.0/26  or  subnet 192.168.10.0 255.255.255.192');return;}
+  if(!window.Subred){out('<span class="d">More detail in the <a href="/en/tools/">subnet calculator</a>.</span>');return;}
+  try{var r=window.Subred.calc(arg);
+    out(pad('Network',11)+'<span class="w">'+r.network+'/'+r.prefix+'</span>\n'+pad('Broadcast',11)+r.broadcast+'\n'+pad('Hosts',11)+r.first+' – '+r.last+'  <span class="d">('+r.hosts+' usable)</span>\n'+pad('Mask',11)+r.mask+'\n'+pad('Wildcard',11)+r.wildcard+'\n<span class="d">More detail in the <a href="/en/tools/">subnet calculator</a>.</span>');
+  }catch(e){out('<span class="r">% '+esc(e.message)+'</span>');}};
+var HELP={"whoami": "Who I am, in two lines.", "show version": "Quick facts: studies, languages and availability.", "show ip interface brief": "My areas of knowledge as an interface table.", "show interfaces": "Each area with its technologies, level and where I show it.", "show inventory": "Projects, labs and CV.", "projects": "Numbered list of projects. Open them with project <n>.", "cv": "Download my CV in PDF.", "subnet": "Works out network, broadcast, hosts, mask and wildcard. Example: subnet 10.0.0.0/30", "traceroute": "My journey, hop by hop.", "certifications": "Courses and achievements with a link to verify them.", "contact": "Email, phone, LinkedIn and GitHub.", "ping hugo": "Check whether I am available.", "history": "Commands you have typed. Use the arrow keys to repeat them.", "clear": "Clear the screen (Ctrl+L also works)."};
+C.robot=function(){out('<span class="c">'+"         .---------.\n         |  o   o  |   ( beep )\n         |   ___   |\n         '---|_|---'\n       .-----------.\n   [O]=|  ARDUINO  |=[O]\n   [O]=|  MEGA2560 |=[O]\n       '-----------'".replace(/</g,'&lt;')+'</span>\nASTI Robotics Challenge 2026 finalist with Robotics Masters.\nMecanum wheels: it moves in any direction. I programmed it.');};
 var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">If it does not open:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">open the restaurant website</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/en/projects/#p5';},function(){location.href='/en/projects/#laboratorios';},function(){location.href='/en/projects/#seguridad';},function(){openDlg('hoteles');}];
 function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var l=c.toLowerCase();
   if(c){hist.push(c);hi=hist.length;}
   var m=l.match(/^(?:project|proyecto)\s+(\d)$/);
   if(m){var n=+m[1];if(n>=1&&n<=PJ.length){out('<span class="d">→ opening project '+n+'…</span>');PJ[n-1]();}else out('<span class="r">% Project not found.</span> Use a number from 1 to '+PJ.length+'.');return;}
   if(/^echo /.test(l)){out(esc(c.slice(5)));return;}
+  var sa=c.match(/^subnet(?:\s+(.+))?$/i);if(sa){C.subnet(sa[1]);return;}
+  var hx=l.match(/^help\s+(.+)$/);if(hx){var k=hx[1].trim();out(HELP[k]?'<span class="c">'+esc(k)+'</span>  '+esc(HELP[k]):'No help for that command. Type <span class="c">help</span> to see the list.');return;}
   if(C[l]){C[l]();return;}
   out('<span class="r">% Invalid input detected at \'^\' marker.</span>\n<span class="d">Unknown command: "'+esc(c)+'". Type</span> <span class="c">help</span>');
 }
 form.addEventListener('submit',function(e){e.preventDefault();run(inp.value);inp.value='';});
-var ALL=['help','whoami','show version','show ip interface brief','projects','traceroute','certifications','contact','ping hugo','sudo hire','clear','ls','cat cv.txt','date','exit','enable','show running-config','about','skills','experience','cv','show projects','show skills','show contact'].concat(['project 1','project 2','project 3','project 4','project 5','project 6','project 7','project 8']);
+var ALL=['help','whoami','show version','show ip interface brief','projects','traceroute','certifications','contact','ping hugo','sudo hire','clear','ls','cat cv.txt','date','exit','enable','show running-config','about','skills','experience','cv','show projects','show skills','show contact','show interfaces','show inventory','history','subnet'].concat(['project 1','project 2','project 3','project 4','project 5','project 6','project 7','project 8']);
 inp.addEventListener('keydown',function(e){
   if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];}e.preventDefault();}
   else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi];}else{hi=hist.length;inp.value='';}e.preventDefault();}
