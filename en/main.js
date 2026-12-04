@@ -54,7 +54,9 @@ function drawNode(n,isCore){
   var t=el('text',{x:14,y:isCore?34:24,'class':'ttl'});t.textContent=n.t;g.appendChild(t);
   var s=el('text',{x:14,y:isCore?52:40,'class':'sub'});s.textContent=n.s;g.appendChild(s);
   var host=g;
-  if(!isCore){host=el('a',{href:(n.id==='contacto'||n.id==='consola')?'#'+n.id:'/en/'+SL[n.id]+'/','aria-label':n.t+' ('+n.s+')'});host.appendChild(g);
+  if(!isCore){host=el('a',{href:(n.id==='contacto'||n.id==='consola')?'#'+n.id:'/en/'+SL[n.id]+'/','aria-label':n.t+' ('+n.s+')'});
+    /* zona táctil invisible 16 px más ancha por cada lado: en el móvil el equipo se ve igual pero se pulsa mejor */
+    host.appendChild(el('rect',{'class':'hit',x:n.x-w/2-16,y:n.y-h/2-16,width:w+32,height:h+32,rx:12}));host.appendChild(g);
     var go=function(){burst(n);setTimeout(function(){var d=document.getElementById(n.id);if(d&&(n.id==='contacto'||n.id==='consola'))d.scrollIntoView({behavior:reduce?'auto':'smooth'});else location.href='/en/'+SL[n.id]+'/';},reduce?0:380);};
     host.addEventListener('click',function(e){e.preventDefault();go();});
     host.addEventListener('mouseenter',function(){lines[n.id].classList.add('hot');});

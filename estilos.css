@@ -807,3 +807,8 @@ table.inc .btn{padding:8px 12px;font-size:13.5px;white-space:nowrap}
   .topo svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
   .topo .tip{display:none}
 }
+
+/* mapa: zona táctil ampliada alrededor de cada equipo (invisible) */
+#nodes rect.hit{fill:transparent;stroke:none;pointer-events:all}
+#nodes a:hover .node rect{stroke:var(--cyan);fill:#162334}
+#nodes a:hover~line,#nodes a{cursor:pointer}
