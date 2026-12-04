@@ -22,7 +22,7 @@ var IFS=[
   ['Gi0/5','Virtualización',['VirtualBox','VMware','Docker'],'labs',[['Laboratorio de sistemas','/proyectos/#p5'],['ReservaHoteles en Docker','/proyectos/#p7']]],
   ['Gi0/6','Bases de datos',['MySQL','Oracle','MySQL Workbench','Triggers','Procedimientos y funciones'],'labs',[['Triggers para una tienda','/proyectos/#p3'],['ReservaHoteles','/proyectos/#p7']]],
   ['Gi0/7','Desarrollo',['HTML','CSS','JavaScript','Python','Arduino'],'labs',[['La Casa Antigua 1899','/proyectos/#p2'],['Robotics Masters','/proyectos/#p1'],['Bots de Discord y Telegram (servicio gratuito)','/ayuda/#bots']]],
-  ['Gi0/8','Ciberseguridad',['VPN IPsec','Cisco ASA','RADIUS / AAA','Port security','Criptografía','PKI'],'labs',[['Laboratorios de ciberseguridad','/proyectos/#laboratorios'],['Seguridad y alta disponibilidad','/proyectos/#p6']]],
+  ['Gi0/8','Ciberseguridad',['Nmap','VPN IPsec','Cisco ASA','RADIUS / AAA','Port security','Criptografía','PKI'],'labs',[['Laboratorios de ciberseguridad','/proyectos/#laboratorios'],['Seguridad y alta disponibilidad','/proyectos/#p6']]],
   ['Gi0/9','Cloud',['AWS','IAM','Amazon S3','Consola de AWS'],'aprendiendo',[['Laboratorios de AWS Skill Builder','/trayectoria/']]],
   ['Gi0/10','Idiomas',['Inglés B2'],'b2']
 ];

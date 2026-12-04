@@ -35,7 +35,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612030500">
+<link rel="stylesheet" href="/estilos.css?v=202612041110">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -200,9 +200,9 @@
         <div class="bd">
           <p class="if-line">Gi0/6 · <b>up/up</b> · ciberseguridad</p>
           <h3>Seguridad y alta disponibilidad</h3>
-          <p>Trabajos de la asignatura de 2.º de ASIR en Digitech FP: los tipos de malware, las infraestructuras de clave pública (PKI) y cuatro ejercicios de criptografía, desde Vigenère hasta la firma digital. Incluye un cifrador Vigenère para probarlo aquí mismo.</p>
-          <div class="nums"><div><b>6</b><span>trabajos</span></div><div><b>2</b><span>presentaciones</span></div></div>
-          <div class="chips"><span>Malware</span><span>PKI</span><span>AES</span><span>HMAC</span><span>RSA</span><span>Firma digital</span></div>
+          <p>Trabajos de la asignatura de 2.º de ASIR en Digitech FP: los tipos de malware, las infraestructuras de clave pública (PKI), cuatro ejercicios de criptografía, desde Vigenère hasta la firma digital, y dos prácticas de reconocimiento de red con Nmap. Incluye un cifrador Vigenère para probarlo aquí mismo.</p>
+          <div class="nums"><div><b>8</b><span>trabajos</span></div><div><b>2</b><span>presentaciones</span></div><div><b>2</b><span>prácticas con Nmap</span></div></div>
+          <div class="chips"><span>Nmap</span><span>Cortafuegos (ufw)</span><span>Wireshark</span><span>Malware</span><span>PKI</span><span>AES</span><span>HMAC</span><span>RSA</span><span>Firma digital</span></div>
           <div class="acts"><button class="btn pri" type="button" data-open="seguridad">Ver trabajos y probar el cifrado</button></div>
         </div>
       </article>
@@ -510,7 +510,14 @@ h     = SHA-256(M)
 firma = <span class="kw">Firmar</span>(PrivA, h)
 C     = <span class="kw">AES</span>(K, M ‖ firma)      <span class="cm"># K: clave de sesión</span>
 K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B la recupera</span></pre>
-        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">PKI (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">Tipos de malware (PDF)</a></div>
+        <h4>Reconocimiento de red con Nmap</h4>
+        <ul><li><b>Técnicas de escaneo</b>: descubrimiento de equipos con sondas TCP SYN, TCP ACK y UDP (<code>-PS</code>, <code>-PA</code>, <code>-PU</code>) sin depender del ping, detección de servicios y versiones (<code>-sV</code>) y del sistema operativo por la huella de la pila TCP/IP (<code>-O</code>), y evasión de cortafuegos fragmentando paquetes (<code>-f -sS -Pn</code>), comprobando cada paso en Wireshark</li><li><b>Con y sin cortafuegos</b>: preparé una máquina virtual Ubuntu Server con Apache, vsftpd y SSH y la escaneé desde el aula. Con ufw bloqueando el tráfico entrante todos los puertos salen filtrados; sin él, Nmap muestra los tres servicios con su versión exacta y deduce que es Ubuntu 20.04</li></ul>
+        <pre class="code"><span class="cm"># Con ufw activo: todo filtrado. Sin ufw:</span>
+<span class="kw">nmap</span> -sT -sV -T4 -Pn --top-ports 100 10.0.6.81
+21/tcp open  ftp   vsftpd 3.0.5
+22/tcp open  ssh   OpenSSH 8.2p1 Ubuntu
+80/tcp open  http  Apache httpd 2.4.41 (Ubuntu)</pre>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">PKI (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">Tipos de malware (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-nmap-tecnicas-de-escaneo.pdf" target="_blank" rel="noopener">Técnicas de Nmap (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-nmap-con-y-sin-cortafuegos.pdf" target="_blank" rel="noopener">Nmap con y sin cortafuegos (PDF)</a></div>
       </div>
     </div>
   </div>
@@ -816,7 +823,7 @@ cp .env.example .env
     </div>
   </div>
 </dialog>
-<script src="/main.js?v=202612030400"></script>
+<script src="/main.js?v=202612041110"></script>
 <script src="/vigenere.js?v=202612030100"></script>
 <script src="/cookies.js?v=202612030400"></script>
 <script>

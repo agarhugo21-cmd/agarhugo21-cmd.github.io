@@ -36,7 +36,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612030500">
+<link rel="stylesheet" href="/estilos.css?v=202612041110">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -201,9 +201,9 @@
         <div class="bd">
           <p class="if-line">Gi0/6 · <b>up/up</b> · cybersecurity</p>
           <h3>Security and high availability</h3>
-          <p>Assignments from the 2nd-year ASIR module at Digitech FP: types of malware, public key infrastructures (PKI) and four cryptography exercises, from Vigenère to digital signatures. It includes a Vigenère cipher you can try right here.</p>
-          <div class="nums"><div><b>6</b><span>assignments</span></div><div><b>2</b><span>presentations</span></div></div>
-          <div class="chips"><span>Malware</span><span>PKI</span><span>AES</span><span>HMAC</span><span>RSA</span><span>Digital signature</span></div>
+          <p>Assignments from the 2nd-year ASIR module at Digitech FP: types of malware, public key infrastructures (PKI), four cryptography exercises, from Vigenère to digital signatures, and two network reconnaissance labs with Nmap. It includes a Vigenère cipher you can try right here.</p>
+          <div class="nums"><div><b>8</b><span>assignments</span></div><div><b>2</b><span>presentations</span></div><div><b>2</b><span>Nmap labs</span></div></div>
+          <div class="chips"><span>Nmap</span><span>Firewall (ufw)</span><span>Wireshark</span><span>Malware</span><span>PKI</span><span>AES</span><span>HMAC</span><span>RSA</span><span>Digital signature</span></div>
           <div class="acts"><button class="btn pri" type="button" data-open="seguridad">See the work and try the cipher</button></div>
         </div>
       </article>
@@ -511,7 +511,14 @@ h     = SHA-256(M)
 firma = <span class="kw">Firmar</span>(PrivA, h)
 C     = <span class="kw">AES</span>(K, M ‖ firma)      <span class="cm"># K: clave de sesión</span>
 K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B la recupera</span></pre>
-        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">PKI (PDF in Spanish)</a><a class="btn" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">Types of malware (PDF in Spanish)</a></div>
+        <h4>Network reconnaissance with Nmap</h4>
+        <ul><li><b>Scanning techniques</b>: host discovery with TCP SYN, TCP ACK and UDP probes (<code>-PS</code>, <code>-PA</code>, <code>-PU</code>) without relying on ping, service and version detection (<code>-sV</code>), OS detection from the TCP/IP stack fingerprint (<code>-O</code>), and firewall evasion with packet fragmentation (<code>-f -sS -Pn</code>), checking every step in Wireshark</li><li><b>With and without a firewall</b>: I set up an Ubuntu Server virtual machine running Apache, vsftpd and SSH and scanned it from the classroom network. With ufw blocking incoming traffic every port shows as filtered; without it, Nmap lists all three services with their exact versions and works out that it is Ubuntu 20.04</li></ul>
+        <pre class="code"><span class="cm"># With ufw on: everything filtered. Without ufw:</span>
+<span class="kw">nmap</span> -sT -sV -T4 -Pn --top-ports 100 10.0.6.81
+21/tcp open  ftp   vsftpd 3.0.5
+22/tcp open  ssh   OpenSSH 8.2p1 Ubuntu
+80/tcp open  http  Apache httpd 2.4.41 (Ubuntu)</pre>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">PKI (PDF in Spanish)</a><a class="btn" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">Types of malware (PDF in Spanish)</a><a class="btn" href="/trabajos/hugo-gonzalez-nmap-tecnicas-de-escaneo.pdf" target="_blank" rel="noopener">Nmap techniques (PDF in Spanish)</a><a class="btn" href="/trabajos/hugo-gonzalez-nmap-con-y-sin-cortafuegos.pdf" target="_blank" rel="noopener">Nmap with and without a firewall (PDF in Spanish)</a></div>
       </div>
     </div>
   </div>
@@ -817,7 +824,7 @@ cp .env.example .env
     </div>
   </div>
 </dialog>
-<script src="/en/main.js?v=202612030400"></script>
+<script src="/en/main.js?v=202612041110"></script>
 <script src="/vigenere.js?v=202612030100"></script>
 <script src="/cookies.js?v=202612030400"></script>
 <script>
