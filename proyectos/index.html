@@ -192,7 +192,7 @@
         </div>
       </article>
 
-      <article id="p6" class="pj">
+      <article id="p6" class="pj wide">
         <div class="media">
           <img src="/trabajos/pki-portada.webp" alt="Portada de la presentación Conceptos asociados a las PKI" loading="lazy">
           <span class="badge"><span class="led amber"></span>2.º ASIR</span>
@@ -207,35 +207,14 @@
         </div>
       </article>
 
-      <article id="p7" class="pj">
-        <div class="media">
-<pre class="code" aria-label="Comandos para crear un contenedor MySQL en Docker y conectarse desde Python"><span class="cm"># MySQL en un contenedor, publicado en el puerto 33060</span>
-<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-dbejem \
-  -e MYSQL_ROOT_PASSWORD=****** mysql
-<span class="kw">docker exec</span> -it mysql-dbejem mysql -p
 
-<span class="cm"># Python: alta con consulta parametrizada</span>
-query = <span class="s">"insert into almacen (nom_almacen, ubi_almacen,
-         hor_apertura, hor_cierre) values (%s,%s,%s,%s)"</span>
-cursor.<span class="kw">execute</span>(query, (nombre, ubicacion, apertura, cierre))
-conexion.<span class="kw">commit</span>()</pre>
-        </div>
-        <div class="bd">
-          <p class="if-line">Gi0/7 · <b>up/up</b> · bases de datos · programación</p>
-          <h3>Python + MySQL en Docker</h3>
-          <p>Proyecto de Bases de datos y Programación de 1.º en Digitech FP. Levanté MySQL en un contenedor Docker y escribí programas en Python que se conectan a él para dar de alta y consultar registros desde un menú. Lo completé con una investigación sobre Docker: imágenes, contenedores, volúmenes, redes y Dockerfile.</p>
-          <div class="chips"><span>Docker</span><span>MySQL</span><span>Python</span><span>mysql-connector</span><span>CRUD</span><span>Tkinter</span></div>
-          <div class="acts"><button class="btn pri" type="button" data-open="docker">Ver cómo funciona</button></div>
-        </div>
-      </article>
-
-      <article id="p8" class="pj wide">
+      <article id="p7" class="pj wide">
         <div class="media">
           <img src="/trabajos/hoteles-tarjeta.webp" alt="Buscador de la aplicación ReservaHoteles" loading="lazy">
           <span class="badge"><span class="led amber"></span>Docker</span>
         </div>
         <div class="bd">
-          <p class="if-line">Gi0/8 · <b>up/up</b> · bases de datos · despliegue</p>
+          <p class="if-line">Gi0/7 · <b>up/up</b> · bases de datos · despliegue</p>
           <h3>ReservaHoteles: app web en Docker</h3>
           <p>Proyecto de examen de Bases de datos en Digitech FP: una web para buscar hoteles por ciudad, fechas y habitaciones y reservar sin pasarse nunca de la capacidad del hotel. El código se generó con ayuda de IA; mi parte fue ponerla en marcha, probarla y defenderla ante el profesor explicando qué procesos realiza de principio a fin.</p>
           <div class="nums"><div><b>4</b><span>contenedores</span></div><div><b>4</b><span>rutas de la API</span></div><div><b>1</b><span>procedimiento + trigger</span></div></div>
@@ -532,52 +511,6 @@ firma = <span class="kw">Firmar</span>(PrivA, h)
 C     = <span class="kw">AES</span>(K, M ‖ firma)      <span class="cm"># K: clave de sesión</span>
 K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B la recupera</span></pre>
         <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">PKI (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">Tipos de malware (PDF)</a></div>
-      </div>
-    </div>
-  </div>
-</dialog>
-
-<dialog id="dlg-docker" aria-label="Python y MySQL en Docker">
-  <div class="vw lab-vw">
-    <header><span>Python + MySQL en Docker · 1.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
-    <div class="lab-dl">
-      <div class="lab-big"><pre class="code" style="height:auto;max-height:70vh;border-radius:8px"><span class="cm"># 1. Contenedor MySQL a partir de la imagen oficial</span>
-<span class="kw">docker run</span> -d -p 33060:3306 --name mysql-dbejem \
-  -e MYSQL_ROOT_PASSWORD=****** mysql
-<span class="kw">docker exec</span> -it mysql-dbejem mysql -p
-
-<span class="cm">-- 2. Base de datos y usuario propio</span>
-<span class="kw">CREATE DATABASE</span> bdex;
-<span class="kw">CREATE USER</span> <span class="s">'hugo'@'localhost'</span> <span class="kw">IDENTIFIED BY</span> <span class="s">'******'</span>;
-<span class="kw">GRANT ALL PRIVILEGES ON</span> *.* <span class="kw">TO</span> <span class="s">'hugo'@'localhost'</span> <span class="kw">WITH GRANT OPTION</span>;
-<span class="kw">FLUSH PRIVILEGES</span>;
-
-<span class="cm"># 3. Python se conecta al puerto publicado</span>
-config = {<span class="s">'user'</span>: <span class="s">'hugo'</span>, <span class="s">'password'</span>: <span class="s">'******'</span>,
-          <span class="s">'host'</span>: <span class="s">'127.0.0.1'</span>, <span class="s">'port'</span>: 33060, <span class="s">'database'</span>: <span class="s">'bdex'</span>}
-
-<span class="kw">def</span> conectar():
-  <span class="kw">return</span> mysql.connector.<span class="kw">connect</span>(**config)
-
-<span class="kw">def</span> insertar(nombre, ciudad):
-  conexion = conectar()
-  cursor = conexion.cursor()
-  <span class="kw">try</span>:
-    query = <span class="s">"insert into aeropuertos (nom_aeropuerto, ciu_aeropuerto) values (%s,%s)"</span>
-    cursor.<span class="kw">execute</span>(query, (nombre, ciudad))
-    conexion.<span class="kw">commit</span>()
-    print(f<span class="s">"Registro insertado con id: {cursor.lastrowid}"</span>)
-  <span class="kw">except</span> mysql.connector.Error <span class="kw">as</span> err:
-    print(f<span class="s">"Error: {err}"</span>)
-  <span class="kw">finally</span>:
-    cursor.close()
-    conexion.close()</pre></div>
-      <div class="lab-info">
-        <p>Proyecto de Bases de datos y Programación de 1.º de ASIR. La base de datos no está instalada en el equipo: corre en un contenedor Docker y los programas en Python se conectan a ella por el puerto publicado.</p>
-        <h4>Qué hice</h4>
-        <ul><li>Contenedor MySQL a partir de la imagen oficial, con el puerto 3306 publicado en el 33060 del equipo</li><li>Base de datos, usuario propio con permisos y tablas relacionadas entre sí por sus identificadores (almacenes y productos, aeropuertos, terminales, vuelos…)</li><li>Programa de consola en Python con menú para dar de alta almacenes y productos y consultarlos</li><li>Consultas parametrizadas con <code>%s</code>, que evitan la inyección SQL, y gestión de errores con <code>try / except / finally</code></li><li>Ventana con Tkinter que carga los registros de una tabla en una vista con scroll</li></ul>
-        <h4>Investigación sobre Docker</h4>
-        <ul><li>Diferencias entre máquinas virtuales y contenedores</li><li>Imágenes, contenedores, Dockerfile y registros como Docker Hub</li><li>Volúmenes para que los datos persistan y se compartan entre contenedores</li><li>Redes de Docker y Docker Compose para aplicaciones de varios contenedores</li></ul>
       </div>
     </div>
   </div>
