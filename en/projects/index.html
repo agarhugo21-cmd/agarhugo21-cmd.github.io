@@ -36,7 +36,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612041330">
+<link rel="stylesheet" href="/estilos.css?v=202612041350">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -126,27 +126,24 @@
 
       <article id="p5" class="pj">
         <div class="media">
-          <div class="pt" aria-hidden="true">
-            <svg viewBox="0 0 320 200" fill="none" stroke-width="1.5">
-              <rect x="70" y="30" width="180" height="120" rx="6" fill="#0e1824" stroke="#2a3a50"/>
-              <rect x="70" y="30" width="180" height="18" rx="6" fill="#121b27" stroke="#2a3a50"/>
-              <g fill="#2a3a50"><circle cx="82" cy="39" r="3"/><circle cx="92" cy="39" r="3"/><circle cx="102" cy="39" r="3"/></g>
-              <g font-family="IBM Plex Mono, monospace" font-size="9">
-                <text x="82" y="66" fill="#47c6ff">PS C:\&gt;</text><text x="128" y="66" fill="#e6edf5">Get-ADUser</text>
-                <text x="82" y="82" fill="#6f7f94">dominio.local</text>
-                <text x="82" y="100" fill="#47c6ff">$</text><text x="92" y="100" fill="#e6edf5">sudo systemctl</text>
-                <text x="82" y="116" fill="#3ddc84">● active (running)</text>
-                <text x="82" y="134" fill="#ffb547">DHCP · DNS · HTTP</text>
-              </g>
-              <g stroke="#2a3a50"><line x1="160" y1="150" x2="160" y2="172"/><line x1="120" y1="172" x2="200" y2="172"/></g>
-            </svg>
-          </div>
+<pre class="code" aria-label="PowerShell script that creates Active Directory users from a CSV file"><span class="cm"># Alta masiva en Active Directory</span>
+$usuarios = <span class="kw">Import-Csv</span> usuarios.csv -Delimiter <span class="s">";"</span> -Encoding UTF8
+<span class="kw">foreach</span> ($u in $usuarios) {
+  <span class="kw">try</span> {
+    <span class="kw">New-ADUser</span> @parametros -ErrorAction Stop
+    <span class="kw">Write-Host</span> <span class="s">"OK: $($u.Usuario)"</span> -ForegroundColor Green
+  } <span class="kw">catch</span> {
+    <span class="kw">Write-Host</span> <span class="s">"ERROR: $($u.Usuario)"</span> -ForegroundColor Red
+  }
+}</pre>
         </div>
         <div class="bd">
           <p class="if-line">Gi0/3 · <b>up/up</b> · systems</p>
           <h3>Systems lab</h3>
-          <p>Class labs at Digitech FP with virtual machines in VirtualBox and VMware: an Active Directory domain on Windows Server (users, groups and permissions), and Linux servers running DHCP, DNS and web.</p>
-          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>Linux</span><span>VirtualBox</span><span>VMware</span></div>
+          <p>Class labs with virtual machines in VirtualBox and VMware: an Active Directory domain on Windows Server and Linux servers running DHCP, DNS and web. The highlight is a PowerShell script that creates domain users from a CSV file and runs on its own as a scheduled task.</p>
+          <div class="nums"><div><b>10</b><span>users per run</span></div><div><b>1</b><span>scheduled task</span></div><div><b>5</b><span>fields per user</span></div></div>
+          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>PowerShell</span><span>Linux</span><span>VirtualBox</span><span>VMware</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="ad-ps">See the script</button><a class="btn" href="/trabajos/hugo-gonzalez-alta-usuarios-ad-powershell.pdf" target="_blank" rel="noopener">Report (PDF in Spanish)</a></div>
         </div>
       </article>
 
@@ -381,7 +378,7 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)</pre></button>
     <div class="sec-head"><span class="vlan">VLAN 33</span><span class="subnet">10.0.33.0/24 · incidents</span></div>
     <h2>Problems solved</h2>
     <p class="intro">Real faults I ran into in labs and in competition, and how I fixed them. Each case has its own sheet with the configuration or the code.</p>
-    <div class="inc-wrap"><table class="inc"><thead><tr><th scope="col">Case</th><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th><th scope="col"><span class="sr-only">Ficha</span></th></tr></thead><tbody><tr><th scope="row">IPsec VPN across 3 sites</th><td data-l="Symptom">The VPN between sites would not come up</td><td data-l="Cause">One router had no VPN configured, an ISAKMP policy had the wrong number and parameters did not match</td><td data-l="Fix">Match AES-256, the Diffie-Hellman group and the pre-shared key, and add the missing static routes</td><td><button class="btn" type="button" data-open="lab-vpn">See the sheet</button></td></tr><tr><th scope="row">Network with ASA, WebVPN and VPN</th><td data-l="Symptom">The network handed out by the teacher did not work</td><td data-l="Cause">Wrong DHCP ranges on the ASA and no DNS for clients, among other errors</td><td data-l="Fix">Fix DHCP inside and outside, DNS, the WebVPN users and the site-to-site VPN</td><td><button class="btn" type="button" data-open="lab-asa">See the sheet</button></td></tr><tr><th scope="row">Robot sensors (ASTI)</th><td data-l="Symptom">The robot braked in shadows or drove out of the ring</td><td data-l="Cause">A fixed sensor threshold against lighting that changed at every venue</td><td data-l="Fix">Calibrate on each mat with the Arduino serial monitor and give the edge guard top priority</td><td><button class="btn" type="button" data-open="asti-ficha">See the sheet</button></td></tr><tr><th scope="row">ReservaHoteles</th><td data-l="Symptom">Availability was wrong in some searches</td><td data-l="Cause">Bookings starting before the searched dates were not counted</td><td data-l="Fix">Fix the calculation and test it with edge cases</td><td><button class="btn" type="button" data-open="hoteles">See the sheet</button></td></tr></tbody></table></div>
+    <div class="inc-wrap"><table class="inc"><thead><tr><th scope="col">Case</th><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th><th scope="col"><span class="sr-only">Ficha</span></th></tr></thead><tbody><tr><th scope="row">IPsec VPN across 3 sites</th><td data-l="Symptom">The VPN between sites would not come up</td><td data-l="Cause">One router had no VPN configured, an ISAKMP policy had the wrong number and parameters did not match</td><td data-l="Fix">Match AES-256, the Diffie-Hellman group and the pre-shared key, and add the missing static routes</td><td><button class="btn" type="button" data-open="lab-vpn">See the sheet</button></td></tr><tr><th scope="row">Network with ASA, WebVPN and VPN</th><td data-l="Symptom">The network handed out by the teacher did not work</td><td data-l="Cause">Wrong DHCP ranges on the ASA and no DNS for clients, among other errors</td><td data-l="Fix">Fix DHCP inside and outside, DNS, the WebVPN users and the site-to-site VPN</td><td><button class="btn" type="button" data-open="lab-asa">See the sheet</button></td></tr><tr><th scope="row">Robot sensors (ASTI)</th><td data-l="Symptom">The robot braked in shadows or drove out of the ring</td><td data-l="Cause">A fixed sensor threshold against lighting that changed at every venue</td><td data-l="Fix">Calibrate on each mat with the Arduino serial monitor and give the edge guard top priority</td><td><button class="btn" type="button" data-open="asti-ficha">See the sheet</button></td></tr><tr><th scope="row">ReservaHoteles</th><td data-l="Symptom">Availability was wrong in some searches</td><td data-l="Cause">Bookings starting before the searched dates were not counted</td><td data-l="Fix">Fix the calculation and test it with edge cases</td><td><button class="btn" type="button" data-open="hoteles">See the sheet</button></td></tr><tr><th scope="row">User CSV (PowerShell)</th><td data-l="Symptom">Names with accents were cut short («García» → «Garcí»)</td><td data-l="Cause">Excel exported the CSV without UTF-8 encoding</td><td data-l="Fix">Save it as UTF-8 and import it with <code>-Encoding UTF8</code> and a semicolon delimiter</td><td><button class="btn" type="button" data-open="ad-ps">See the sheet</button></td></tr></tbody></table></div>
   </div>
 </section>
 
@@ -658,6 +655,55 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B
         <p>Cryptography exercises from Security and high availability: how to combine the pieces to get confidentiality, integrity, authentication and non-repudiation.</p>
         <h4>The two systems</h4>
         <ul><li><b>Symmetric system</b>: AES or ChaCha20 for confidentiality and HMAC-SHA256 in Encrypt-then-MAC order for integrity and authentication, with a nonce or timestamp against replay attacks</li><li><b>Asymmetric system</b>: the sender signs the hash with their private key and uses hybrid encryption with the recipient's public key, which also gives non-repudiation</li></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-ad-ps" aria-label="Creating Active Directory users with PowerShell">
+  <div class="vw lab-vw">
+    <header><span>Creating Active Directory users with PowerShell · 2nd year ASIR</span><button class="x" type="button" data-close>Close ✕</button></header>
+    <div class="lab-dl">
+      <div class="lab-big"><pre class="code" style="height:auto;max-height:75vh;border-radius:8px"><span class="cm"># CrearUsuarios.ps1 · alta de usuarios desde un CSV</span>
+<span class="kw">Import-Module</span> ActiveDirectory
+$ruta    = <span class="s">"C:\Scripts\usuarios.csv"</span>
+$ou      = <span class="s">"OU=Form,DC=Formacion,DC=local"</span>
+$dominio = <span class="s">"Formacion.local"</span>
+
+$usuarios = <span class="kw">Import-Csv</span> -Path $ruta -Delimiter <span class="s">";"</span> -Encoding UTF8
+
+<span class="kw">foreach</span> ($u in $usuarios) {
+  <span class="kw">try</span> {
+    $parametros = @{
+      Name                  = <span class="s">"$($u.Nombre) $($u.Apellido)"</span>
+      GivenName             = $u.Nombre
+      Surname               = $u.Apellido
+      SamAccountName        = $u.Usuario
+      UserPrincipalName     = <span class="s">"$($u.Usuario)@$dominio"</span>
+      Department            = $u.Departamento
+      Path                  = $ou
+      AccountPassword       = (<span class="kw">ConvertTo-SecureString</span> $u.Password -AsPlainText -Force)
+      ChangePasswordAtLogon = $true
+      Enabled               = $true
+    }
+    <span class="kw">New-ADUser</span> @parametros -ErrorAction Stop
+    <span class="kw">Write-Host</span> <span class="s">"OK: usuario $($u.Usuario) creado"</span> -ForegroundColor Green
+  }
+  <span class="kw">catch</span> {
+    <span class="kw">Write-Host</span> <span class="s">"ERROR al crear $($u.Usuario): $($_.Exception.Message)"</span> -ForegroundColor Red
+  }
+}</pre></div>
+      <div class="lab-info">
+        <p>2nd-year ASIR lab on the <code>Formacion.local</code> lab domain (Windows Server, 2016 functional level). Instead of creating users one by one, a script reads them from a CSV file and creates them all.</p>
+        <h4>What I did</h4>
+        <ul><li>A user file in Excel (first name, surname, username, password and department) exported to CSV</li><li>A script with <code>Import-Csv</code>, a <code>foreach</code> loop and <code>New-ADUser</code>, with the parameters grouped in a hash table (splatting)</li><li>Error handling with <code>try / catch</code> and <code>-ErrorAction Stop</code>: a green message for each user created and a red one with the reason if it fails</li><li>Enabled accounts in the <code>Form</code> OU, forced to change their password at first sign-in</li><li>A scheduled task, <code>AltaUsuarios</code>, registered with <code>Register-ScheduledTask</code>: daily at 8:00 under the SYSTEM account, without storing the administrator password</li></ul>
+        <h4>Problems and how I solved them</h4>
+        <ul><li><b>Broken accents in the CSV</b> («García» came out as «Garcí»): Excel was not saving as UTF-8. I exported it as UTF-8 and imported it with <code>-Encoding UTF8</code> and a semicolon delimiter</li><li><b>No clipboard in the virtual machine</b>: I created the CSV on the server with <code>Set-Content</code></li><li><b>No <code>Get-Help</code> files on the server</b>: I checked the real parameters with <code>Get-Command New-ADUser -Syntax</code></li></ul>
+        <h4>How I checked it</h4>
+        <ul><li>All 10 users created on the first run; on a second run the <code>catch</code> reports that they already exist</li><li><code>Get-ADUser</code> and the Active Directory Users and Computers console show the users, their department and enabled accounts</li><li>Signed in on a client computer with a new user: Windows forces a password change</li></ul>
+        <h4>AI use, checked</h4>
+        <p>I used an AI assistant for the commands and checked every parameter before using it. I fixed what did not work: it suggested asking for the password with <code>Read-Host</code>, which would hang the scheduled task, and creating disabled accounts.</p>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-alta-usuarios-ad-powershell.pdf" target="_blank" rel="noopener">Download the report (PDF in Spanish)</a></div>
       </div>
     </div>
   </div>
@@ -963,7 +1009,7 @@ cp .env.example .env
     </div>
   </div>
 </dialog>
-<script src="/en/main.js?v=202612041330"></script>
+<script src="/en/main.js?v=202612041345"></script>
 <script src="/vigenere.js?v=202612030100"></script>
 <script src="/cookies.js?v=202612041330"></script>
 <script>

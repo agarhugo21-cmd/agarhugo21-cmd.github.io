@@ -35,7 +35,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612041330">
+<link rel="stylesheet" href="/estilos.css?v=202612041350">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -125,27 +125,24 @@
 
       <article id="p5" class="pj">
         <div class="media">
-          <div class="pt" aria-hidden="true">
-            <svg viewBox="0 0 320 200" fill="none" stroke-width="1.5">
-              <rect x="70" y="30" width="180" height="120" rx="6" fill="#0e1824" stroke="#2a3a50"/>
-              <rect x="70" y="30" width="180" height="18" rx="6" fill="#121b27" stroke="#2a3a50"/>
-              <g fill="#2a3a50"><circle cx="82" cy="39" r="3"/><circle cx="92" cy="39" r="3"/><circle cx="102" cy="39" r="3"/></g>
-              <g font-family="IBM Plex Mono, monospace" font-size="9">
-                <text x="82" y="66" fill="#47c6ff">PS C:\&gt;</text><text x="128" y="66" fill="#e6edf5">Get-ADUser</text>
-                <text x="82" y="82" fill="#6f7f94">dominio.local</text>
-                <text x="82" y="100" fill="#47c6ff">$</text><text x="92" y="100" fill="#e6edf5">sudo systemctl</text>
-                <text x="82" y="116" fill="#3ddc84">● active (running)</text>
-                <text x="82" y="134" fill="#ffb547">DHCP · DNS · HTTP</text>
-              </g>
-              <g stroke="#2a3a50"><line x1="160" y1="150" x2="160" y2="172"/><line x1="120" y1="172" x2="200" y2="172"/></g>
-            </svg>
-          </div>
+<pre class="code" aria-label="Script de PowerShell que crea usuarios de Active Directory desde un CSV"><span class="cm"># Alta masiva en Active Directory</span>
+$usuarios = <span class="kw">Import-Csv</span> usuarios.csv -Delimiter <span class="s">";"</span> -Encoding UTF8
+<span class="kw">foreach</span> ($u in $usuarios) {
+  <span class="kw">try</span> {
+    <span class="kw">New-ADUser</span> @parametros -ErrorAction Stop
+    <span class="kw">Write-Host</span> <span class="s">"OK: $($u.Usuario)"</span> -ForegroundColor Green
+  } <span class="kw">catch</span> {
+    <span class="kw">Write-Host</span> <span class="s">"ERROR: $($u.Usuario)"</span> -ForegroundColor Red
+  }
+}</pre>
         </div>
         <div class="bd">
           <p class="if-line">Gi0/3 · <b>up/up</b> · sistemas</p>
           <h3>Laboratorio de sistemas</h3>
-          <p>Prácticas de clase en Digitech FP con máquinas virtuales en VirtualBox y VMware: dominio con Active Directory en Windows Server (usuarios, grupos y permisos), y servidores Linux con DHCP, DNS y web.</p>
-          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>Linux</span><span>VirtualBox</span><span>VMware</span></div>
+          <p>Prácticas de clase con máquinas virtuales en VirtualBox y VMware: dominio con Active Directory en Windows Server y servidores Linux con DHCP, DNS y web. Destaca un script en PowerShell que da de alta usuarios del dominio a partir de un CSV y se ejecuta solo con una tarea programada.</p>
+          <div class="nums"><div><b>10</b><span>usuarios por script</span></div><div><b>1</b><span>tarea programada</span></div><div><b>5</b><span>campos por usuario</span></div></div>
+          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>PowerShell</span><span>Linux</span><span>VirtualBox</span><span>VMware</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="ad-ps">Ver el script</button><a class="btn" href="/trabajos/hugo-gonzalez-alta-usuarios-ad-powershell.pdf" target="_blank" rel="noopener">Memoria (PDF)</a></div>
         </div>
       </article>
 
@@ -380,7 +377,7 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)</pre></button>
     <div class="sec-head"><span class="vlan">VLAN 33</span><span class="subnet">10.0.33.0/24 · incidencias</span></div>
     <h2>Problemas resueltos</h2>
     <p class="intro">Fallos reales que me encontré en prácticas y en competición, y cómo los resolví. Cada caso tiene su ficha con la configuración o el código.</p>
-    <div class="inc-wrap"><table class="inc"><thead><tr><th scope="col">Caso</th><th scope="col">Síntoma</th><th scope="col">Causa</th><th scope="col">Solución</th><th scope="col"><span class="sr-only">Ficha</span></th></tr></thead><tbody><tr><th scope="row">VPN IPsec entre 3 sedes</th><td data-l="Síntoma">La VPN entre sedes no levantaba</td><td data-l="Causa">Un router sin VPN configurada, una política ISAKMP con el número equivocado y parámetros que no coincidían</td><td data-l="Solución">Igualar AES-256, grupo Diffie-Hellman y clave compartida, y añadir las rutas estáticas que faltaban</td><td><button class="btn" type="button" data-open="lab-vpn">Ver ficha</button></td></tr><tr><th scope="row">Red con ASA, WebVPN y VPN</th><td data-l="Síntoma">La red que entregó el profesor no funcionaba</td><td data-l="Causa">Rangos de DHCP del ASA mal definidos y sin DNS para los clientes, entre otros errores</td><td data-l="Solución">Corregir DHCP inside y outside, el DNS, los usuarios de la WebVPN y la VPN entre sedes</td><td><button class="btn" type="button" data-open="lab-asa">Ver ficha</button></td></tr><tr><th scope="row">Sensores del robot (ASTI)</th><td data-l="Síntoma">El robot frenaba en las sombras o se salía del círculo</td><td data-l="Causa">Umbral fijo de los sensores frente a una iluminación que cambiaba en cada recinto</td><td data-l="Solución">Calibrar en cada lona con el monitor serie de Arduino y dar prioridad al «anti-borde»</td><td><button class="btn" type="button" data-open="asti-ficha">Ver ficha</button></td></tr><tr><th scope="row">ReservaHoteles</th><td data-l="Síntoma">La disponibilidad salía mal en algunas búsquedas</td><td data-l="Causa">Las reservas que empezaban antes de las fechas buscadas no se contaban</td><td data-l="Solución">Corregir el cálculo y probarlo con casos límite</td><td><button class="btn" type="button" data-open="hoteles">Ver ficha</button></td></tr></tbody></table></div>
+    <div class="inc-wrap"><table class="inc"><thead><tr><th scope="col">Caso</th><th scope="col">Síntoma</th><th scope="col">Causa</th><th scope="col">Solución</th><th scope="col"><span class="sr-only">Ficha</span></th></tr></thead><tbody><tr><th scope="row">VPN IPsec entre 3 sedes</th><td data-l="Síntoma">La VPN entre sedes no levantaba</td><td data-l="Causa">Un router sin VPN configurada, una política ISAKMP con el número equivocado y parámetros que no coincidían</td><td data-l="Solución">Igualar AES-256, grupo Diffie-Hellman y clave compartida, y añadir las rutas estáticas que faltaban</td><td><button class="btn" type="button" data-open="lab-vpn">Ver ficha</button></td></tr><tr><th scope="row">Red con ASA, WebVPN y VPN</th><td data-l="Síntoma">La red que entregó el profesor no funcionaba</td><td data-l="Causa">Rangos de DHCP del ASA mal definidos y sin DNS para los clientes, entre otros errores</td><td data-l="Solución">Corregir DHCP inside y outside, el DNS, los usuarios de la WebVPN y la VPN entre sedes</td><td><button class="btn" type="button" data-open="lab-asa">Ver ficha</button></td></tr><tr><th scope="row">Sensores del robot (ASTI)</th><td data-l="Síntoma">El robot frenaba en las sombras o se salía del círculo</td><td data-l="Causa">Umbral fijo de los sensores frente a una iluminación que cambiaba en cada recinto</td><td data-l="Solución">Calibrar en cada lona con el monitor serie de Arduino y dar prioridad al «anti-borde»</td><td><button class="btn" type="button" data-open="asti-ficha">Ver ficha</button></td></tr><tr><th scope="row">ReservaHoteles</th><td data-l="Síntoma">La disponibilidad salía mal en algunas búsquedas</td><td data-l="Causa">Las reservas que empezaban antes de las fechas buscadas no se contaban</td><td data-l="Solución">Corregir el cálculo y probarlo con casos límite</td><td><button class="btn" type="button" data-open="hoteles">Ver ficha</button></td></tr><tr><th scope="row">CSV de usuarios (PowerShell)</th><td data-l="Síntoma">Los nombres con tilde salían cortados («García» → «Garcí»)</td><td data-l="Causa">Excel exportaba el CSV sin codificación UTF-8</td><td data-l="Solución">Guardarlo en UTF-8 e importarlo con <code>-Encoding UTF8</code> y punto y coma como separador</td><td><button class="btn" type="button" data-open="ad-ps">Ver ficha</button></td></tr></tbody></table></div>
   </div>
 </section>
 
@@ -657,6 +654,55 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B
         <p>Ejercicios de criptografía de Seguridad y alta disponibilidad: cómo combinar las piezas para conseguir confidencialidad, integridad, autenticación y no repudio.</p>
         <h4>Los dos sistemas</h4>
         <ul><li><b>Sistema simétrico</b>: AES o ChaCha20 para la confidencialidad y HMAC-SHA256 en orden Encrypt-then-MAC para la integridad y la autenticación, con nonce o marca de tiempo contra la repetición</li><li><b>Sistema asimétrico</b>: firma del hash con la clave privada del remitente y cifrado híbrido con la clave pública del destinatario, para tener además no repudio</li></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-ad-ps" aria-label="Alta de usuarios en Active Directory con PowerShell">
+  <div class="vw lab-vw">
+    <header><span>Alta de usuarios en Active Directory con PowerShell · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <div class="lab-dl">
+      <div class="lab-big"><pre class="code" style="height:auto;max-height:75vh;border-radius:8px"><span class="cm"># CrearUsuarios.ps1 · alta de usuarios desde un CSV</span>
+<span class="kw">Import-Module</span> ActiveDirectory
+$ruta    = <span class="s">"C:\Scripts\usuarios.csv"</span>
+$ou      = <span class="s">"OU=Form,DC=Formacion,DC=local"</span>
+$dominio = <span class="s">"Formacion.local"</span>
+
+$usuarios = <span class="kw">Import-Csv</span> -Path $ruta -Delimiter <span class="s">";"</span> -Encoding UTF8
+
+<span class="kw">foreach</span> ($u in $usuarios) {
+  <span class="kw">try</span> {
+    $parametros = @{
+      Name                  = <span class="s">"$($u.Nombre) $($u.Apellido)"</span>
+      GivenName             = $u.Nombre
+      Surname               = $u.Apellido
+      SamAccountName        = $u.Usuario
+      UserPrincipalName     = <span class="s">"$($u.Usuario)@$dominio"</span>
+      Department            = $u.Departamento
+      Path                  = $ou
+      AccountPassword       = (<span class="kw">ConvertTo-SecureString</span> $u.Password -AsPlainText -Force)
+      ChangePasswordAtLogon = $true
+      Enabled               = $true
+    }
+    <span class="kw">New-ADUser</span> @parametros -ErrorAction Stop
+    <span class="kw">Write-Host</span> <span class="s">"OK: usuario $($u.Usuario) creado"</span> -ForegroundColor Green
+  }
+  <span class="kw">catch</span> {
+    <span class="kw">Write-Host</span> <span class="s">"ERROR al crear $($u.Usuario): $($_.Exception.Message)"</span> -ForegroundColor Red
+  }
+}</pre></div>
+      <div class="lab-info">
+        <p>Práctica de 2.º de ASIR en el dominio de laboratorio <code>Formacion.local</code> (Windows Server, nivel funcional 2016). En lugar de crear los usuarios uno a uno, un script los lee de un CSV y los crea todos.</p>
+        <h4>Qué hice</h4>
+        <ul><li>Fichero de usuarios en Excel (nombre, apellido, usuario, contraseña y departamento) exportado a CSV</li><li>Script con <code>Import-Csv</code>, un bucle <code>foreach</code> y <code>New-ADUser</code>, con los parámetros agrupados en una tabla hash (<i>splatting</i>)</li><li>Control de errores con <code>try / catch</code> y <code>-ErrorAction Stop</code>: un mensaje verde por usuario creado y uno rojo con el motivo si falla</li><li>Cuentas habilitadas en la OU <code>Form</code> y con cambio de contraseña obligatorio en el primer inicio de sesión</li><li>Tarea programada <code>AltaUsuarios</code> con <code>Register-ScheduledTask</code>, diaria a las 8:00 con la cuenta SYSTEM, sin guardar la contraseña del administrador</li></ul>
+        <h4>Problemas y cómo los resolví</h4>
+        <ul><li><b>Tildes rotas en el CSV</b> («García» salía «Garcí»): Excel no guardaba en UTF-8. Lo exporté en UTF-8 e importé con <code>-Encoding UTF8</code> y el punto y coma como separador</li><li><b>Sin portapapeles en la máquina virtual</b>: creé el CSV en el servidor con <code>Set-Content</code></li><li><b>Sin ayuda de <code>Get-Help</code> en el servidor</b>: comprobé los parámetros reales con <code>Get-Command New-ADUser -Syntax</code></li></ul>
+        <h4>Cómo lo comprobé</h4>
+        <ul><li>Los 10 usuarios creados a la primera; al repetir, el <code>catch</code> avisa de que ya existen</li><li><code>Get-ADUser</code> y la consola de Usuarios y equipos de Active Directory muestran usuarios, departamento y cuenta habilitada</li><li>Inicio de sesión en un equipo cliente con un usuario nuevo: Windows obliga a cambiar la contraseña</li></ul>
+        <h4>Uso de IA, validado</h4>
+        <p>Me apoyé en un asistente de IA para los comandos y verifiqué cada parámetro antes de usarlo. Corregí lo que no servía: proponía pedir la contraseña con <code>Read-Host</code>, que dejaría colgada la tarea programada, y crear cuentas deshabilitadas.</p>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-alta-usuarios-ad-powershell.pdf" target="_blank" rel="noopener">Descargar la memoria (PDF)</a></div>
       </div>
     </div>
   </div>
@@ -962,7 +1008,7 @@ cp .env.example .env
     </div>
   </div>
 </dialog>
-<script src="/main.js?v=202612041330"></script>
+<script src="/main.js?v=202612041345"></script>
 <script src="/vigenere.js?v=202612030100"></script>
 <script src="/cookies.js?v=202612041330"></script>
 <script>

@@ -17,7 +17,7 @@ tick();setInterval(tick,30000);
 var IFS=[
   ['Gi0/1','Networks',['Packet Tracer','Cisco IOS','RIP','OSPF','EIGRP','VLAN and inter-VLAN','TCP/IP','Subnetting'],'labs',[['Enterprise network in Packet Tracer','/en/projects/#p4'],['Packet Tracer labs','/en/projects/#laboratorios']]],
   ['Gi0/2','Hardware',['PC assembly','Maintenance'],'solida'],
-  ['Gi0/3','Systems',['Windows Server','Active Directory','Linux','Users and permissions'],'labs',[['Systems lab','/en/projects/#p5']]],
+  ['Gi0/3','Systems',['Windows Server','Active Directory','PowerShell','Linux','Users and permissions'],'labs',[['Systems lab','/en/projects/#p5']]],
   ['Gi0/4','Services',['DHCP','DNS','Web server'],'labs',[['Systems lab','/en/projects/#p5']]],
   ['Gi0/5','Virtualisation',['VirtualBox','VMware','Docker'],'labs',[['Systems lab','/en/projects/#p5'],['ReservaHoteles on Docker','/en/projects/#p6']]],
   ['Gi0/6','Databases',['MySQL','Oracle · covered in class','MySQL Workbench','Triggers','Stored procedures and functions'],'labs',[['Triggers for a shop','/en/projects/#p3'],['ReservaHoteles','/en/projects/#p6']]],

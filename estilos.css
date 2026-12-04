@@ -752,3 +752,4 @@ table.inc .btn{padding:8px 12px;font-size:13.5px;white-space:nowrap}
 .chips .clase{border-style:dashed;color:var(--dim)}
 .pj.wide .media>.code{width:100%;max-width:none;height:100%;margin:0;border-radius:0}
 @media (max-width:760px){table.inc tbody th{width:auto;font-size:17px}}
+#dlg-ad-ps .lab-big .code{overflow:auto;white-space:pre;font-size:12.5px}
