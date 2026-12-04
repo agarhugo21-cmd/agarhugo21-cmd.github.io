@@ -35,7 +35,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612041110">
+<link rel="stylesheet" href="/estilos.css?v=202612041130">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -194,27 +194,11 @@
 
       <article id="p6" class="pj wide">
         <div class="media">
-          <img src="/trabajos/pki-portada.webp" alt="Portada de la presentación Conceptos asociados a las PKI" loading="lazy">
-          <span class="badge"><span class="led amber"></span>2.º ASIR</span>
-        </div>
-        <div class="bd">
-          <p class="if-line">Gi0/6 · <b>up/up</b> · ciberseguridad</p>
-          <h3>Seguridad y alta disponibilidad</h3>
-          <p>Trabajos de la asignatura de 2.º de ASIR en Digitech FP: los tipos de malware, las infraestructuras de clave pública (PKI), cuatro ejercicios de criptografía, desde Vigenère hasta la firma digital, y dos prácticas de reconocimiento de red con Nmap. Incluye un cifrador Vigenère para probarlo aquí mismo.</p>
-          <div class="nums"><div><b>8</b><span>trabajos</span></div><div><b>2</b><span>presentaciones</span></div><div><b>2</b><span>prácticas con Nmap</span></div></div>
-          <div class="chips"><span>Nmap</span><span>Cortafuegos (ufw)</span><span>Wireshark</span><span>Malware</span><span>PKI</span><span>AES</span><span>HMAC</span><span>RSA</span><span>Firma digital</span></div>
-          <div class="acts"><button class="btn pri" type="button" data-open="seguridad">Ver trabajos y probar el cifrado</button></div>
-        </div>
-      </article>
-
-
-      <article id="p7" class="pj wide">
-        <div class="media">
           <img src="/trabajos/hoteles-tarjeta.webp" alt="Buscador de la aplicación ReservaHoteles" loading="lazy">
           <span class="badge"><span class="led amber"></span>Docker</span>
         </div>
         <div class="bd">
-          <p class="if-line">Gi0/7 · <b>up/up</b> · bases de datos · despliegue</p>
+          <p class="if-line">Gi0/6 · <b>up/up</b> · bases de datos · despliegue</p>
           <h3>ReservaHoteles: app web en Docker</h3>
           <p>Proyecto de examen de Bases de datos en Digitech FP: una web para buscar hoteles por ciudad, fechas y habitaciones y reservar sin pasarse nunca de la capacidad del hotel. El código se generó con ayuda de IA; mi parte fue ponerla en marcha, probarla y defenderla ante el profesor explicando qué procesos realiza de principio a fin.</p>
           <div class="nums"><div><b>4</b><span>contenedores</span></div><div><b>4</b><span>rutas de la API</span></div><div><b>1</b><span>procedimiento + trigger</span></div></div>
@@ -316,6 +300,84 @@
           <p>Red de empresa con cortafuegos ASA, servidores web, DNS y dos sedes que el profesor entregó llena de errores. Tuve que encontrarlos todos y dejarla funcionando.</p>
           <div class="chips"><span>Cisco ASA</span><span>WebVPN</span><span>IPsec</span><span>DHCP</span><span>DNS</span><span>OSPF</span><span>Troubleshooting</span></div>
           <div class="acts"><button class="btn pri" type="button" data-open="lab-asa">Visualizar</button><a class="btn" href="/labs/hugo-gonzalez-reparar-red-asa-vpn.pkt" download>Descargar .pkt</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="seguridad" class="labs-sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="vlan">VLAN 32</span><span class="subnet">10.0.32.0/24 · seguridad</span></div>
+    <h2>Seguridad y alta disponibilidad</h2>
+    <p class="intro">Prácticas y trabajos de la asignatura de 2.º de ASIR en Digitech FP: reconocimiento de red, amenazas, infraestructura de clave pública y criptografía. Las presentaciones de malware y PKI las hice con mi compañero Marco Roblin.</p>
+    <h3 class="labs-h">Ciberseguridad</h3>
+    <div class="labs">
+      <article class="lab" id="sad-nmap">
+        <button class="lab-topo sad-img" type="button" data-open="sad-nmap" aria-label="Visualizar Técnicas de escaneo con Nmap"><img src="/trabajos/nmap-tecnicas.webp" alt="Zenmap detectando el sistema operativo de un equipo con nmap -O" loading="lazy"></button>
+        <div class="lab-bd">
+          <p class="if-line">ciberseguridad · reconocimiento de red</p>
+          <h3>Técnicas de escaneo con Nmap</h3>
+          <p>Recorrí todas las fases de un reconocimiento de red en el aula: descubrir equipos sin depender del ping, identificar servicios, versiones y sistema operativo, y probar técnicas de evasión de cortafuegos.</p>
+          <div class="chips"><span>Nmap</span><span>Zenmap</span><span>Wireshark</span><span>TCP SYN / ACK</span><span>UDP</span><span>Evasión</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="sad-nmap">Visualizar</button><a class="btn" href="/trabajos/hugo-gonzalez-nmap-tecnicas-de-escaneo.pdf" target="_blank" rel="noopener">PDF</a></div>
+        </div>
+      </article>
+      <article class="lab" id="sad-fw">
+        <button class="lab-topo sad-img" type="button" data-open="sad-fw" aria-label="Visualizar Nmap con y sin cortafuegos"><img src="/trabajos/nmap-cortafuegos.webp" alt="Zenmap mostrando los puertos 21, 22 y 80 abiertos con sus versiones" loading="lazy"></button>
+        <div class="lab-bd">
+          <p class="if-line">ciberseguridad · cortafuegos</p>
+          <h3>Nmap con y sin cortafuegos</h3>
+          <p>Monté un servidor Ubuntu en una máquina virtual con web, FTP y SSH y lo escaneé desde el aula dos veces: con el cortafuegos activado y desactivado, para ver qué información obtendría un atacante en cada caso.</p>
+          <div class="chips"><span>Ubuntu Server</span><span>ufw</span><span>Apache</span><span>vsftpd</span><span>SSH</span><span>Nmap</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="sad-fw">Visualizar</button><a class="btn" href="/trabajos/hugo-gonzalez-nmap-con-y-sin-cortafuegos.pdf" target="_blank" rel="noopener">PDF</a></div>
+        </div>
+      </article>
+      <article class="lab" id="sad-malware">
+        <button class="lab-topo sad-img" type="button" data-open="sad-malware" aria-label="Visualizar Tipos de malware"><img src="/trabajos/malware-portada.webp" alt="Portada de la presentación Tipos de malware" loading="lazy"></button>
+        <div class="lab-bd">
+          <p class="if-line">ciberseguridad · amenazas</p>
+          <h3>Tipos de malware</h3>
+          <p>Presentación sobre los principales tipos de malware, con un caso real de cada uno para entender cómo actúan y cómo se propagaron.</p>
+          <div class="chips"><span>Exploit</span><span>Puerta trasera</span><span>Bomba lógica</span><span>Virus</span><span>Gusano</span><span>Troyano</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="sad-malware">Visualizar</button><a class="btn" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">PDF</a></div>
+        </div>
+      </article>
+      <article class="lab" id="sad-pki">
+        <button class="lab-topo sad-img" type="button" data-open="sad-pki" aria-label="Visualizar Conceptos asociados a las PKI"><img src="/trabajos/pki-portada.webp" alt="Portada de la presentación Conceptos asociados a las PKI" loading="lazy"></button>
+        <div class="lab-bd">
+          <p class="if-line">ciberseguridad · clave pública</p>
+          <h3>Conceptos asociados a las PKI</h3>
+          <p>Presentación sobre las infraestructuras de clave pública: quién emite y valida los certificados, cómo se revocan y qué pasos sigue un certificado durante su vida.</p>
+          <div class="chips"><span>PKI</span><span>CA / RA / VA</span><span>CRL</span><span>OCSP</span><span>Certificados X.509</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="sad-pki">Visualizar</button><a class="btn" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">PDF</a></div>
+        </div>
+      </article>
+      <article class="lab" id="sad-clasico">
+        <button class="lab-topo sad-code" type="button" data-open="sad-clasico" aria-label="Visualizar Cifrados clásicos: Vigenère y ADFGVX"><pre class="code"><span class="cm"># Vigenère · clave INTENTA</span>
+NREMPBDIQXW YH CWALITNIAGX
+<span class="kw">↓ descifrar</span>
+<span class="g">??? ? ???</span></pre></button>
+        <div class="lab-bd">
+          <p class="if-line">ciberseguridad · criptografía</p>
+          <h3>Cifrados clásicos: Vigenère y ADFGVX</h3>
+          <p>Descifré a mano un mensaje con Vigenère y cifré otro con ADFGVX, el sistema alemán de la Primera Guerra Mundial. Puedes probar el cifrado Vigenère aquí mismo.</p>
+          <div class="chips"><span>Vigenère</span><span>ADFGVX</span><span>Sustitución</span><span>Transposición</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="sad-clasico">Probar el cifrado</button></div>
+        </div>
+      </article>
+      <article class="lab" id="sad-sistemas">
+        <button class="lab-topo sad-code" type="button" data-open="sad-sistemas" aria-label="Visualizar Diseño de sistemas de cifrado seguros"><pre class="code"><span class="cm"># Envío seguro de A a B</span>
+h     = SHA-256(M)
+firma = <span class="kw">Firmar</span>(PrivA, h)
+C     = <span class="kw">AES</span>(K, M ‖ firma)
+K'    = <span class="kw">Cifrar</span>(PubB, K)</pre></button>
+        <div class="lab-bd">
+          <p class="if-line">ciberseguridad · criptografía</p>
+          <h3>Diseño de sistemas de cifrado seguros</h3>
+          <p>Diseñé dos sistemas para enviar mensajes de forma segura: uno con clave simétrica y otro con clave pública, explicando qué protege cada pieza.</p>
+          <div class="chips"><span>AES</span><span>ChaCha20</span><span>HMAC-SHA256</span><span>RSA</span><span>Firma digital</span><span>Cifrado híbrido</span></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="sad-sistemas">Visualizar</button></div>
         </div>
       </article>
     </div>
@@ -486,9 +548,84 @@
   </div>
 </dialog>
 
-<dialog id="dlg-seguridad" aria-label="Seguridad y alta disponibilidad">
+<dialog id="dlg-sad-nmap" aria-label="Técnicas de escaneo con Nmap">
   <div class="vw lab-vw">
-    <header><span>Seguridad y alta disponibilidad · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <header><span>Técnicas de escaneo con Nmap · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <div class="lab-dl">
+      <div class="lab-big"><img class="sad-big" src="/trabajos/nmap-tecnicas.webp" alt="Zenmap detectando el sistema operativo de un equipo con nmap -O" loading="lazy"></div>
+      <div class="lab-info">
+        <p>Práctica de Seguridad y alta disponibilidad hecha con Nmap y Zenmap en la red del aula, comprobando en Wireshark los paquetes que envía cada técnica.</p>
+        <h4>Qué hice</h4>
+        <ul><li><b>Descubrimiento de equipos</b> con sondas TCP SYN (<code>-PS</code>), TCP ACK (<code>-PA</code>) y UDP (<code>-PU</code>), útiles cuando un cortafuegos bloquea el ping</li><li><b>Servicios y versiones</b> (<code>-sV</code>): identifiqué el servicio msrpc de Windows en el puerto 135</li><li><b>Sistema operativo</b> (<code>-O</code>) por la huella de la pila TCP/IP: Windows 11 24H2 con un 97 % de coincidencia</li><li><b>Evasión de cortafuegos</b>: escaneo SYN sin ping previo y fragmentando los paquetes (<code>-sS -Pn -f</code>), viendo los fragmentos en Wireshark</li></ul>
+        <pre class="code"><span class="kw">nmap</span> -sn -n -PS80,443 10.0.6.0/24   <span class="cm"># TCP SYN</span>
+<span class="kw">nmap</span> -sn -n -PU53,161 10.0.6.0/24   <span class="cm"># UDP</span>
+<span class="kw">nmap</span> -sV -p 1-1000 10.0.6.17        <span class="cm"># versiones</span>
+<span class="kw">nmap</span> -O --osscan-guess 10.0.6.17    <span class="cm"># sistema</span>
+<span class="kw">nmap</span> -sS -Pn -f -p 135,139,445 10.0.6.17</pre>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-nmap-tecnicas-de-escaneo.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-sad-fw" aria-label="Nmap con y sin cortafuegos">
+  <div class="vw lab-vw">
+    <header><span>Nmap con y sin cortafuegos · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <div class="lab-dl">
+      <div class="lab-big"><img class="sad-big" src="/trabajos/nmap-cortafuegos.webp" alt="Zenmap mostrando los puertos 21, 22 y 80 abiertos con sus versiones" loading="lazy"></div>
+      <div class="lab-info">
+        <p>Práctica de Seguridad y alta disponibilidad. La máquina virtual está en modo puente, así que aparece en la red como un equipo más del aula.</p>
+        <h4>Qué hice</h4>
+        <ul><li>Ubuntu Server en VirtualBox con Apache (80), vsftpd (21) y OpenSSH (22)</li><li><b>Con ufw</b> denegando todo el tráfico entrante: la máquina no aparece en el barrido de la red y todos sus puertos salen filtrados. Solo se localiza por el ping y por su MAC de VirtualBox en la tabla ARP</li><li><b>Sin cortafuegos</b>: aparece en el barrido y Nmap muestra los tres servicios con su versión exacta, de las que se deduce que es Ubuntu 20.04</li></ul>
+        <pre class="code"><span class="kw">sudo ufw</span> default deny incoming
+<span class="kw">sudo ufw</span> enable
+
+<span class="cm"># Sin ufw:</span>
+<span class="kw">nmap</span> -sT -sV -T4 -Pn --top-ports 100 10.0.6.81
+21/tcp open  ftp   vsftpd 3.0.5
+22/tcp open  ssh   OpenSSH 8.2p1 Ubuntu
+80/tcp open  http  Apache httpd 2.4.41</pre>
+        <h4>Conclusión</h4>
+        <p>El cortafuegos no hace invisible el equipo, pero sí esconde sus servicios y su sistema operativo, que es justo lo que busca un atacante.</p>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-nmap-con-y-sin-cortafuegos.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-sad-malware" aria-label="Tipos de malware">
+  <div class="vw lab-vw">
+    <header><span>Tipos de malware · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <div class="lab-dl">
+      <div class="lab-big"><img class="sad-big" src="/trabajos/malware-portada.webp" alt="Portada de la presentación Tipos de malware" loading="lazy"></div>
+      <div class="lab-info">
+        <p>Presentación de Seguridad y alta disponibilidad hecha con Marco Roblin.</p>
+        <h4>Qué incluye</h4>
+        <ul><li><b>Exploit</b>: EternalBlue, el fallo de SMB que usó WannaCry</li><li><b>Puerta trasera</b>: XZ Utils, la que se coló en una librería de Linux</li><li><b>Bomba lógica</b>, <b>virus</b> (Melissa), <b>gusano</b> (Morris) y <b>troyano</b> (Zeus)</li><li>Para cada uno: qué es, cómo se propaga y qué daño hace</li></ul>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-sad-pki" aria-label="Conceptos asociados a las PKI">
+  <div class="vw lab-vw">
+    <header><span>Conceptos asociados a las PKI · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <div class="lab-dl">
+      <div class="lab-big"><img class="sad-big" src="/trabajos/pki-portada.webp" alt="Portada de la presentación Conceptos asociados a las PKI" loading="lazy"></div>
+      <div class="lab-info">
+        <p>Presentación de Seguridad y alta disponibilidad hecha con Marco Roblin.</p>
+        <h4>Qué incluye</h4>
+        <ul><li>Autoridad de certificación, de registro y de validación</li><li>Repositorios y listas de revocación (CRL y OCSP)</li><li>Ciclo de vida de un certificado</li><li>Cómo se pide un par de claves</li></ul>
+        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-sad-clasico" aria-label="Cifrados clásicos: Vigenère y ADFGVX">
+  <div class="vw lab-vw">
+    <header><span>Cifrados clásicos: Vigenère y ADFGVX · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
     <div class="lab-dl">
       <div class="lab-big vg">
         <h4>Prueba el cifrado Vigenère</h4>
@@ -500,24 +637,27 @@
         <p class="k">Cada letra de la clave es un desplazamiento César distinto: se resta al descifrar y se suma al cifrar (módulo 26). Espacios y signos se quedan igual.</p>
       </div>
       <div class="lab-info">
-        <p>Trabajos de la asignatura de Seguridad y alta disponibilidad. Las presentaciones de malware y PKI las hice con mi compañero Marco Roblin.</p>
-        <h4>Amenazas e infraestructura de clave pública</h4>
-        <ul><li><b>Tipos de malware</b>: exploit, puerta trasera, bomba lógica, virus, gusano y troyano, cada uno con un caso real (EternalBlue, XZ Utils, Melissa, Morris, Zeus…)</li><li><b>PKI</b>: autoridad de certificación, de registro y de validación, repositorios y listas de revocación (CRL y OCSP), ciclo de vida de un certificado y petición de un par de claves</li></ul>
-        <h4>Criptografía</h4>
-        <ul><li><b>Vigenère</b>: descifré a mano un mensaje letra a letra con la clave INTENTA</li><li><b>ADFGVX</b>: cifré «Esta es una más de las conversiones» con la clave SEGURO, sustituyendo cada letra por un par y transponiendo columnas</li><li><b>Sistema simétrico</b>: AES o ChaCha20 para la confidencialidad y HMAC-SHA256 en orden Encrypt-then-MAC para la integridad y la autenticación, con nonce o marca de tiempo contra la repetición</li><li><b>Sistema asimétrico</b>: firma del hash con la clave privada del remitente y cifrado híbrido con la clave pública del destinatario, para tener además no repudio</li></ul>
-        <pre class="code"><span class="cm"># Envío seguro de A a B (cifrado híbrido + firma)</span>
+        <p>Ejercicios de criptografía de Seguridad y alta disponibilidad.</p>
+        <h4>Qué hice</h4>
+        <ul><li><b>Vigenère</b>: descifré a mano un mensaje letra a letra con la clave INTENTA</li><li><b>ADFGVX</b>: cifré «Esta es una más de las conversiones» con la clave SEGURO, sustituyendo cada letra por un par y transponiendo columnas</li></ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-sad-sistemas" aria-label="Diseño de sistemas de cifrado seguros">
+  <div class="vw lab-vw">
+    <header><span>Diseño de sistemas de cifrado seguros · 2.º ASIR</span><button class="x" type="button" data-close>Cerrar ✕</button></header>
+    <div class="lab-dl">
+      <div class="lab-big"><pre class="code" style="height:auto;border-radius:8px"><span class="cm"># Envío seguro de A a B (cifrado híbrido + firma)</span>
 h     = SHA-256(M)
 firma = <span class="kw">Firmar</span>(PrivA, h)
 C     = <span class="kw">AES</span>(K, M ‖ firma)      <span class="cm"># K: clave de sesión</span>
-K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B la recupera</span></pre>
-        <h4>Reconocimiento de red con Nmap</h4>
-        <ul><li><b>Técnicas de escaneo</b>: descubrimiento de equipos con sondas TCP SYN, TCP ACK y UDP (<code>-PS</code>, <code>-PA</code>, <code>-PU</code>) sin depender del ping, detección de servicios y versiones (<code>-sV</code>) y del sistema operativo por la huella de la pila TCP/IP (<code>-O</code>), y evasión de cortafuegos fragmentando paquetes (<code>-f -sS -Pn</code>), comprobando cada paso en Wireshark</li><li><b>Con y sin cortafuegos</b>: preparé una máquina virtual Ubuntu Server con Apache, vsftpd y SSH y la escaneé desde el aula. Con ufw bloqueando el tráfico entrante todos los puertos salen filtrados; sin él, Nmap muestra los tres servicios con su versión exacta y deduce que es Ubuntu 20.04</li></ul>
-        <pre class="code"><span class="cm"># Con ufw activo: todo filtrado. Sin ufw:</span>
-<span class="kw">nmap</span> -sT -sV -T4 -Pn --top-ports 100 10.0.6.81
-21/tcp open  ftp   vsftpd 3.0.5
-22/tcp open  ssh   OpenSSH 8.2p1 Ubuntu
-80/tcp open  http  Apache httpd 2.4.41 (Ubuntu)</pre>
-        <div class="acts"><a class="btn pri" href="/trabajos/hugo-gonzalez-pki-conceptos.pdf" target="_blank" rel="noopener">PKI (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-tipos-de-malware.pdf" target="_blank" rel="noopener">Tipos de malware (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-nmap-tecnicas-de-escaneo.pdf" target="_blank" rel="noopener">Técnicas de Nmap (PDF)</a><a class="btn" href="/trabajos/hugo-gonzalez-nmap-con-y-sin-cortafuegos.pdf" target="_blank" rel="noopener">Nmap con y sin cortafuegos (PDF)</a></div>
+K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B la recupera</span></pre></div>
+      <div class="lab-info">
+        <p>Ejercicios de criptografía de Seguridad y alta disponibilidad: cómo combinar las piezas para conseguir confidencialidad, integridad, autenticación y no repudio.</p>
+        <h4>Los dos sistemas</h4>
+        <ul><li><b>Sistema simétrico</b>: AES o ChaCha20 para la confidencialidad y HMAC-SHA256 en orden Encrypt-then-MAC para la integridad y la autenticación, con nonce o marca de tiempo contra la repetición</li><li><b>Sistema asimétrico</b>: firma del hash con la clave privada del remitente y cifrado híbrido con la clave pública del destinatario, para tener además no repudio</li></ul>
       </div>
     </div>
   </div>
@@ -823,7 +963,7 @@ cp .env.example .env
     </div>
   </div>
 </dialog>
-<script src="/main.js?v=202612041110"></script>
+<script src="/main.js?v=202612041130"></script>
 <script src="/vigenere.js?v=202612030100"></script>
 <script src="/cookies.js?v=202612030400"></script>
 <script>

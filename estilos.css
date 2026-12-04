@@ -630,3 +630,11 @@ ul.creds code{font:500 13px var(--mono);background:var(--panel);border:1px solid
 .lang-sw span.on::before,.lang-sw:hover span::before{opacity:1}
 .lang-sw span:first-child::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Cpath fill='%23AA151B' d='M0 0h3v2H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 .5h3v1H0z'/%3E%3C/svg%3E")}
 .lang-sw span:last-child::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30 15h30v15zv15H0zH0V0zV0h30z'/%3E%3C/clipPath%3E%3Cpath d='M0 0v30h60V0z' fill='%23012169'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}
+
+/* fichas de Seguridad y alta disponibilidad (imagen o código en lugar de topología) */
+.lab-topo.sad-img{padding:0;overflow:hidden;background:#0b121b}
+.lab-topo.sad-img img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.lab-topo.sad-code{display:flex;align-items:center;justify-content:flex-start;padding:18px;text-align:left}
+.lab-topo.sad-code .code{height:auto;margin:0;background:none;border:0;padding:0;font-size:13px;line-height:1.6;white-space:pre;overflow:hidden}
+.lab-big .sad-big{width:100%;height:auto;border-radius:8px;display:block}
+.labs>.lab:last-child:nth-child(3n+1) .lab-topo.sad-img{padding:0}

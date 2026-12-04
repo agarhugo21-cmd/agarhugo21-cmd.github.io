@@ -19,10 +19,10 @@ var IFS=[
   ['Gi0/2','Hardware',['Montaje de equipos','Mantenimiento'],'solida'],
   ['Gi0/3','Sistemas',['Windows Server','Active Directory','Linux','Usuarios y permisos'],'labs',[['Laboratorio de sistemas','/proyectos/#p5']]],
   ['Gi0/4','Servicios',['DHCP','DNS','Servidor web'],'labs',[['Laboratorio de sistemas','/proyectos/#p5']]],
-  ['Gi0/5','Virtualización',['VirtualBox','VMware','Docker'],'labs',[['Laboratorio de sistemas','/proyectos/#p5'],['ReservaHoteles en Docker','/proyectos/#p7']]],
-  ['Gi0/6','Bases de datos',['MySQL','Oracle','MySQL Workbench','Triggers','Procedimientos y funciones'],'labs',[['Triggers para una tienda','/proyectos/#p3'],['ReservaHoteles','/proyectos/#p7']]],
+  ['Gi0/5','Virtualización',['VirtualBox','VMware','Docker'],'labs',[['Laboratorio de sistemas','/proyectos/#p5'],['ReservaHoteles en Docker','/proyectos/#p6']]],
+  ['Gi0/6','Bases de datos',['MySQL','Oracle','MySQL Workbench','Triggers','Procedimientos y funciones'],'labs',[['Triggers para una tienda','/proyectos/#p3'],['ReservaHoteles','/proyectos/#p6']]],
   ['Gi0/7','Desarrollo',['HTML','CSS','JavaScript','Python','Arduino'],'labs',[['La Casa Antigua 1899','/proyectos/#p2'],['Robotics Masters','/proyectos/#p1'],['Bots de Discord y Telegram (servicio gratuito)','/ayuda/#bots']]],
-  ['Gi0/8','Ciberseguridad',['Nmap','VPN IPsec','Cisco ASA','RADIUS / AAA','Port security','Criptografía','PKI'],'labs',[['Laboratorios de ciberseguridad','/proyectos/#laboratorios'],['Seguridad y alta disponibilidad','/proyectos/#p6']]],
+  ['Gi0/8','Ciberseguridad',['Nmap','VPN IPsec','Cisco ASA','RADIUS / AAA','Port security','Criptografía','PKI'],'labs',[['Laboratorios de ciberseguridad','/proyectos/#laboratorios'],['Seguridad y alta disponibilidad','/proyectos/#seguridad']]],
   ['Gi0/9','Cloud',['AWS','IAM','Amazon S3','Consola de AWS'],'aprendiendo',[['Laboratorios de AWS Skill Builder','/trayectoria/']]],
   ['Gi0/10','Idiomas',['Inglés B2'],'b2']
 ];
@@ -161,7 +161,7 @@ var C={
 };
 C['sobre-mi']=function(){go('sobre-mi','sobre mí');};C.about=C['sobre-mi'];C.skills=C['show ip interface brief'];C.habilidades=C.skills;
 C.trayectoria=C.traceroute;C.cv=C['cat cv.txt'];C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
-var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">Si no se abre:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">abrir la web del restaurante</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/proyectos/#p5';},function(){location.href='/proyectos/#laboratorios';},function(){openDlg('seguridad');},function(){openDlg('hoteles');}];
+var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">Si no se abre:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">abrir la web del restaurante</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/proyectos/#p5';},function(){location.href='/proyectos/#laboratorios';},function(){location.href='/proyectos/#seguridad';},function(){openDlg('hoteles');}];
 function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var l=c.toLowerCase();
   if(c){hist.push(c);hi=hist.length;}
   var m=l.match(/^proyecto\s+(\d)$/);
