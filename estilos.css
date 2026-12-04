@@ -638,3 +638,35 @@ ul.creds code{font:500 13px var(--mono);background:var(--panel);border:1px solid
 .lab-topo.sad-code .code{height:auto;margin:0;background:none;border:0;padding:0;font-size:13px;line-height:1.6;white-space:pre;overflow:hidden}
 .lab-big .sad-big{width:100%;height:auto;border-radius:8px;display:block}
 .labs>.lab:last-child:nth-child(3n+1) .lab-topo.sad-img{padding:0}
+
+/* ---------- móvil: fichas en carrusel, botones en fila y tarjetas más compactas ---------- */
+@media (max-width:640px){
+  /* laboratorios y seguridad: carrusel horizontal que se desliza con el dedo */
+  .labs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px;
+    margin-inline:-18px;padding:2px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .labs::-webkit-scrollbar{display:none}
+  .labs>.lab{scroll-snap-align:start}
+  .labs>.lab:last-child:nth-child(3n+1){grid-column:auto;display:flex}
+  .labs>.lab:last-child:nth-child(3n+1) .lab-topo{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+  .labs>.lab:last-child:nth-child(3n+1) .lab-topo.sad-img{padding:0}
+  .labs-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 12px}
+  .labs-h::after{content:"desliza →";font:500 12px var(--mono);letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+  :lang(en) .labs-h::after{content:"swipe →"}
+  .lab-bd{padding:16px 16px 18px;gap:10px}
+  .lab h3{font-size:19px}
+  .lab p{font-size:14.5px}
+  .lab-bd>p:not(.if-line){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .lab .if-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lab-topo.sad-code{padding:14px}
+  .lab-topo.sad-code .code{font-size:11.5px}
+
+  /* botones uno al lado del otro en vez de apilados a todo el ancho */
+  .pj .acts,.lab .acts,.lab-info .acts{display:flex;flex-wrap:wrap;gap:8px}
+  .pj .acts .btn,.lab .acts .btn,.lab-info .acts .btn{width:auto;flex:1 1 0;min-width:max-content;min-height:44px;padding:10px 12px;font-size:14px;justify-content:center}
+
+  /* proyectos destacados un poco más compactos */
+  .pj .bd{padding:18px 18px 20px;gap:12px}
+  .pj h3{font-size:24px}
+  .pj .chips span{font-size:12.5px}
+}
