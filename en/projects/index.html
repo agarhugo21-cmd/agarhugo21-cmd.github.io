@@ -36,7 +36,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612041145">
+<link rel="stylesheet" href="/estilos.css?v=202612041330">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,13 +50,13 @@
       <li><a href="/en/skills/"><small>20</small>skills</a></li>
       <li><a href="/en/projects/" data-cur="1" class="on" aria-current="page"><small>30</small>projects</a></li>
       <li><a href="/en/experience/"><small>40</small>experience</a></li>
-      <li><a href="/en/help/"><small>50</small>help</a></li>
+      <li><a href="/en/help/"><small>50</small>IT help</a></li>
     </ul>
     <span class="uptime" id="uptime">uptime ASIR: —</span>
     <div class="bar-ctas">
       <a class="lang-sw" href="/proyectos/" hreflang="es" lang="es" title="Versión en español"><span>ES</span><span class="on">EN</span></a>
-      <a class="bar-link" href="/en/contact/">Contact</a>
-      <a class="cta-sm" href="/en/help/">Need IT help?</a>
+      <a class="bar-link" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>CV ↓</a>
+      <a class="cta-sm" href="/en/contact/">Contact</a>
     </div>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -70,8 +70,7 @@
       <a style="--k:6" href="/en/contact/"><small>99</small>Contact</a>
       <div class="mnav-ctas" style="--k:7">
         <a class="lang-sw m" href="/proyectos/" hreflang="es" lang="es" title="Versión en español"><span>ES</span><span class="on">EN</span></a>
-        <a class="cta-sm" href="/en/help/">Need IT help?</a>
-        <a class="bar-link" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>Download CV ↓</a>
+        <a class="cta-sm" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>Download CV ↓</a>
       </div>
     </div>
   </nav>
@@ -151,7 +150,7 @@
         </div>
       </article>
 
-      <article id="p3" class="pj">
+      <article id="p3" class="pj wide">
         <div class="media">
 <pre class="code" aria-label="Excerpt from the comprobar_stock trigger"><span class="cm">-- Bloquea pedidos sin stock suficiente</span>
 <span class="kw">CREATE TRIGGER</span> comprobar_stock
@@ -174,22 +173,7 @@
           <p>Final assignment for the Databases module, in MySQL. Ten triggers that keep orders consistent on their own: they copy prices, calculate subtotals and totals, subtract and return stock, block sales when there is no stock left and log every change.</p>
           <div class="nums"><div><b>10</b><span>triggers</span></div><div><b>3</b><span>audit tables</span></div></div>
           <div class="chips"><span>MySQL</span><span>Triggers</span><span>SIGNAL</span><span>Auditing</span></div>
-          <div class="acts"><button class="btn pri" type="button" data-open="sql">Read the code</button></div>
-        </div>
-      </article>
-
-      <article id="p2" class="pj">
-        <div class="media">
-          <img src="/rest-hero.jpg" alt="A dish from the La Casa Antigua 1899 menu" loading="lazy">
-          <span class="badge"><span class="led amber"></span>Final project</span>
-        </div>
-        <div class="bd">
-          <p class="if-line">Gi0/5 · <b>up/up</b> · web development</p>
-          <h3>La Casa Antigua 1899</h3>
-          <p>A complete website for a fictional restaurant, built without frameworks. It has an automatic and manual carousel, a drop-down menu, a 12/24 h clock, a cookie notice and three forms with my own JavaScript validation. It works on mobile, tablet and desktop. The site itself is in Spanish.</p>
-          <div class="nums"><div><b>10</b><span>pages</span></div><div><b>3</b><span>forms</span></div><div><b>2</b><span>breakpoints</span></div></div>
-          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
-          <div class="acts"><a class="btn pri" href="/proyectos/restaurante/">Open the website ↗</a></div>
+          <div class="acts"><button class="btn pri" type="button" data-open="sql">Read the code</button><a class="btn" href="https://github.com/agarhugo21-cmd/mysql-triggers-tienda" target="_blank" rel="noopener">Repository on GitHub ↗</a></div>
         </div>
       </article>
 
@@ -199,7 +183,7 @@
           <span class="badge"><span class="led amber"></span>Docker</span>
         </div>
         <div class="bd">
-          <p class="if-line">Gi0/6 · <b>up/up</b> · databases · deployment</p>
+          <p class="if-line">Gi0/5 · <b>up/up</b> · databases · deployment</p>
           <h3>ReservaHoteles: a web app on Docker</h3>
           <p>Databases exam project at Digitech FP: a website to search hotels by city, dates and rooms and book without ever going over a hotel's capacity. The code was generated with the help of AI; my part was getting it running, testing it and defending it in front of the teacher by explaining every process it carries out from start to finish.</p>
           <div class="nums"><div><b>4</b><span>containers</span></div><div><b>4</b><span>API routes</span></div><div><b>1</b><span>procedure + trigger</span></div></div>
@@ -208,6 +192,12 @@
         </div>
       </article>
     </div>
+    <h3 class="labs-h others-h">Other projects</h3>
+    <article class="other" id="p2">
+      <img src="/rest-hero.jpg" alt="A dish from the La Casa Antigua 1899 menu" loading="lazy" width="160" height="107">
+      <div class="other-bd"><p class="if-line">web development · 1st-year final project</p><h4>La Casa Antigua 1899</h4><p>Website for a fictional restaurant in HTML, CSS and JavaScript with no frameworks: 10 pages, 3 forms with custom validation and a mobile-friendly layout.</p></div>
+      <a class="btn" href="/proyectos/restaurante/">Open the website ↗</a>
+    </article>
   </div>
 </section>
 
@@ -385,6 +375,15 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)</pre></button>
   </div>
 </section>
 
+
+<section id="incidencias" class="labs-sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="vlan">VLAN 33</span><span class="subnet">10.0.33.0/24 · incidents</span></div>
+    <h2>Problems solved</h2>
+    <p class="intro">Real faults I ran into in labs and in competition, and how I fixed them. Each case has its own sheet with the configuration or the code.</p>
+    <div class="inc-wrap"><table class="inc"><thead><tr><th scope="col">Case</th><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th><th scope="col"><span class="sr-only">Ficha</span></th></tr></thead><tbody><tr><th scope="row">IPsec VPN across 3 sites</th><td data-l="Symptom">The VPN between sites would not come up</td><td data-l="Cause">One router had no VPN configured, an ISAKMP policy had the wrong number and parameters did not match</td><td data-l="Fix">Match AES-256, the Diffie-Hellman group and the pre-shared key, and add the missing static routes</td><td><button class="btn" type="button" data-open="lab-vpn">See the sheet</button></td></tr><tr><th scope="row">Network with ASA, WebVPN and VPN</th><td data-l="Symptom">The network handed out by the teacher did not work</td><td data-l="Cause">Wrong DHCP ranges on the ASA and no DNS for clients, among other errors</td><td data-l="Fix">Fix DHCP inside and outside, DNS, the WebVPN users and the site-to-site VPN</td><td><button class="btn" type="button" data-open="lab-asa">See the sheet</button></td></tr><tr><th scope="row">Robot sensors (ASTI)</th><td data-l="Symptom">The robot braked in shadows or drove out of the ring</td><td data-l="Cause">A fixed sensor threshold against lighting that changed at every venue</td><td data-l="Fix">Calibrate on each mat with the Arduino serial monitor and give the edge guard top priority</td><td><button class="btn" type="button" data-open="asti-ficha">See the sheet</button></td></tr><tr><th scope="row">ReservaHoteles</th><td data-l="Symptom">Availability was wrong in some searches</td><td data-l="Cause">Bookings starting before the searched dates were not counted</td><td data-l="Fix">Fix the calculation and test it with edge cases</td><td><button class="btn" type="button" data-open="hoteles">See the sheet</button></td></tr></tbody></table></div>
+  </div>
+</section>
 
 <section class="cta-end">
   <div class="wrap">
@@ -964,9 +963,9 @@ cp .env.example .env
     </div>
   </div>
 </dialog>
-<script src="/en/main.js?v=202612041210"></script>
+<script src="/en/main.js?v=202612041330"></script>
 <script src="/vigenere.js?v=202612030100"></script>
-<script src="/cookies.js?v=202612030400"></script>
+<script src="/cookies.js?v=202612041330"></script>
 <script>
 /* ---------- formulario de ayuda ---------- */
 (function(){

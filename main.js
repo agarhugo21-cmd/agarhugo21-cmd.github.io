@@ -20,7 +20,7 @@ var IFS=[
   ['Gi0/3','Sistemas',['Windows Server','Active Directory','Linux','Usuarios y permisos'],'labs',[['Laboratorio de sistemas','/proyectos/#p5']]],
   ['Gi0/4','Servicios',['DHCP','DNS','Servidor web'],'labs',[['Laboratorio de sistemas','/proyectos/#p5']]],
   ['Gi0/5','Virtualización',['VirtualBox','VMware','Docker'],'labs',[['Laboratorio de sistemas','/proyectos/#p5'],['ReservaHoteles en Docker','/proyectos/#p6']]],
-  ['Gi0/6','Bases de datos',['MySQL','Oracle','MySQL Workbench','Triggers','Procedimientos y funciones'],'labs',[['Triggers para una tienda','/proyectos/#p3'],['ReservaHoteles','/proyectos/#p6']]],
+  ['Gi0/6','Bases de datos',['MySQL','Oracle · visto en clase','MySQL Workbench','Triggers','Procedimientos y funciones'],'labs',[['Triggers para una tienda','/proyectos/#p3'],['ReservaHoteles','/proyectos/#p6']]],
   ['Gi0/7','Desarrollo',['HTML','CSS','JavaScript','Python','Arduino'],'labs',[['La Casa Antigua 1899','/proyectos/#p2'],['Robotics Masters','/proyectos/#p1'],['Bots de Discord y Telegram (servicio gratuito)','/ayuda/#bots']]],
   ['Gi0/8','Ciberseguridad',['Nmap','VPN IPsec','Cisco ASA','RADIUS / AAA','Port security','Criptografía','PKI'],'labs',[['Laboratorios de ciberseguridad','/proyectos/#laboratorios'],['Seguridad y alta disponibilidad','/proyectos/#seguridad']]],
   ['Gi0/9','Cloud',['AWS','IAM','Amazon S3','Consola de AWS'],'aprendiendo',[['Laboratorios de AWS Skill Builder','/trayectoria/']]],
@@ -53,12 +53,13 @@ function drawNode(n,isCore){
   var led=el('circle',{cx:w-12,cy:12,r:3.5,fill:'#3ddc84'});g.appendChild(led);
   var t=el('text',{x:14,y:isCore?34:24,'class':'ttl'});t.textContent=n.t;g.appendChild(t);
   var s=el('text',{x:14,y:isCore?52:40,'class':'sub'});s.textContent=n.s;g.appendChild(s);
-  if(!isCore){g.setAttribute('tabindex','0');g.setAttribute('role','link');g.setAttribute('aria-label',n.t+' '+n.s);
+  var host=g;
+  if(!isCore){host=el('a',{href:(n.id==='contacto'||n.id==='consola')?'#'+n.id:'/'+n.id+'/','aria-label':n.t+' ('+n.s+')'});host.appendChild(g);
     var go=function(){burst(n);setTimeout(function(){var d=document.getElementById(n.id);if(d&&(n.id==='contacto'||n.id==='consola'))d.scrollIntoView({behavior:reduce?'auto':'smooth'});else location.href='/'+n.id+'/';},reduce?0:380);};
-    g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
-    g.addEventListener('mouseenter',function(){lines[n.id].classList.add('hot');});
-    g.addEventListener('mouseleave',function(){lines[n.id].classList.remove('hot');});}
-  gN.appendChild(g);
+    host.addEventListener('click',function(e){e.preventDefault();go();});
+    host.addEventListener('mouseenter',function(){lines[n.id].classList.add('hot');});
+    host.addEventListener('mouseleave',function(){lines[n.id].classList.remove('hot');});}
+  gN.appendChild(host);
 }
 N.forEach(function(n){drawNode(n,false);});drawNode(core,true);
 
@@ -73,9 +74,9 @@ function loop(ts){
     p.c.setAttribute('cx',a.x+(b.x-a.x)*t);p.c.setAttribute('cy',a.y+(b.y-a.y)*t);
     p.c.setAttribute('opacity',Math.sin(Math.PI*t).toFixed(2));
     if(t>=1){p.c.remove();return false;}return true;});
-  requestAnimationFrame(loop);
+  if(!document.hidden)requestAnimationFrame(loop);
 }
-if(!reduce)requestAnimationFrame(loop);
+if(!reduce){requestAnimationFrame(loop);document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(loop);});}
 
 /* ---------- navegación activa ---------- */
 var navLinks=[].slice.call(document.querySelectorAll('#nav a'));
@@ -129,7 +130,8 @@ var C={
     '  <span class="c">show version</span>             ficha rápida',
     '  <span class="c">show ip interface brief</span>  mis habilidades',
     '  <span class="c">proyectos</span>                lista de proyectos',
-    '  <span class="c">proyecto &lt;n&gt;</span>             abre un proyecto (1-9)',
+    '  <span class="c">proyecto &lt;n&gt;</span>             abre un proyecto (1-8)',
+    '  <span class="c">cv</span>                       descarga mi CV (PDF)',
     '  <span class="c">traceroute</span>               mi trayectoria',
     '  <span class="c">certificaciones</span>          cursos y logros',
     '  <span class="c">contacto</span>                 cómo escribirme',
@@ -160,7 +162,7 @@ var C={
   'show running-config':function(){out('<span class="d">!</span>\nhostname HUGO-R1\n<span class="d">!</span>\ninterface Redes\n description Cisco IOS · OSPF · EIGRP · VLAN\n no shutdown\n<span class="d">!</span>\ninterface Sistemas\n description Windows Server · AD · Linux\n no shutdown\n<span class="d">!</span>\ninterface BasesDeDatos\n description MySQL · Oracle\n no shutdown\n<span class="d">!</span>\nend');}
 };
 C['sobre-mi']=function(){go('sobre-mi','sobre mí');};C.about=C['sobre-mi'];C.skills=C['show ip interface brief'];C.habilidades=C.skills;
-C.trayectoria=C.traceroute;C.cv=C['cat cv.txt'];C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
+C.trayectoria=C.traceroute;C.cv=C['cat cv.txt'];C.cv=function(){out('Descargando CV… <a href="/CV-Hugo-Gonzalez-Garcia.pdf" download>CV-Hugo-Gonzalez-Garcia.pdf</a>');location.href='/CV-Hugo-Gonzalez-Garcia.pdf';};C['show projects']=C.proyectos;C['show skills']=C['show ip interface brief'];C['show contact']=C.contacto;C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
 var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">Si no se abre:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">abrir la web del restaurante</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/proyectos/#p5';},function(){location.href='/proyectos/#laboratorios';},function(){location.href='/proyectos/#seguridad';},function(){openDlg('hoteles');}];
 function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var l=c.toLowerCase();
   if(c){hist.push(c);hi=hist.length;}
@@ -171,10 +173,11 @@ function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var 
   out('<span class="r">% Invalid input detected at \'^\' marker.</span>\n<span class="d">Comando desconocido: "'+esc(c)+'". Escribe</span> <span class="c">help</span>');
 }
 form.addEventListener('submit',function(e){e.preventDefault();run(inp.value);inp.value='';});
-var ALL=Object.keys(C).concat(['proyecto 1','proyecto 2','proyecto 3','proyecto 4','proyecto 5','proyecto 6','proyecto 7','proyecto 8','proyecto 9']);
+var ALL=Object.keys(C).concat(['proyecto 1','proyecto 2','proyecto 3','proyecto 4','proyecto 5','proyecto 6','proyecto 7','proyecto 8']);
 inp.addEventListener('keydown',function(e){
   if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];}e.preventDefault();}
   else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi];}else{hi=hist.length;inp.value='';}e.preventDefault();}
+  else if(e.key==='Escape'){inp.value='';}
   else if(e.key==='Tab'){var v=inp.value.toLowerCase();if(!v)return;var m=ALL.filter(function(x){return x.indexOf(v)===0;});
     if(m.length===1){inp.value=m[0];e.preventDefault();}else if(m.length>1){e.preventDefault();echo(inp.value);out('<span class="d">'+m.join('   ')+'</span>');}}
   else if(e.key==='l'&&e.ctrlKey){e.preventDefault();C.clear();}

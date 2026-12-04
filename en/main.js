@@ -20,7 +20,7 @@ var IFS=[
   ['Gi0/3','Systems',['Windows Server','Active Directory','Linux','Users and permissions'],'labs',[['Systems lab','/en/projects/#p5']]],
   ['Gi0/4','Services',['DHCP','DNS','Web server'],'labs',[['Systems lab','/en/projects/#p5']]],
   ['Gi0/5','Virtualisation',['VirtualBox','VMware','Docker'],'labs',[['Systems lab','/en/projects/#p5'],['ReservaHoteles on Docker','/en/projects/#p6']]],
-  ['Gi0/6','Databases',['MySQL','Oracle','MySQL Workbench','Triggers','Stored procedures and functions'],'labs',[['Triggers for a shop','/en/projects/#p3'],['ReservaHoteles','/en/projects/#p6']]],
+  ['Gi0/6','Databases',['MySQL','Oracle · covered in class','MySQL Workbench','Triggers','Stored procedures and functions'],'labs',[['Triggers for a shop','/en/projects/#p3'],['ReservaHoteles','/en/projects/#p6']]],
   ['Gi0/7','Development',['HTML','CSS','JavaScript','Python','Arduino'],'labs',[['La Casa Antigua 1899','/en/projects/#p2'],['Robotics Masters','/en/projects/#p1'],['Discord and Telegram bots (free service)','/en/help/#bots']]],
   ['Gi0/8','Cybersecurity',['Nmap','IPsec VPN','Cisco ASA','RADIUS / AAA','Port security','Cryptography','PKI'],'labs',[['Cybersecurity labs','/en/projects/#laboratorios'],['Security and high availability','/en/projects/#seguridad']]],
   ['Gi0/9','Cloud',['AWS','IAM','Amazon S3','AWS Console'],'aprendiendo',[['AWS Skill Builder labs','/en/experience/']]],
@@ -53,12 +53,13 @@ function drawNode(n,isCore){
   var led=el('circle',{cx:w-12,cy:12,r:3.5,fill:'#3ddc84'});g.appendChild(led);
   var t=el('text',{x:14,y:isCore?34:24,'class':'ttl'});t.textContent=n.t;g.appendChild(t);
   var s=el('text',{x:14,y:isCore?52:40,'class':'sub'});s.textContent=n.s;g.appendChild(s);
-  if(!isCore){g.setAttribute('tabindex','0');g.setAttribute('role','link');g.setAttribute('aria-label',n.t+' '+n.s);
+  var host=g;
+  if(!isCore){host=el('a',{href:(n.id==='contacto'||n.id==='consola')?'#'+n.id:'/en/'+SL[n.id]+'/','aria-label':n.t+' ('+n.s+')'});host.appendChild(g);
     var go=function(){burst(n);setTimeout(function(){var d=document.getElementById(n.id);if(d&&(n.id==='contacto'||n.id==='consola'))d.scrollIntoView({behavior:reduce?'auto':'smooth'});else location.href='/en/'+SL[n.id]+'/';},reduce?0:380);};
-    g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
-    g.addEventListener('mouseenter',function(){lines[n.id].classList.add('hot');});
-    g.addEventListener('mouseleave',function(){lines[n.id].classList.remove('hot');});}
-  gN.appendChild(g);
+    host.addEventListener('click',function(e){e.preventDefault();go();});
+    host.addEventListener('mouseenter',function(){lines[n.id].classList.add('hot');});
+    host.addEventListener('mouseleave',function(){lines[n.id].classList.remove('hot');});}
+  gN.appendChild(host);
 }
 N.forEach(function(n){drawNode(n,false);});drawNode(core,true);
 
@@ -73,9 +74,9 @@ function loop(ts){
     p.c.setAttribute('cx',a.x+(b.x-a.x)*t);p.c.setAttribute('cy',a.y+(b.y-a.y)*t);
     p.c.setAttribute('opacity',Math.sin(Math.PI*t).toFixed(2));
     if(t>=1){p.c.remove();return false;}return true;});
-  requestAnimationFrame(loop);
+  if(!document.hidden)requestAnimationFrame(loop);
 }
-if(!reduce)requestAnimationFrame(loop);
+if(!reduce){requestAnimationFrame(loop);document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(loop);});}
 
 /* ---------- navegación activa ---------- */
 var navLinks=[].slice.call(document.querySelectorAll('#nav a'));
@@ -129,7 +130,8 @@ var C={
     '  <span class="c">show version</span>             quick facts',
     '  <span class="c">show ip interface brief</span>  my skills',
     '  <span class="c">projects</span>                 list of projects',
-    '  <span class="c">project &lt;n&gt;</span>              open a project (1-9)',
+    '  <span class="c">project &lt;n&gt;</span>              open a project (1-8)',
+    '  <span class="c">cv</span>                       download my CV (PDF)',
     '  <span class="c">traceroute</span>               my journey',
     '  <span class="c">certifications</span>           courses and achievements',
     '  <span class="c">contact</span>                  how to reach me',
@@ -160,7 +162,7 @@ var C={
   'show running-config':function(){out('<span class="d">!</span>\nhostname HUGO-R1\n<span class="d">!</span>\ninterface Networks\n description Cisco IOS · OSPF · EIGRP · VLAN\n no shutdown\n<span class="d">!</span>\ninterface Systems\n description Windows Server · AD · Linux\n no shutdown\n<span class="d">!</span>\ninterface Databases\n description MySQL · Oracle\n no shutdown\n<span class="d">!</span>\nend');}
 };
 C.about=function(){go('sobre-mi','about me');};C['sobre-mi']=C.about;C.skills=C['show ip interface brief'];C.habilidades=C.skills;
-C.experience=C.traceroute;C.trayectoria=C.traceroute;C.proyectos=C.projects;C.contacto=C.contact;C.certificaciones=C.certifications;C['sudo contratar']=C['sudo hire'];C.cv=C['cat cv.txt'];C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
+C.experience=C.traceroute;C.trayectoria=C.traceroute;C.proyectos=C.projects;C.contacto=C.contact;C.certificaciones=C.certifications;C['sudo contratar']=C['sudo hire'];C.cv=C['cat cv.txt'];C.cv=function(){out('Downloading CV… <a href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>CV-Hugo-Gonzalez-Garcia-EN.pdf</a>');location.href='/CV-Hugo-Gonzalez-Garcia-EN.pdf';};C['show projects']=C.projects;C['show skills']=C['show ip interface brief'];C['show contact']=C.contact;C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
 var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">If it does not open:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">open the restaurant website</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/en/projects/#p5';},function(){location.href='/en/projects/#laboratorios';},function(){location.href='/en/projects/#seguridad';},function(){openDlg('hoteles');}];
 function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var l=c.toLowerCase();
   if(c){hist.push(c);hi=hist.length;}
@@ -171,10 +173,11 @@ function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var 
   out('<span class="r">% Invalid input detected at \'^\' marker.</span>\n<span class="d">Unknown command: "'+esc(c)+'". Type</span> <span class="c">help</span>');
 }
 form.addEventListener('submit',function(e){e.preventDefault();run(inp.value);inp.value='';});
-var ALL=['help','whoami','show version','show ip interface brief','projects','traceroute','certifications','contact','ping hugo','sudo hire','clear','ls','cat cv.txt','date','exit','enable','show running-config','about','skills','experience','cv'].concat(['project 1','project 2','project 3','project 4','project 5','project 6','project 7','project 8','project 9']);
+var ALL=['help','whoami','show version','show ip interface brief','projects','traceroute','certifications','contact','ping hugo','sudo hire','clear','ls','cat cv.txt','date','exit','enable','show running-config','about','skills','experience','cv','show projects','show skills','show contact'].concat(['project 1','project 2','project 3','project 4','project 5','project 6','project 7','project 8']);
 inp.addEventListener('keydown',function(e){
   if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];}e.preventDefault();}
   else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi];}else{hi=hist.length;inp.value='';}e.preventDefault();}
+  else if(e.key==='Escape'){inp.value='';}
   else if(e.key==='Tab'){var v=inp.value.toLowerCase();if(!v)return;var m=ALL.filter(function(x){return x.indexOf(v)===0;});
     if(m.length===1){inp.value=m[0];e.preventDefault();}else if(m.length>1){e.preventDefault();echo(inp.value);out('<span class="d">'+m.join('   ')+'</span>');}}
   else if(e.key==='l'&&e.ctrlKey){e.preventDefault();C.clear();}

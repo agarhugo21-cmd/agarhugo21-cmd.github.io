@@ -56,15 +56,24 @@
 
   /* ---------- aviso y panel ---------- */
   var bn;
-  function closeBanner(){if(bn){bn.remove();bn=null;}}
+  var back=null;
+  function closeBanner(){if(bn){bn.remove();bn=null;if(back&&back.focus)back.focus();back=null;}}
   function banner(){
     if(bn)return;
-    bn=document.createElement('div');bn.className='ck-bar';bn.setAttribute('role','region');bn.setAttribute('aria-label',T.title);
+    back=document.activeElement;
+    bn=document.createElement('div');bn.className='ck-bar';bn.setAttribute('role','dialog');bn.setAttribute('aria-modal','true');bn.setAttribute('aria-label',T.title);bn.tabIndex=-1;
     bn.innerHTML='<p><b class="ck-t">'+T.title+'</b> '+T.text+' <a href="'+T.policy+'">'+T.more+'</a></p>'+
       '<div class="ck-acts"><button type="button" class="btn" data-ck="config">'+T.config+'</button><button type="button" class="btn" data-ck="reject">'+T.reject+'</button><button type="button" class="btn" data-ck="accept">'+T.accept+'</button></div>';
     bn.addEventListener('click',function(e){var b=e.target.closest('[data-ck]');if(!b)return;
       var a=b.dataset.ck;if(a==='accept'){set(true);closeBanner();}else if(a==='reject'){set(false);closeBanner();}else panel();});
+    bn.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){closeBanner();return;}
+      if(e.key==='Tab'){var f=bn.querySelectorAll('a,button'),first=f[0],last=f[f.length-1];   /* el foco no sale del aviso */
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+    });
     document.body.appendChild(bn);
+    var ok=bn.querySelector('[data-ck="accept"]');setTimeout(function(){if(ok&&bn)ok.focus();},0);
   }
   var dl;
   function panel(){
@@ -89,7 +98,12 @@
   function init(){
     apply();
     document.querySelectorAll('[data-cookies]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();panel();});});
-    if(!get())banner();
+    /* Sin consentimiento no se carga nada de terceros, así que el aviso no aparece al entrar:
+       solo cuando alguien empieza a usar un formulario que necesita hCaptcha. */
+    if(!get())document.querySelectorAll('form').forEach(function(f){
+      if(!f.querySelector('.h-captcha'))return;
+      f.addEventListener('focusin',function once(){f.removeEventListener('focusin',once);if(!get())banner();});
+    });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
