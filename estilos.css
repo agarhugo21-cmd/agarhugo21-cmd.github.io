@@ -800,3 +800,10 @@ table.inc .btn{padding:8px 12px;font-size:13.5px;white-space:nowrap}
 .faq-i summary:hover{color:var(--cyan)}
 .faq-i p{margin:0;padding:0 18px 18px;color:var(--fg-2);font-size:15.5px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){.faq-i summary::after{transition:none}}
+
+/* móvil: vuelve el mapa con el router central; la rejilla queda debajo para pulsar cómodo */
+@media (max-width:640px){
+  .topo{display:flex;flex-direction:column;gap:14px}
+  .topo svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
+  .topo .tip{display:none}
+}
