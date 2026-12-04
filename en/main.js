@@ -15,7 +15,7 @@ tick();setInterval(tick,30000);
 
 /* ---------- habilidades (niveles tomados de su CV en Notion) ---------- */
 var IFS=[
-  ['Gi0/1','Networks',['Packet Tracer','Cisco IOS','RIP','OSPF','EIGRP','VLAN and inter-VLAN','TCP/IP','Subnetting'],'labs',[['Enterprise network in Packet Tracer','/en/projects/#p4'],['Packet Tracer labs','/en/projects/#laboratorios']]],
+  ['Gi0/1','Networks',['Packet Tracer','Cisco IOS','RIP','OSPF','EIGRP','VLAN and inter-VLAN','TCP/IP','Subnetting'],'solida',[['Enterprise network in Packet Tracer','/en/projects/#p4'],['Packet Tracer labs','/en/projects/#laboratorios']]],
   ['Gi0/2','Hardware',['PC assembly','Maintenance'],'solida'],
   ['Gi0/3','Systems',['Windows Server','Active Directory','PowerShell','Linux','Users and permissions'],'labs',[['Systems lab','/en/projects/#p5']]],
   ['Gi0/4','Services',['DHCP','DNS','Web server'],'labs',[['Systems lab','/en/projects/#p5']]],
@@ -172,7 +172,7 @@ C.about=function(){go('sobre-mi','about me');};C['sobre-mi']=C.about;C.skills=C[
 C.experience=C.traceroute;C.trayectoria=C.traceroute;C.proyectos=C.projects;C.contacto=C.contact;C.certificaciones=C.certifications;C['sudo contratar']=C['sudo hire'];C.cv=C['cat cv.txt'];C.cv=function(){out('Downloading CV… <a href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>CV-Hugo-Gonzalez-Garcia-EN.pdf</a>');location.href='/CV-Hugo-Gonzalez-Garcia-EN.pdf';};C['show projects']=C.projects;C['show skills']=C['show ip interface brief'];C['show contact']=C.contact;C['show run']=C['show running-config'];C['sh ip int br']=C['show ip interface brief'];C.ping=C['ping hugo'];
 /* ---------- comandos añadidos: interfaces, inventario, subredes, historial y ayuda ---------- */
 function pad(s,n){s=String(s);while(s.length<n)s+=' ';return s;}
-var LVL={labs:'Used in labs and coursework',solida:'Solid base',aprendiendo:'Learning',b2:'B2 level'};
+var LVL={labs:'Used in labs and coursework',solida:'Confident',aprendiendo:'Learning',b2:'B2 level'};
 C['show interfaces']=function(){var s='';IFS.forEach(function(r){
   s+='<span class="w">'+r[0]+'</span> <span class="g">is up, line protocol is up</span>\n  Area: '+esc(r[1])+'\n  Skills: '+r[2].map(esc).join(', ')+'\n  Level: '+(LVL[r[3]]||r[3])+'\n';
   s+='  Shown in: '+(r[4]?r[4].map(function(e){return '<a href="'+e[1]+'">'+esc(e[0])+'</a>';}).join(' · '):'<span class="d">no published project yet</span>')+'\n\n';});
