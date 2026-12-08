@@ -812,3 +812,22 @@ table.inc .btn{padding:8px 12px;font-size:13.5px;white-space:nowrap}
 #nodes rect.hit{fill:transparent;stroke:none;pointer-events:all}
 #nodes a:hover .node rect{stroke:var(--cyan);fill:#162334}
 #nodes a:hover~line,#nodes a{cursor:pointer}
+
+/* ---------- laboratorios: 5 fichas en un grupo y esquema del Simulacro 2 ---------- */
+@media (min-width:981px){
+  .labs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .labs>.lab{grid-column:span 2}
+  .labs>.lab:last-child:nth-child(3n+1){grid-column:1/-1}
+  .labs>.lab:nth-last-child(2):nth-child(3n+1),.labs>.lab:last-child:nth-child(3n+2){grid-column:span 3}
+}
+.lt-svg .d.lan rect{fill:none;stroke:var(--fg-2);stroke-dasharray:4 4}
+.lt-svg .d.switch text{font-size:20px;fill:var(--fg)}
+.lt-svg .d.lan text{font-size:16px}
+.lt-svg text.lt-k{font-size:18px;fill:var(--dim)}
+.addr-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);margin:6px 0 14px}
+table.addr{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+table.addr th,table.addr td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+table.addr th{font:600 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dim);background:var(--bg-2)}
+table.addr td{color:var(--fg-2)}
+table.addr code{font:500 13px var(--mono);color:var(--fg)}
+table.addr tr:last-child td{border-bottom:0}
