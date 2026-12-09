@@ -303,3 +303,14 @@ legend{padding:0 4px;color:#000}
   .host .screen{height:640px}
   .host::after{content:"Desliza en horizontal para ver toda la pantalla de la máquina →";display:block;position:sticky;left:0;width:100vw;max-width:100%;padding:6px 2px 0;font-size:12px;color:var(--mut)}
 }
+
+/* Escritorio: la hoja de examen ocupa exactamente el alto de la máquina virtual y se desplaza por dentro,
+   así las dos columnas quedan igual de altas y no hay hueco vacío a la izquierda al bajar */
+@media (min-width:1001px){
+  .main{align-items:stretch}
+  .sheet{contain:size;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;position:relative}
+  .sheet::-webkit-scrollbar{width:8px}.sheet::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .sheet .tk.done ul{display:none}
+  .sheet .tk.done h3::after{content:"Hecho";margin-left:auto;font-size:11px;font-weight:600;color:var(--ok);letter-spacing:.02em}
+  .sheet .tk.done h3{display:flex;align-items:center;gap:6px}
+}

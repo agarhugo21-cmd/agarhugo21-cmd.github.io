@@ -156,3 +156,11 @@ details.card summary{cursor:pointer;font-weight:600;min-height:28px}
 .tsol li.d code{background:var(--okbg);color:var(--okink)}
 .tsol li.x code{background:var(--badbg);color:var(--badink)}
 .tsol li.d::marker{color:var(--ok)}.tsol li.x::marker{color:var(--bad)}
+
+/* Escritorio: la hoja de examen ocupa el mismo alto que la topología y la consola y se desplaza por dentro,
+   así las dos columnas quedan igual de altas y no hay hueco vacío a la izquierda al bajar */
+@media (min-width:1061px){
+  .main{align-items:stretch}
+  .sheet{contain:size;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .sheet::-webkit-scrollbar{width:8px}.sheet::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+}
