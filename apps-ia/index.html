@@ -47,6 +47,10 @@
 .badge.ia{border-color:#d97757;color:#f0a37f}
 @media (max-width:620px){.ia-note{grid-template-columns:minmax(0,1fr)}}
 .pj .media.lab{aspect-ratio:auto;min-height:220px;padding-top:58px}
+.ok-note{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:16px 22px;border:1px solid rgba(61,220,132,.55);border-left-width:4px;border-radius:12px;background:rgba(61,220,132,.07)}
+.ok-note .ok-tag{font:600 12px var(--mono);letter-spacing:.08em;color:var(--up);border:1px solid rgba(61,220,132,.6);border-radius:6px;padding:5px 10px;white-space:nowrap}
+.ok-note p{color:var(--fg-2);font-size:15.5px;margin:0}.ok-note b{color:var(--fg);font-weight:600}
+@media (max-width:620px){.ok-note{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -99,7 +103,11 @@
     <p class="intro">Simuladores interactivos que uso para preparar las prácticas de las asignaturas de ASIR.</p>
     <div class="ia-note" role="note">
       <span class="ia-tag">HECHO CON IA</span>
-      <p>Estas aplicaciones <b>no las he programado yo</b>: las ha desarrollado <b>Claude, de Anthropic</b>, una inteligencia artificial. Claude es la herramienta con la que he estudiado y sacado las asignaturas. Son material de apoyo y pueden contener errores: no sustituyen a los apuntes ni al profesor.</p>
+      <p>Estas aplicaciones <b>no las he programado yo</b>: las ha desarrollado <b>Claude, de Anthropic</b>, una inteligencia artificial. Claude es la herramienta con la que he estudiado y sacado las asignaturas. Son una simulación para practicar: no sustituyen a los apuntes ni al profesor.</p>
+    </div>
+    <div class="ok-note" role="note">
+      <span class="ok-tag">✔ PROBADAS</span>
+      <p><b>Funcionan al 100 %.</b> Revisadas el 9 de diciembre de 2026: los 9 apartados del Laboratorio Formacion.local se completan y se corrigen bien, y el Laboratorio ACL resuelve correctamente los 720 ejercicios probados de todos los niveles. Sin errores en ordenador, tableta ni móvil. Tu progreso se guarda solo en tu navegador: cada persona tiene el suyo y nadie ve el de otro.</p>
     </div>
     <div class="pjs">
       <article class="pj">

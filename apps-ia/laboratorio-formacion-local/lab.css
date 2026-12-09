@@ -294,3 +294,12 @@ legend{padding:0 4px;color:#000}
 .adp svg{width:40px;height:40px;flex:none}
 .adp div{line-height:1.35}
 .fsb{max-height:200px}
+
+/* Pantallas estrechas (móvil y tableta vertical): la máquina virtual mantiene tamaño de escritorio
+   y se desplaza en horizontal con el dedo, para que ninguna ventana quede cortada */
+@media (max-width:960px){
+  .host{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .host .vmtabs,.host .hostbar,.host .screen{min-width:920px}
+  .host .screen{height:640px}
+  .host::after{content:"Desliza en horizontal para ver toda la pantalla de la máquina →";display:block;position:sticky;left:0;width:100vw;max-width:100%;padding:6px 2px 0;font-size:12px;color:var(--mut)}
+}

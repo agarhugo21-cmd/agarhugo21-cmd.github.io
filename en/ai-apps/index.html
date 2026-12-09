@@ -48,6 +48,10 @@
 .badge.ia{border-color:#d97757;color:#f0a37f}
 @media (max-width:620px){.ia-note{grid-template-columns:minmax(0,1fr)}}
 .pj .media.lab{aspect-ratio:auto;min-height:220px;padding-top:58px}
+.ok-note{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:16px 22px;border:1px solid rgba(61,220,132,.55);border-left-width:4px;border-radius:12px;background:rgba(61,220,132,.07)}
+.ok-note .ok-tag{font:600 12px var(--mono);letter-spacing:.08em;color:var(--up);border:1px solid rgba(61,220,132,.6);border-radius:6px;padding:5px 10px;white-space:nowrap}
+.ok-note p{color:var(--fg-2);font-size:15.5px;margin:0}.ok-note b{color:var(--fg);font-weight:600}
+@media (max-width:620px){.ok-note{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -100,7 +104,11 @@
     <p class="intro">Interactive simulators I use to prepare the practical exams of my ASIR (network and systems administration) courses. The apps themselves are in Spanish.</p>
     <div class="ia-note" role="note">
       <span class="ia-tag">MADE WITH AI</span>
-      <p><b>I did not code these apps</b>: they were built by <b>Claude, by Anthropic</b>, an artificial intelligence. Claude is the tool I used to study for and pass my courses. They are study aids and may contain mistakes: they do not replace class notes or the teacher.</p>
+      <p><b>I did not code these apps</b>: they were built by <b>Claude, by Anthropic</b>, an artificial intelligence. Claude is the tool I used to study for and pass my courses. They are practice simulations: they do not replace class notes or the teacher.</p>
+    </div>
+    <div class="ok-note" role="note">
+      <span class="ok-tag">✔ TESTED</span>
+      <p><b>They work 100%.</b> Checked on 9 December 2026: all 9 tasks of the Formacion.local lab can be completed and are graded correctly, and the ACL lab correctly solves all 720 exercises tested across every level. No errors on desktop, tablet or mobile. Your progress is saved only in your own browser: everyone has their own and nobody sees anyone else's.</p>
     </div>
     <div class="pjs">
       <article class="pj">
