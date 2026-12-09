@@ -831,3 +831,7 @@ table.addr th{font:600 11.5px var(--mono);letter-spacing:.05em;text-transform:up
 table.addr td{color:var(--fg-2)}
 table.addr code{font:500 13px var(--mono);color:var(--fg)}
 table.addr tr:last-child td{border-bottom:0}
+
+/* ---------- menú con 6 apartados (incluye 60 apps IA): números siempre visibles ---------- */
+@media (max-width:1240px){.nav a small{display:inline}}
+@media (max-width:1160px){.bar .nav{display:none}.menu-btn{display:flex}.bar-ctas{margin-left:auto}}

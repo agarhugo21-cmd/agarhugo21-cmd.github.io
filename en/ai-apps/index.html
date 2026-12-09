@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-made study apps · Hugo González García</title>
+<meta name="description" content="Interactive simulators for studying networking and systems administration (Windows Server and Cisco ACLs), built by Claude, by Anthropic (artificial intelligence).">
+<meta property="og:title" content="AI-made study apps · Hugo González García">
+<meta property="og:description" content="Interactive simulators for studying networking and systems administration (Windows Server and Cisco ACLs), built by Claude, by Anthropic (artificial intelligence).">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://hugogonzalezgarcia.es/en/ai-apps/">
+<link rel="alternate" hreflang="es" href="https://hugogonzalezgarcia.es/apps-ia/">
+<link rel="alternate" hreflang="en" href="https://hugogonzalezgarcia.es/en/ai-apps/">
+<link rel="alternate" hreflang="x-default" href="https://hugogonzalezgarcia.es/apps-ia/">
+<meta name="author" content="Hugo González García">
+<meta name="robots" content="index, follow">
+<meta property="og:url" content="https://hugogonzalezgarcia.es/en/ai-apps/">
+<meta property="og:site_name" content="Hugo González García">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://hugogonzalezgarcia.es/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugo González García · Systems, networks and databases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hugogonzalezgarcia.es/og.png">
+<meta name="theme-color" content="#0a0f16">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hugo González García","url":"https://hugogonzalezgarcia.es/en/","image":"https://hugogonzalezgarcia.es/og.png",
+"jobTitle":"Network and Systems Administration (ASIR) student",
+"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},
+"alumniOf":[{"@type":"EducationalOrganization","name":"Digitech FP Madrid","url":"https://www.digitechfp.com"},{"@type":"EducationalOrganization","name":"Colegio Paula Frassinetti"}],
+"knowsAbout":["Cisco networks","OSPF","EIGRP","VLAN","Windows Server","Active Directory","Linux","MySQL","Oracle","Python","HTML","CSS","JavaScript"],
+"award":"ASTI Robotics Challenge 2026 finalist",
+"sameAs":["https://www.linkedin.com/in/hugo-gonz%C3%A1lez-garc%C3%ADa-54010b175/","https://github.com/agarhugo21-cmd"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="/estilos.css?v=202612091230">
+<style>
+.ia-note{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:18px 22px;border:1px solid #d97757;border-left-width:4px;border-radius:12px;background:rgba(217,119,87,.08)}
+.ia-note .ia-tag{font:600 12px var(--mono);letter-spacing:.08em;color:#f0a37f;border:1px solid #d97757;border-radius:6px;padding:5px 10px;white-space:nowrap}
+.ia-note p{color:var(--fg-2);font-size:15.5px;margin:0}
+.ia-note b{color:var(--fg);font-weight:600}
+.pj .media.lab{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#11202e,#0b121b);font:500 13px/1.7 var(--mono);color:#cfe0f2;padding:20px;text-align:left}
+.pj .media.lab pre{margin:0;white-space:pre-wrap}
+.pj .media.lab .c{color:var(--cyan)} .pj .media.lab .g{color:var(--up)} .pj .media.lab .d{color:#5d6d82}
+.badge.ia{border-color:#d97757;color:#f0a37f}
+@media (max-width:620px){.ia-note{grid-template-columns:minmax(0,1fr)}}
+.pj .media.lab{aspect-ratio:auto;min-height:220px;padding-top:58px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="host" href="/en/"><span class="led blink"></span><span><b>HUGO-R1</b><span class="full">#</span></span></a>
+    <ul class="nav" id="nav">
+      <li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="/en/about/"><small>10</small>about me</a></li>
+      <li><a href="/en/skills/"><small>20</small>skills</a></li>
+      <li><a href="/en/projects/"><small>30</small>projects</a></li>
+      <li><a href="/en/experience/"><small>40</small>experience</a></li>
+      <li><a href="/en/help/"><small>50</small>IT help</a></li>
+      <li><a href="/en/ai-apps/" data-cur="1" class="on" aria-current="page"><small>60</small>AI apps</a></li>
+    </ul>
+    <span class="uptime" id="uptime">uptime ASIR: —</span>
+    <div class="bar-ctas">
+      <a class="lang-sw" href="/apps-ia/" hreflang="es" lang="es" title="Versión en español"><span>ES</span><span class="on">EN</span></a>
+      <a class="bar-link" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>CV ↓</a>
+      <a class="cta-sm" href="/en/contact/">Contact</a>
+    </div>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <div class="mnav-in">
+      <a style="--k:0" href="/en/about/"><small>10</small>About me</a>
+      <a style="--k:1" href="/en/skills/"><small>20</small>Skills</a>
+      <a style="--k:2" href="/en/projects/"><small>30</small>Projects</a>
+      <a style="--k:3" href="/en/experience/"><small>40</small>Experience</a>
+      <a style="--k:5" href="/en/help/"><small>50</small>IT help</a>
+      <a style="--k:5" href="/en/ai-apps/" data-cur="1" class="on" aria-current="page"><small>60</small>AI study apps</a>
+      <a style="--k:6" href="/en/contact/"><small>99</small>Contact</a>
+      <div class="mnav-ctas" style="--k:7">
+        <a class="lang-sw m" href="/apps-ia/" hreflang="es" lang="es" title="Versión en español"><span>ES</span><span class="on">EN</span></a>
+        <a class="cta-sm" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>Download CV ↓</a>
+      </div>
+    </div>
+  </nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section id="apps-ia" class="page-top">
+  <div class="wrap">
+    <div class="sec-head"><span class="vlan">VLAN 60</span><span class="subnet">10.0.60.0/24 · AI apps</span></div>
+    <p class="crumb"><a href="/en/">← Back to the map</a></p>
+    <h1 class="ay-h1">AI-made study apps</h1>
+    <p class="intro">Interactive simulators I use to prepare the practical exams of my ASIR (network and systems administration) courses. The apps themselves are in Spanish.</p>
+    <div class="ia-note" role="note">
+      <span class="ia-tag">MADE WITH AI</span>
+      <p><b>I did not code these apps</b>: they were built by <b>Claude, by Anthropic</b>, an artificial intelligence. Claude is the tool I used to study for and pass my courses. They are study aids and may contain mistakes: they do not replace class notes or the teacher.</p>
+    </div>
+    <div class="pjs">
+      <article class="pj">
+        <div class="media lab">
+          <span class="badge ia"><span class="led amber"></span>Made with Claude · Anthropic</span>
+<pre><span class="d">PS C:\Users\Administrador&gt;</span> <span class="c">Install-WindowsFeature</span> AD-Domain-Services
+<span class="g">Success  Restart Needed  Exit Code</span>
+<span class="g">True     No              Success</span>
+<span class="d">PS C:\&gt;</span> <span class="c">Get-ADDomain</span> | select DNSRoot
+<span class="g">Formacion.local</span></pre>
+        </div>
+        <div class="bd">
+          <p class="if-line">Gi0/6 · <b>up/up</b> · systems · AI study aid</p>
+          <h3>Laboratorio Formacion.local</h3>
+          <p>Practical exam simulator with two Windows Server 2012 R2 machines and one Windows 10 Pro. You install the Active Directory role, promote the domain controller, join the machines, create users, groups and OUs, delegate control and back up the DHCP database. The exam sheet grades itself.</p>
+          <div class="nums"><div><b>3</b><span>virtual machines</span></div><div><b>9</b><span>tasks</span></div></div>
+          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>DHCP</span><span>PowerShell</span></div>
+          <div class="acts"><a class="btn pri" href="/apps-ia/laboratorio-formacion-local/index.html" target="_blank" rel="noopener">Open the lab (Spanish) ↗</a></div>
+        </div>
+      </article>
+      <article class="pj">
+        <div class="media lab">
+          <span class="badge ia"><span class="led amber"></span>Made with Claude · Anthropic</span>
+<pre><span class="d">SW-L3(config)#</span> <span class="c">ip access-list extended</span> VLAN10_IN
+<span class="d">SW-L3(config-ext-nacl)#</span> deny tcp 192.168.10.0 0.0.0.255 any eq 22
+<span class="d">SW-L3(config-ext-nacl)#</span> permit ip any any
+<span class="d">SW-L3#</span> <span class="c">show access-lists</span>
+<span class="g">  10 deny tcp ... eq 22 (4 matches)</span></pre>
+        </div>
+        <div class="bd">
+          <p class="if-line">Gi0/7 · <b>up/up</b> · networking · AI study aid</p>
+          <h3>Laboratorio ACL</h3>
+          <p>Packet Tracer-style simulator for Cisco access control lists. It generates a different exercise every time, with layer 3 switches or routers, VLANs and PCs. You type commands into an IOS console, test traffic from the PCs, and get hints, the solution and quick wildcard and port drills.</p>
+          <div class="nums"><div><b>3</b><span>levels</span></div><div><b>∞</b><span>exercises</span></div></div>
+          <div class="chips"><span>Cisco IOS</span><span>ACL</span><span>VLAN</span><span>IPv6</span></div>
+          <div class="acts"><a class="btn pri" href="/apps-ia/laboratorio-acl/index.html" target="_blank" rel="noopener">Open the lab (Spanish) ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/en/ai-apps/">AI-made study apps</a> · <a href="/en/tools/">Subnet calculator</a> · <a href="/en/privacy/">Privacy and legal notice</a> · <a href="/en/privacy/#cookies" data-cookies>Cookies</a> · HUGO-R1 · all interfaces up</span></div></footer>
+
+<script src="/en/main.js?v=202612091230"></script>
+<script src="/cookies.js?v=202612041330"></script>
+<script>
+/* ---------- formulario de ayuda ---------- */
+(function(){
+  var W3F_KEY='a6db93aa-3311-4868-9f0c-7cc693b6d7f8'; // clave pública de web3forms.com
+  var f=document.getElementById('ay-form'); if(!f) return;
+  var msg=document.getElementById('ay-msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.className='ay-msg';
+    if(!f.checkValidity()){msg.className='ay-msg err';msg.textContent='Fill in your name, how to reach you and your message, and tick the box.';return;}
+    if(f.botcheck.checked) return;
+    var d={nombre:f.nombre.value.trim(),contacto:f.contacto.value.trim(),motivo:f.motivo.value,preferencia:f.preferencia.value,mensaje:f.mensaje.value.trim()};
+    var texto='Nombre: '+d.nombre+'\nContacto: '+d.contacto+'\nMotivo: '+d.motivo+'\nPrefiere: '+d.preferencia+'\n\n'+d.mensaje;
+    if(!W3F_KEY){
+      location.href='mailto:agarhugo21@gmail.com?subject='+encodeURIComponent(d.motivo+': '+d.nombre)+'&body='+encodeURIComponent(texto);
+      msg.textContent='Your email app has opened with the message ready. Just press Send.';return;
+    }
+    var b=f.querySelector('button'); b.disabled=true; msg.textContent='Enviando…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:W3F_KEY,subject:'Web · '+d.motivo+': '+d.nombre,from_name:'hugogonzalezgarcia.es',nombre:d.nombre,contacto:d.contacto,motivo:d.motivo,preferencia:d.preferencia,mensaje:d.mensaje})})
+    .then(function(r){return r.json();}).then(function(j){
+      if(j.success){f.reset();msg.className='ay-msg ok';msg.textContent='Received! I will reply as soon as possible.';}
+      else throw 0;
+    }).catch(function(){msg.className='ay-msg err';msg.textContent='It could not be sent. Message me on WhatsApp or call me on +34 620 591 880.';})
+    .finally(function(){b.disabled=false;});
+  });
+})();
+
+/* ---------- menú flotante, progreso y animaciones ---------- */
+(function(){
+  var bar=document.getElementById('bar'),prog=document.getElementById('progress'),btn=document.getElementById('menu-btn'),mnav=document.getElementById('mnav');
+  function onScroll(){var h=document.documentElement,y=h.scrollTop,m=h.scrollHeight-h.clientHeight;bar.classList.toggle('scrolled',y>12);prog.style.setProperty('--p',m>0?(y/m).toFixed(4):0);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');mnav.classList.toggle('open',o);}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true');});
+  mnav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  document.addEventListener('click',function(e){if(!bar.contains(e.target))setMenu(false);});
+  if('IntersectionObserver' in window){
+    var ml=[].slice.call(mnav.querySelectorAll('.mnav-in > a'));
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ml.forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',a.dataset.cur==='1'||h.slice(-(e.target.id.length+1))==='#'+e.target.id);});});},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var sel='main section .sec-head, main section h2, main section .intro, .ay-lead, .ay-card, .pj, .hop, .cert, .cc, .ay-biz, .ay-how, .ay-safe, .ay-cta, #contacto .ay-form, .term-wrap .screen';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return el.getBoundingClientRect().top>window.innerHeight*0.92;});
+  els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel);});el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.classList.add('rv');});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('in');ro.unobserve(el);
+    setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--i');},1400);}});},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){ro.observe(el);});
+})();
+
+/* ---------- menú v3: indicador deslizante y apertura al pasar el ratón ---------- */
+(function(){
+  var nav=document.getElementById("nav"),ind=nav&&nav.querySelector(".nav-ind");
+  if(ind){
+    var links=[].slice.call(nav.querySelectorAll("a"));
+    function go(a){if(!a){ind.style.opacity=0;return;}ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.parentNode.offsetLeft+"px)";ind.style.opacity=1;}
+    function active(){return nav.querySelector("a.on");}
+    links.forEach(function(a){a.addEventListener("mouseenter",function(){go(a);});a.addEventListener("focus",function(){go(a);});});
+    nav.addEventListener("mouseleave",function(){go(active());});
+    new MutationObserver(function(){if(!nav.matches(":hover"))go(active());}).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});
+    window.addEventListener("resize",function(){go(active());});
+  }
+  var bar=document.getElementById("bar"),btn=document.getElementById("menu-btn"),mnav=document.getElementById("mnav");
+  if(!bar||!btn||!mnav||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  var tm;
+  function open(o){btn.setAttribute("aria-expanded",o);btn.setAttribute("aria-label",o?"Close menu":"Open menu");mnav.classList.toggle("open",o);}
+  btn.addEventListener("mouseenter",function(){clearTimeout(tm);if(getComputedStyle(btn).display!=="none")open(true);});
+  mnav.addEventListener("mouseenter",function(){clearTimeout(tm);});
+  bar.addEventListener("mouseleave",function(){tm=setTimeout(function(){open(false);},250);});
+})();
+</script>
+<script src="/efectos.js?v=202611271308"></script>
+</body>
+</html>
