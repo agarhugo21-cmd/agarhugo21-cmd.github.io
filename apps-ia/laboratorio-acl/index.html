@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="author" content="Claude (Anthropic)">
+<meta name="generator" content="Claude, de Anthropic">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio ACL</title>
+<meta name="claude:search" content="Simulador de prácticas de listas de control de acceso (ACL) de Cisco al estilo Packet Tracer. Genera cada vez un ejercicio distinto con switches de capa 3 o routers, VLAN y PCs; escribes los comandos en una consola IOS, pruebas el tráfico desde los PC y una hoja de examen se corrige sola. Incluye pistas por pasos, solución, avisos de errores típicos y retos rápidos de wildcards y puertos.">
+<style>
+/* VOICE: un laboratorio de examen tranquilo y preciso, como sentarse delante de Packet Tracer
+   IDEA: la ventana de Packet Tracer (topología arriba, CLI del equipo) junto a la hoja de examen
+   PICTURE: la topología viva y la consola IOS/PC que realmente se opera
+   COLOUR and TYPE: marco grafito, azul Cisco #049fd9 como único acento, consolas con sus colores reales; Segoe UI + Consolas
+   LAYOUT: topología + consola a la izquierda (ancha), hoja de examen a la derecha; se apila por debajo de 1060px */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf0,#121519);--ink:light-dark(#1b1f24,#e4e7eb);--mut:light-dark(#5a636d,#9aa3ad);--pan:light-dark(#fff,#1b2027);--line:light-dark(#d3d9e0,#2e3742);--host:#23272e;--cisco:#049fd9;--ok:#1e8e3e;--okbg:light-dark(#e3f4e6,#173322);--okink:light-dark(#145c27,#a7e3b5);--warn:#c77700;--warnbg:light-dark(#fff1d6,#3a2a0c);--warnink:light-dark(#7a4a00,#ffd58a);--bad:#c42b1c;--badbg:light-dark(#fde7e9,#3a1416);--badink:light-dark(#8a1c12,#ffb4ab);--hintbg:light-dark(#e8f4fb,#13293a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cisco);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="lab.css">
+<style>
+.ia-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 14px;background:#0a0f16;color:#e6edf5;border-bottom:2px solid #d97757;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+.ia-aviso b{color:#f0a37f;font-weight:600}
+.ia-aviso a{color:#47c6ff;text-decoration:none;white-space:nowrap}
+.ia-aviso a:hover{text-decoration:underline}
+.ia-aviso .sp-ia{flex:1}
+.ia-tag{display:inline-block;padding:2px 8px;border:1px solid #d97757;border-radius:5px;color:#f0a37f;font-weight:600;font-size:12px;letter-spacing:.03em}
+</style>
+</head>
+<body>
+<div class="ia-aviso" role="note">
+  <span class="ia-tag">APOYO HECHO CON IA</span>
+  <span>Desarrollada por <b>Claude, de Anthropic</b> (IA) · Material de apoyo para estudiar ASIR, puede contener errores</span>
+  <span class="sp-ia"></span>
+  <a href="/apps-ia/">← Volver a hugogonzalezgarcia.es</a>
+</div>
+<header class="top">
+  <div class="brand"><b>Laboratorio ACL · Packet Tracer</b><span id="sub">Cargando ejercicio…</span></div>
+  <div class="sp"></div>
+  <div class="prog"><span id="pt">0 / 0 apartados</span><div class="bar"><i id="pb"></i></div></div>
+  <button class="hbtn" id="bExp" aria-pressed="true" title="Muestra por qué ACL y qué línea pasa o se descarta cada paquete">Explicar paquetes</button>
+  <button class="hbtn" id="bSheet" aria-pressed="true">Hoja de examen</button>
+  <button class="hbtn" id="bReset">Reiniciar</button>
+</header>
+<main class="main" id="main">
+  <section>
+    <div class="topo" id="topo"></div>
+    <div id="screen"></div>
+  </section>
+  <aside class="sheet" id="sheet">
+    <div class="card tut" id="tut" aria-live="polite"></div>
+    <div class="card ngen">
+      <h2>Nuevo ejercicio</h2>
+      <div class="gen">
+        <label>Nivel<select id="sLevel"><option value="facil">Aprender paso a paso</option><option value="normal">Normal</option><option value="examen">Examen</option></select></label>
+        <label>Qué practicar<select id="sFocus"><option value="mix">De todo</option><option value="ext">ACL extendidas</option><option value="std">Estándar en VTY (SSH)</option><option value="v6">IPv6</option></select></label>
+        <button class="go" id="bNew">Generar otro ejercicio</button>
+      </div>
+    </div>
+    <div id="win"></div>
+    <div class="card en" id="enun"></div>
+    <div id="tasks" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="card"><h2>Avisos del profesor</h2><div class="logc" id="log"></div></div>
+    <div class="card" id="drill"></div>
+    <details class="card"><summary>Chuleta de ACL</summary><div class="cs">
+      <p><b>Reglas de oro:</b> se lee de arriba abajo · manda la primera coincidencia · al final hay un <code>deny</code> implícito (por eso <code>permit ip any any</code>).</p>
+      <p><b>Estándar</b>: solo origen → en tus prácticas, en <code>line vty</code> para limitar el SSH. <b>Extendida</b>: origen, destino, protocolo y puerto → en la VLAN del origen, de entrada.</p>
+      <p><b>Wildcard</b> = 255.255.255.255 − máscara · /24 <code>0.0.0.255</code> · /26 <code>0.0.0.63</code> · /27 <code>0.0.0.31</code> · /28 <code>0.0.0.15</code> · <code>host X</code> = una IP · <code>any</code> = todas.</p>
+      <p><b>Puertos:</b> FTP <code>tcp range 20 ftp</code> · SSH <code>tcp eq 22</code> · Telnet <code>tcp eq telnet</code> · SMTP <code>tcp eq smtp</code> · DNS <code>udp eq domain</code> · TFTP <code>udp eq tftp</code> · HTTP <code>tcp eq www</code> · SNMP <code>udp range 161 162</code>.</p>
+      <p><b>Crear:</b> <code>ip access-list extended NOMBRE</code> (o <code>standard</code>) → líneas → <code>exit</code>. IPv6: <code>ipv6 access-list NOMBRE</code> con <code>permit ipv6 2001:DB8:ACAD:30::/64 any</code>.</p>
+      <p><b>Aplicar:</b> interfaz → <code>ip access-group NOMBRE in|out</code> · VTY → <code>access-class NOMBRE in</code> · IPv6 → <code>ipv6 traffic-filter</code> / <code>ipv6 access-class</code>.</p>
+      <p><b>Comprobar:</b> <code>show access-lists</code> (coincidencias) · <code>show ip interface</code> · <code>show running-config | section access</code>. Borrar línea: dentro de la ACL, <code>no 20</code>.</p>
+    </div></details>
+  </aside>
+</main>
+<script src="net.js"></script>
+<script src="ios.js"></script>
+<script src="gen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
