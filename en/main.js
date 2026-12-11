@@ -35,14 +35,14 @@ if(!tb.children.length)IFS.forEach(function(r){var tr=document.createElement('tr
 var NS='http://www.w3.org/2000/svg';
 var core={id:'core',x:260,y:240,w:150,h:64,t:'HUGO-R1',s:'core · 10.0.0.1'};
 var N=[
-  {id:'sobre-mi',x:92,y:78,t:'About me',s:'VLAN 10'},
-  {id:'habilidades',x:428,y:78,t:'Skills',s:'VLAN 20'},
-  {id:'proyectos',x:458,y:262,t:'Projects',s:'VLAN 30'},
-  {id:'trayectoria',x:392,y:420,t:'Experience',s:'VLAN 40'},
-  {id:'consola',x:128,y:420,t:'Console',s:'CLI'},
-  {id:'contacto',x:62,y:262,t:'Contact',s:'VLAN 99'},
-  {id:'ayuda',x:260,y:62,t:'Help',s:'VLAN 50'},
-  {id:'apps',x:260,y:430,t:'Apps',s:'VLAN 60'}
+  {id:'sobre-mi',x:86,y:64,t:'About me',s:'VLAN 10'},
+  {id:'habilidades',x:260,y:64,t:'Skills',s:'VLAN 20'},
+  {id:'proyectos',x:434,y:64,t:'Projects',s:'VLAN 30'},
+  {id:'trayectoria',x:434,y:240,t:'Experience',s:'VLAN 40'},
+  {id:'ayuda',x:434,y:416,t:'Help',s:'VLAN 50'},
+  {id:'apps',x:260,y:416,t:'Apps',s:'VLAN 60'},
+  {id:'contacto',x:86,y:416,t:'Contact',s:'VLAN 99'},
+  {id:'consola',x:86,y:240,t:'Console',s:'CLI'}
 ];
 var gL=$('#links'),gP=$('#pkts'),gN=$('#nodes');
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
