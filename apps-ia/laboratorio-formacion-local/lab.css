@@ -295,6 +295,16 @@ legend{padding:0 4px;color:#000}
 .adp div{line-height:1.35}
 .fsb{max-height:200px}
 
+.next{border-left:4px solid #2a6ab4;background:light-dark(#eef4fb,#16304a)}.next.done{border-left-color:var(--ok);background:light-dark(#eaf6ec,#163a22)}
+.diag h2{display:flex;align-items:center;gap:8px}.diag .cnt{background:var(--bad);color:#fff;border-radius:10px;font-size:12px;padding:0 7px}
+.dg{border-left:3px solid var(--warn);padding:4px 8px;margin:6px 0;background:light-dark(#fff8e8,#2e2614)}.dg.e{border-left-color:var(--bad);background:light-dark(#fdecec,#3a1a1a)}
+.dg .fix{color:var(--mut);margin-top:2px}.okmsg{color:var(--ok)}
+.vsum{font-size:12px;color:var(--mut);padding:0 4px}
+.tk .vh{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--mut)}
+.tk ul.vl li::before{border-radius:2px}.tk ul.vl li.ok::before{background:#2a6ab4;border-color:#2a6ab4}
+.ty{padding:6px 0;border-top:1px solid var(--line)}.ty i{color:var(--mut);font-style:normal;font-weight:600}
+
+/* ---- ajustes propios de la versión publicada en hugogonzalezgarcia.es ---- */
 /* Pantallas estrechas (móvil y tableta vertical): la máquina virtual mantiene tamaño de escritorio
    y se desplaza en horizontal con el dedo, para que ninguna ventana quede cortada */
 @media (max-width:960px){

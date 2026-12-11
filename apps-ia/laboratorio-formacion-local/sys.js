@@ -132,7 +132,7 @@ ACT.ethok=c=>{const n=c.n,w=c.w;const s=w.d.stage;const m=S.m[n];
   closeWin(n,w)};
 
 /* ---------- system properties / join ---------- */
-KINDS.sysdm={title:'Propiedades del sistema',dialog:true,single:1,size:[420,470],render:(n,w)=>{const m=S.m[n];const t=fv(w,'t','Nombre de equipo');const full=m.domain&&!m.pend?n+'.'+m.domain:n;
+KINDS.sysdm={title:'Propiedades del sistema',dialog:true,single:1,size:[420,470],render:(n,w)=>{const m=S.m[n];if(m.domain&&!m.pend)markVer('sysdm:'+n);const t=fv(w,'t','Nombre de equipo');const full=m.domain&&!m.pend?n+'.'+m.domain:n;
   let body='';if(t==='Nombre de equipo')body=`<div style="display:flex;gap:10px;align-items:center">${ico('comp','bico')}<div>Windows usa la siguiente información para identificar su equipo en la red.</div></div><div class="fr" style="--lw:150px;margin-top:12px"><label>Descripción del equipo:</label>${inp(w,'desc')}</div><div class="note" style="margin-left:150px">Por ejemplo: "Servidor de producción".</div>
     <div class="fr" style="--lw:150px"><span>Nombre completo de equipo:</span><span>${esc(full)}</span><span>${m.domain?'Dominio:':'Grupo de trabajo:'}</span><span>${esc(m.domain||'WORKGROUP')}</span></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span style="max-width:250px">Para cambiar el nombre de este equipo o cambiar su dominio o grupo de trabajo, haga clic en Cambiar.</span><button class="btn" data-a="cnchg" ${m.pend?'':''}>Cambiar...</button></div>

@@ -1,7 +1,7 @@
 'use strict';
 /* ================= Active Directory: ADUC, dialogs, delegation, ADAC, DNS ================= */
 const ADUC={};
-const deny=(n,what,parent)=>msg(n,{parent,title:'Servicios de dominio de Active Directory',icon:'err',text:`Windows no puede ${what} porque:\nAcceso denegado.`});
+const deny=(n,what,parent)=>(sessDomUser(n)&&!isDomAdmin(sessDomUser(n))&&markVer('denied'),msg(n,{parent,title:'Servicios de dominio de Active Directory',icon:'err',text:`Windows no puede ${what} porque:\nAcceso denegado.`}));
 ADUC.open=n=>{if(!hasTool(n,'ad')){runNotFound(n,'dsa.msc');return null}
   if(!sessDomUser(n)){msg(n,{parent:null,title:'Usuarios y equipos de Active Directory',icon:'warn',text:'No se puede encontrar información de nombres por la razón siguiente:\nNo hay servidores de inicio de sesión disponibles para atender la solicitud de inicio de sesión.\n\n(Has iniciado sesión con una cuenta local. Inicia sesión con una cuenta del dominio, por ejemplo '+(nb()||'DOMINIO')+'\\Administrador.)'});return null}
   if(!S.m.SRV1.dc||!up('SRV1')){msg(n,{parent:null,title:'Usuarios y equipos de Active Directory',icon:'warn',text:'No se puede encontrar información de nombres: no se puede contactar con ningún controlador de dominio.'});return null}
@@ -159,7 +159,7 @@ KINDS.fsmo={title:'Maestros de operaciones',dialog:true,size:[440,360],render:(n
 
 /* --- properties --- */
 const ACCT=[['mc','El usuario debe cambiar la contraseña en el siguiente inicio de sesión'],['cc','El usuario no puede cambiar la contraseña'],['ne','La contraseña nunca expira'],['rev','Almacenar contraseña usando cifrado reversible'],['dis','La cuenta está deshabilitada'],['sc','La tarjeta inteligente es necesaria para un inicio de sesión interactivo']];
-ADUC.props=(n,w,id)=>{if(id.startsWith('c:')){const k=id.slice(2);openWin(n,'cntprops',{parent:null,title:'Propiedades de '+contName(k),d:{k},size:[400,300]});return}const o=byId(id);if(!o)return;const adv=w&&fv(w,'adv');const ttl='Propiedades de '+o.name;
+ADUC.props=(n,w,id)=>{if(/ana\.lopez|g_ventas_m/i.test(id))markVer('adget');if(id.startsWith('c:')){const k=id.slice(2);openWin(n,'cntprops',{parent:null,title:'Propiedades de '+contName(k),d:{k},size:[400,300]});return}const o=byId(id);if(!o)return;const adv=w&&fv(w,'adv');const ttl='Propiedades de '+o.name;
   if(o.type==='user')return openWin(n,'uprops',{title:ttl,d:{id,adv},f:{t:'General',given:o.given||'',ini:o.ini||'',sur:o.sur||'',disp:o.disp||o.name,desc:o.desc||'',office:o.office||'',tel:o.tel||'',mail:o.mail||'',web:o.web||'',upn:o.upn||o.sam,sam:o.sam,mc:!!o.mustChange,cc:!!o.cc,ne:!!o.ne,dis:!o.enabled,prof:o.profile||'',script:o.script||'',mem:memberOfDirect(o)},size:[430,520]});
   if(o.type==='group')return openWin(n,'gprops',{title:ttl,d:{id,adv},f:{t:'General',pre:o.pre||o.name,desc:o.desc||'',mail:o.mail||'',sc:o.scope,ty:o.cat,notes:o.notes||'',members:[...o.members],mem:memberOfDirect(o)},size:[430,520]});
   if(o.type==='computer')return openWin(n,'cprops',{title:ttl,d:{id,adv},f:{t:'General',desc:o.desc||'',mem:memberOfDirect(o)},size:[430,500]});

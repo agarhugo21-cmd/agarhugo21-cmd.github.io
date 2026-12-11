@@ -33,7 +33,7 @@ function fresh(){return{v:3,m:{SRV1:mkM('SRV1'),SRV2:mkM('SRV2'),CLIENTE:mkM('CL
   screen:{SRV1:'desk',SRV2:'desk',CLIENTE:'desk'},cur:'SRV1',forest:null,obj:[],sg:[],deleg:[],deleted:[],recycle:false,joins:{},
   dhcp:{on:null,auth:false,scope:null,resv:[],allow:[],deny:[],allowOn:false,denyOn:false,leases:{},bk:{},didBk:false,didRs:false,st:{d:0,o:0,r:0,a:0,n:0},t0:Date.now()},
   fs:['c:','c:\\perflogs','c:\\archivos de programa','c:\\usuarios','c:\\windows','c:\\windows\\system32','c:\\windows\\system32\\dhcp','c:\\windows\\system32\\dhcp\\backup'],
-  log:[],hints:true,sheet:true,seenAll:false,anaReset:false}}
+  log:[],hints:true,sheet:true,seenAll:false,anaReset:false,ver:{}}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===3)return x}catch(e){}return fresh()}
 S=load();VMS.forEach(n=>{if(S.screen[n]==='boot')S.screen[n]='lock'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -200,3 +200,5 @@ const ICO={
  key:'<svg viewBox="0 0 16 16"><circle cx="5" cy="8" r="3.2" fill="none" stroke="#c99a00" stroke-width="2"/><path d="M8 8h7M12.5 8v3M14.5 8v2" stroke="#c99a00" stroke-width="2"/></svg>'};
 const ico=(k,cls='ico')=>`<span class="${cls}">${ICO[k]||''}</span>`;
 ICO.computer=ICO.comp;
+
+const markVer=k=>{S.ver=S.ver||{};S.ver[k]=1};
