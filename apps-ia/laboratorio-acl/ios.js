@@ -532,7 +532,15 @@ var IOS = (function () {
     if (c === 'end') { this.mode = 'priv'; this.ctx = null; return; }
     if (c === 'do') return this.config(T, i);
     if (c === 'login' || c === 'transport' || c === 'password' || c === 'exec-timeout') return;
-    if (c === 'ip') { var e0 = new E('inv', i); e0.hint = 'En las líneas VTY no se usa "ip access-group": se usa "access-class NOMBRE in".'; throw e0; }
+    if (c === 'ip') {
+      var nx = T[i + 1] ? String(T[i + 1].t).toLowerCase() : '', e0 = new E('inv', i);
+      e0.hint = nx && 'access-class'.indexOf(nx) === 0
+        ? 'Sobra el "ip": en IPv4 se escribe solo "access-class NOMBRE in". (En IPv6 sí lleva delante "ipv6": "ipv6 access-class NOMBRE in".)'
+        : nx && 'access-group'.indexOf(nx) === 0
+          ? 'En las líneas VTY no se usa "ip access-group" (eso es para interfaces): se usa "access-class NOMBRE in".'
+          : 'En las líneas VTY la ACL se aplica con "access-class NOMBRE in" (sin "ip").';
+      throw e0;
+    }
     var neg = false;
     if (c === 'no') { neg = true; i++; c = K(T, i, ['access-class', 'ipv6', 'login', 'transport', 'password']); if (c !== 'access-class' && c !== 'ipv6') return; }
     var v6 = false;
