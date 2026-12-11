@@ -1,7 +1,7 @@
 
 (function(){
 "use strict";
-var REST_URL="/proyectos/restaurante/";var SL={'sobre-mi':'about','habilidades':'skills','proyectos':'projects','trayectoria':'experience','ayuda':'help','apps-ia':'ai-apps','contacto':'contact'};
+var REST_URL="/proyectos/restaurante/";var SL={'sobre-mi':'about','habilidades':'skills','proyectos':'projects','trayectoria':'experience','ayuda':'help','apps':'apps','contacto':'contact'};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(s){return document.querySelector(s)||document.createElement('div');}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -42,7 +42,7 @@ var N=[
   {id:'consola',x:128,y:420,t:'Console',s:'CLI'},
   {id:'contacto',x:62,y:262,t:'Contact',s:'VLAN 99'},
   {id:'ayuda',x:260,y:62,t:'Help',s:'VLAN 50'},
-  {id:'apps-ia',x:260,y:430,t:'AI apps',s:'VLAN 60'}
+  {id:'apps',x:260,y:430,t:'Apps',s:'VLAN 60'}
 ];
 var gL=$('#links'),gP=$('#pkts'),gN=$('#nodes');
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
@@ -162,7 +162,7 @@ var C={
   'sudo hire':function(){out('[sudo] password for recruiter: ********');setTimeout(function(){out('<span class="g">Access granted.</span> Good call.');go('contacto','contact');},reduce?0:600);},
   sudo:function(){out('<span class="r">Usage:</span> sudo hire');},
   clear:function(){scr.innerHTML='';},
-  ls:function(){out('<span class="c">about/</span>  <span class="c">skills/</span>  <span class="c">projects/</span>  <span class="c">experience/</span>  <span class="c">help/</span>  <span class="c">ai-apps/</span>  <span class="c">contact/</span>  cv.txt');},
+  ls:function(){out('<span class="c">about/</span>  <span class="c">skills/</span>  <span class="c">projects/</span>  <span class="c">experience/</span>  <span class="c">help/</span>  <span class="c">apps/</span>  <span class="c">contact/</span>  cv.txt');},
   'cat cv.txt':function(){C.whoami();C.certifications();},
   date:function(){out(new Date().toLocaleString('en-GB'));},
   exit:function(){out('<span class="d">Connection to hugo-r1 closed… just kidding, keep looking around.</span>');},

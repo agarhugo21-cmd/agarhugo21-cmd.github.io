@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio Formacion.local</title>
+<style>
+/* VOICE: a practice lab that feels like sitting at the exam's virtual machines
+   IDEA: a hypervisor console (three VMs) next to the paper exam sheet
+   PICTURE: the VM screen itself: Windows Server 2012 R2 and Windows 10 desktops you operate
+   COLOUR and TYPE: host chrome in graphite, guest OS in its own Windows colours; Segoe UI
+   LAYOUT: VM console wide on the left, exam sheet on the right (collapsible) */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf0,#121519);--ink:light-dark(#1b1f24,#e4e7eb);--mut:light-dark(#5d6670,#9aa3ad);--pan:light-dark(#fff,#1b2027);--line:light-dark(#d3d9e0,#2b333d);--host:#23272e;--ok:#1e8e3e;--warn:#c77700;--bad:#c42b1c;--acc:#0067c0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="lab.css?v=202612110936">
+<style>
+.ia-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 14px;background:#0a0f16;color:#e6edf5;border-bottom:2px solid #d97757;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+.ia-aviso b{color:#f0a37f;font-weight:600}
+.ia-aviso a{color:#47c6ff;text-decoration:none;white-space:nowrap}
+.ia-aviso a:hover{text-decoration:underline}
+.ia-aviso .sp-ia{flex:1}
+.ia-ok{color:#3ddc84;font-weight:600}
+.ia-tag{display:inline-block;padding:2px 8px;border:1px solid #d97757;border-radius:5px;color:#f0a37f;font-weight:600;font-size:12px;letter-spacing:.03em}
+</style>
+</head>
+<body>
+<div class="ia-aviso" role="note">
+  <span>Laboratorio de práctica · ASIR</span>
+  <span class="ia-ok">✔ Probada: funciona al 100 % · tu progreso se guarda solo en este navegador</span>
+  <span class="sp-ia"></span>
+  <a href="/apps/">← Volver a hugogonzalezgarcia.es</a>
+</div>
+<header class="top">
+  <div class="brand"><b>Laboratorio · Formacion.local</b><span>Simulador de examen práctico: 2 × Windows Server 2012 R2 + Windows 10 Pro</span></div>
+  <div class="sp"></div>
+  <div class="prog"><span id="pt">0 / 9</span><div class="bar"><i id="pb"></i></div></div>
+  <button class="hbtn" id="bSheet" aria-pressed="true">Hoja de examen</button>
+  <button class="hbtn" id="bHints" aria-pressed="true">Pistas</button>
+  <button class="hbtn" id="bReset">Reiniciar laboratorio</button>
+</header>
+<main class="main" id="main">
+  <section class="host">
+    <div class="vmtabs" id="tabs" role="tablist"></div>
+    <div class="hostbar" id="hostbar"></div>
+    <div id="screen" class="screen" tabindex="-1"></div>
+  </section>
+  <aside class="sheet" id="sheet"></aside>
+</main>
+<script src="core.js?v=202612110936"></script>
+<script src="ui.js?v=202612110936"></script>
+<script src="sys.js?v=202612110936"></script>
+<script src="sm.js?v=202612110936"></script>
+<script src="aduc.js?v=202612110936"></script>
+<script src="dhcp.js?v=202612110936"></script>
+<script src="shell.js?v=202612110936"></script>
+<script src="boot.js?v=202612110936"></script>
+</body>
+</html>

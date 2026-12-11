@@ -42,7 +42,7 @@ var N=[
   {id:'consola',x:128,y:420,t:'Consola',s:'CLI'},
   {id:'contacto',x:62,y:262,t:'Contacto',s:'VLAN 99'},
   {id:'ayuda',x:260,y:62,t:'Ayuda',s:'VLAN 50'},
-  {id:'apps-ia',x:260,y:430,t:'Apps IA',s:'VLAN 60'}
+  {id:'apps',x:260,y:430,t:'Apps',s:'VLAN 60'}
 ];
 var gL=$('#links'),gP=$('#pkts'),gN=$('#nodes');
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
@@ -162,7 +162,7 @@ var C={
   'sudo contratar':function(){out('[sudo] contraseña para reclutador: ********');setTimeout(function(){out('<span class="g">Acceso concedido.</span> Buena decisión.');go('contacto','contacto');},reduce?0:600);},
   sudo:function(){out('<span class="r">Uso:</span> sudo contratar');},
   clear:function(){scr.innerHTML='';},
-  ls:function(){out('<span class="c">sobre-mi/</span>  <span class="c">habilidades/</span>  <span class="c">proyectos/</span>  <span class="c">trayectoria/</span>  <span class="c">ayuda/</span>  <span class="c">apps-ia/</span>  <span class="c">contacto/</span>  cv.txt');},
+  ls:function(){out('<span class="c">sobre-mi/</span>  <span class="c">habilidades/</span>  <span class="c">proyectos/</span>  <span class="c">trayectoria/</span>  <span class="c">ayuda/</span>  <span class="c">apps/</span>  <span class="c">contacto/</span>  cv.txt');},
   'cat cv.txt':function(){C.whoami();C.certificaciones();},
   date:function(){out(new Date().toLocaleString('es-ES'));},
   exit:function(){out('<span class="d">Connection to hugo-r1 closed… es broma, sigue mirando.</span>');},
