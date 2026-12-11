@@ -38,7 +38,7 @@ var IOS = (function () {
   P.ds = function () { return this.st.devs[this.name]; };
   P.prompt = function () { return this.ds().host + PROMPT[this.mode]; };
   P.p = function (s) { this.out.push(s); };
-  P.coach = function (m, k) { if (k === 'w') this.out.push('  ↳ Aviso: ' + m); if (this.h.coach) this.h.coach(this.name + ': ' + m, k || 'i'); };
+  P.coach = function (m, k) { if (k === 'w' && !this.quiet) this.out.push('  ↳ Aviso: ' + m); if (this.h.coach) this.h.coach(this.name + ': ' + m, k || 'i'); };
   P.changed = function () { if (this.h.change) this.h.change(); };
 
   P.exec = function (line) {
@@ -57,7 +57,7 @@ var IOS = (function () {
       else if (e.k === 'inc') this.p('% Incomplete command.');
       else if (e.k === 'amb') this.p('% Ambiguous command:  "' + raw.trim() + '"');
       else this.p(e.msg);
-      if (e.hint) { this.p('  ↳ Ayuda: ' + e.hint); if (this.h.coach) this.h.coach(this.name + ': ' + e.hint, 'w'); }
+      if (e.hint && !this.quiet) { this.p('  ↳ Ayuda: ' + e.hint); if (this.h.coach) this.h.coach(this.name + ': ' + e.hint, 'w'); }
     }
     return this.out.join('\n');
   };

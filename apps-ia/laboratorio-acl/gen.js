@@ -22,6 +22,11 @@ var GEN = (function () {
     telnet: { lab: 'Telnet', proto: 'tcp', spec: 'eq telnet', probes: ['telnet'], port: 'TCP 23' },
     ssh: { lab: 'SSH', proto: 'tcp', spec: 'eq 22', probes: ['ssh'], port: 'TCP 22 (sin palabra clave)' }
   };
+  /* protocolo y puerto para los enunciados */
+  var PP = { ftp: 'TCP 20-21', tftp: 'UDP 69', http: 'TCP 80', https: 'TCP 443', smtp: 'TCP 25', snmp: 'UDP 161-162', dns: 'UDP 53', telnet: 'TCP 23', ssh: 'TCP 22' };
+  var NMP = { ftp: 'FTP', tftp: 'TFTP', http: 'HTTP', https: 'HTTPS', smtp: 'SMTP', snmp: 'SNMP', dns: 'DNS', telnet: 'Telnet', ssh: 'SSH' };
+  function LP(s) { return NMP[s] + ' (' + PP[s] + ')'; }
+  var PING = 'ping (ICMP echo)';
   function list(a) { return a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
   function wc(len) { return NN.s((~NN.mask(len)) >>> 0); }
   function blocks(lo, hi) {
@@ -56,8 +61,9 @@ var GEN = (function () {
     /* --- topología --- */
     var kind = R.chance(0.55) ? 'ms' : 'r';
     var plan = kind === 'r' && R.chance(0.5) && reqTypes.length <= 2 ? 'vlsm' : 'v24';
+    if (kind === 'ms' && reqTypes.length <= 2 && vtyType !== 'vty6' && R.chance(0.35)) plan = 'v23';
     var v6 = vtyType === 'vty6' || (plan === 'v24' && R.chance(0.25));
-    if (plan === 'vlsm' && v6) plan = 'v24';
+    if (plan !== 'v24' && v6) plan = 'v24';
     var dn = kind === 'ms' ? R.pick([['MS1', 'MS2', 'MS3'], ['SW1', 'SW2', 'SW3'], ['L3-A', 'L3-B', 'L3-C']]) : R.pick([['R1', 'R2', 'R3'], ['RT1', 'RT2', 'RT3']]);
     var vlans = [], devs = [];
     var gwHigh = R.chance(0.5);
@@ -69,6 +75,18 @@ var GEN = (function () {
         var vid = ids[k], net = NN.ip(base + '.' + vid + '.0');
         vlans.push({ vid: vid, dev: dn[Math.floor(k / 3)], net: net, len: 24, gw: net + (gwHigh ? 254 : 1), v6: v6 ? '2001:DB8:ACAD:' + vid + '::' : null });
       }
+    } else if (plan === 'v23') {
+      var b2 = '172.' + R.int(16, 31);
+      var nb2 = NN.ip(b2 + '.0.0');
+      var subs2 = [[0, 23], [512, 23], [1024, 23], [1536, 23], [2048, 27], [2080, 27]];
+      var vids2 = R.shuffle([10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110]).slice(0, 6);
+      var order2 = R.shuffle([0, 1, 2, 3, 4, 5]);
+      for (var q2 = 0; q2 < 6; q2++) {
+        var sb2 = subs2[order2[q2]], sz2 = Math.pow(2, 32 - sb2[1]);
+        vlans.push({ vid: vids2[q2], dev: dn[Math.floor(q2 / 2)], net: nb2 + sb2[0], len: sb2[1], gw: nb2 + sb2[0] + (gwHigh ? sz2 - 2 : 1) });
+      }
+      vlans.sort(function (a, b) { return a.dev < b.dev ? -1 : a.dev > b.dev ? 1 : a.net - b.net; });
+      var b3 = b2 + '.8';
     } else {
       var b3 = '192.168.' + R.int(1, 200);
       var nb = NN.ip(b3 + '.0');
@@ -82,7 +100,7 @@ var GEN = (function () {
       vlans.sort(function (a, b) { return a.dev < b.dev ? -1 : a.dev > b.dev ? 1 : a.net - b.net; });
     }
     vlans.forEach(function (v) { v.size = Math.pow(2, 32 - v.len); v.v6gw = v.v6 ? v.v6 + (gwHigh ? '254' : '1') : null; });
-    var linkBase = plan === 'vlsm' ? NN.ip(b3 + '.240') : NN.ip(R.pick(['192.168.100.0', '10.0.0.0', '172.31.255.0']));
+    var linkBase = plan === 'v23' ? NN.ip(b3 + '.64') : plan === 'vlsm' ? NN.ip(b3 + '.240') : NN.ip(R.pick(['192.168.100.0', '10.0.0.0', '172.31.255.0']));
     var pairs = [[0, 1], [0, 2], [1, 2]];
     dn.forEach(function (name, di) {
       var ifs = vlans.filter(function (v) { return v.dev === name; }).map(function (v) {
@@ -191,18 +209,18 @@ var GEN = (function () {
         if (D) outside.push(H(D, safe(D, 10 % D.size)));
       }
       req.dst = B; req.org = A;
-      var svLabs = svcs.map(function (s) { return SV[s].lab; });
+      var svLabs = svcs.map(LP);
       var srcName = hostOrigin ? 'el equipo ' + H(A, oh) : 'la VLAN ' + A.vid + ' (' + NET(A) + ')';
       var lines = [];
       var txt;
       if (t === 'ping') {
-        txt = R.pick(['Los equipos de ' + srcName + ' no deben poder hacer ping a ' + dstTxt + '. El resto del tráfico entre ambas redes sí debe funcionar.',
-          'Impide el ping (ICMP echo) desde ' + srcName + ' hacia ' + dstTxt + ' sin cortar ningún otro servicio.']);
+        txt = R.pick(['Los equipos de ' + srcName + ' no deben poder hacer ' + PING + ' a ' + dstTxt + '. El resto del tráfico entre ambas redes sí debe funcionar.',
+          'Impide el ' + PING + ' desde ' + srcName + ' hacia ' + dstTxt + ' sin cortar ningún otro servicio.']);
         dstBlocks.forEach(function (d) { lines.push('deny icmp ' + srcTxt + ' ' + d + ' echo'); });
       } else if (t === 'onlyNet') {
         var s0 = svcs[0];
-        txt = R.pick(['Solo ' + srcName + ' puede acceder por ' + SV[s0].lab + ' a ' + dstTxt + '. Ninguna otra red puede usar ' + SV[s0].lab + ' con ese servidor, pero todo lo demás debe seguir funcionando.',
-          'El servicio ' + SV[s0].lab + ' de ' + dstTxt + ' es exclusivo de ' + srcName + '. Al resto de redes se les niega solo ese servicio.']);
+        txt = R.pick(['Solo ' + srcName + ' puede acceder por ' + LP(s0) + ' a ' + dstTxt + '. Ninguna otra red puede usar ' + SV[s0].lab + ' con ese servidor, pero todo lo demás debe seguir funcionando.',
+          'El servicio ' + LP(s0) + ' de ' + dstTxt + ' es exclusivo de ' + srcName + '. Al resto de redes se les niega solo ese servicio.']);
         lines.push('permit ' + SV[s0].proto + ' ' + srcTxt + ' ' + dstBlocks[0] + ' ' + SV[s0].spec);
         lines.push('deny ' + SV[s0].proto + ' any ' + dstBlocks[0] + ' ' + SV[s0].spec);
       } else {
@@ -217,6 +235,15 @@ var GEN = (function () {
       req.dev = ifDev; req.ifn = ifn; req.dir = dir;
       if (t === 'onlyNet') { usedNames[ifDev + name] = 1; }
       req.text = txt;
+      var NM = { ftp: 'FTP', tftp: 'TFTP', http: 'HTTP', smtp: 'SMTP', snmp: 'SNMP', dns: 'DNS', telnet: 'Telnet' };
+      var sn = svcs.map(LP);
+      var ni = sn.length === 1 ? sn[0] : sn.slice(0, -1).join(', ') + ' ni ' + sn[sn.length - 1];
+      var rg = (t === 'hostRange' || t === 'netRange') ? (lo === 0 ? 'las ' + (hi + 1) + ' primeras IP' : 'las IP de la ' + NN.s(B.net + lo) + ' a la ' + NN.s(B.net + hi)) : '';
+      req.ex = ({ hostRange: list(sn) + ' de ' + (hostOrigin ? H(A, oh) : '') + ' a ' + rg + ' de la VLAN ' + B.vid,
+        netRange: 'La VLAN ' + A.vid + ' no puede usar ' + ni + ' hacia ' + rg + ' de la VLAN ' + B.vid,
+        hostNet: 'Se bloquea ' + list(sn) + ' del equipo ' + (hostOrigin ? H(A, oh) : '') + ' hacia la red de la VLAN ' + B.vid,
+        netNet: 'La VLAN ' + A.vid + ' no puede usar ' + ni + ' hacia la VLAN ' + B.vid })[t] + '.';
+      req.exFmt = 'ACL extendida con nombre ' + name + ' en ' + ifDev + '.';
       req.fmt = fmtTxt(name, 'ext', ifDev) + ' ' + placeTxt(ifDev, ifn, dir, t === 'onlyNet' ? 'Piensa bien dónde: afecta a TODOS los orígenes menos uno.' : 'Aplícala lo más cerca posible del origen.');
       req.title = ({ hostRange: 'Host → rango de direcciones', netRange: 'Red → rango de direcciones', hostNet: 'Host → red completa', netNet: 'Red → red', ping: 'Bloquear solo el ping', onlyNet: 'Servicio exclusivo de una red' })[t];
       req.based = ({ hostRange: 'Como la Práctica 1 (ACL_1)', netRange: 'Como la Práctica 1 (ACL de la VLAN 50)', hostNet: 'Como la Práctica 2 (ACL1)', netNet: 'Como el Simulacro 1', ping: 'Variante nueva', onlyNet: 'Variante nueva (ACL de salida)' })[t];
@@ -285,9 +312,9 @@ var GEN = (function () {
       req2.title = vtyType === 'vty6' ? 'Acceso SSH por IPv6 a ' + xd : 'Quién puede entrar por SSH a ' + xd;
       req2.based = vtyType === 'vty6' ? 'Como la Práctica 2 (ADMIN-SSH6)' : 'Como la Práctica 3 (SSH_ADMIN)';
       req2.text = vtyType === 'vty6'
-        ? R.pick(['Por IPv6, solo ' + (nets.length > 1 ? 'las redes ' : 'la red ') + list(nets) + ' pueden administrar ' + xd + ' por SSH.', 'Limita el acceso SSH por IPv6 de ' + xd + ' a ' + list(nets) + '.'])
-        : R.pick(['Solo ' + (nets.length > 1 ? 'las redes ' : 'la red ') + list(nets) + (adminHost ? ' y el PC del administrador ' + adminHost.ip : '') + ' pueden conectarse por SSH a ' + xd + '.',
-          'Restringe el acceso remoto (SSH) a ' + xd + ': únicamente ' + list(nets.concat(adminHost ? ['el equipo ' + adminHost.ip] : [])) + '.']);
+        ? R.pick(['Por IPv6, solo ' + (nets.length > 1 ? 'las redes ' : 'la red ') + list(nets) + (nets.length > 1 ? ' pueden' : ' puede') + ' administrar ' + xd + ' por SSH (TCP 22).', 'Limita el acceso SSH (TCP 22) por IPv6 de ' + xd + ' a ' + list(nets) + '.'])
+        : R.pick(['Solo ' + (nets.length > 1 ? 'las redes ' : 'la red ') + list(nets) + (adminHost ? ' y el PC del administrador ' + adminHost.ip : '') + (nets.length > 1 || adminHost ? ' pueden' : ' puede') + ' conectarse por SSH (TCP 22) a ' + xd + '.',
+          'Restringe el acceso remoto por SSH (TCP 22) a ' + xd + ': únicamente ' + list(nets.concat(adminHost ? ['el equipo ' + adminHost.ip] : [])) + '.']);
       req2.fmt = fmtTxt(nm, vtyType === 'vty6' ? 'v6' : 'std', xd) + (level === 'facil' ? ' Aplícala a las líneas VTY con ' + (vtyType === 'vty6' ? 'ipv6 access-class' : 'access-class') + '.' : '');
       var L = allowed.map(function (v) { return vtyType === 'vty6' ? 'permit ipv6 ' + v.v6 + '/64 any' : 'permit ' + NN.s(v.net) + ' ' + wc(v.len); });
       if (adminHost) L.push('permit host ' + adminHost.ip);
@@ -312,6 +339,10 @@ var GEN = (function () {
       c2.push({ t: 'Aplicada en line vty con ' + (vtyType === 'vty6' ? 'ipv6 access-class' : 'access-class') + ' (in)', f: { k: 'vty', dev: xd, key: vtyType === 'vty6' ? 'in6' : 'in', name: nm } });
       c2.push({ t: 'No está aplicada en ninguna interfaz', base: 1, f: { k: 'notif', dev: xd, name: nm } });
       req2.target = target;
+      var one = allowed.length === 1, vl = list(allowed.map(function (v) { return String(v.vid); }));
+      req2.ex = vtyType === 'vty6' ? 'Por IPv6, solo ' + (one ? 'la red de administración (VLAN ' + vl + ') puede' : 'las redes de administración (VLAN ' + vl + ') pueden') + ' entrar por SSH (TCP 22) a ' + xd + '.'
+        : 'Solo ' + (one ? 'la VLAN de administración (' + vl + ') puede' : 'las VLAN de administración (' + vl + ') pueden') + ' entrar por SSH (TCP 22) a ' + xd + '.';
+      req2.exFmt = 'ACL ' + (vtyType === 'vty6' ? 'IPv6' : 'estándar') + ' con nombre ' + nm + ' en ' + xd + '.';
       req2.g = { t: vtyType, nets: nets, allowed: allowed.map(function (v) { return { net: NN.s(v.net), len: v.len, wc: wc(v.len), mask: NN.s(NN.mask(v.len)), v6: v.v6 }; }), admin: adminHost ? adminHost.ip : null };
       req2.demo = { ok: [mk4(allowed[0], safe(allowed[0], 2)), target, 'ssh'], blk: [mk4(dpk[0], safe(dpk[0], 5)), target, 'ssh'] };
       req2.pcs = [mk4(allowed[0], safe(allowed[0], 2)), mk4(dpk[0], safe(dpk[0], 5))].concat(adminHost ? [adminHost.ip, adminHost.nb] : []);

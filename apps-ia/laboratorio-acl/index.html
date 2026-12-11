@@ -22,7 +22,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--cisco);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=20261211b">
 <style>
 .ia-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 14px;background:#0a0f16;color:#e6edf5;border-bottom:2px solid #d97757;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
 .ia-aviso b{color:#f0a37f;font-weight:600}
@@ -43,6 +43,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </div>
 <header class="top">
   <div class="brand"><b>Laboratorio ACL · Packet Tracer</b><span id="sub">Cargando ejercicio…</span></div>
+  <nav class="modes" aria-label="Aplicación"><button id="mLab" aria-pressed="true">Laboratorio</button><button id="mEx" aria-pressed="false">PRÁCTICA EXAMEN ACLS</button></nav>
   <div class="sp"></div>
   <div class="prog"><span id="pt">0 / 0 apartados</span><div class="bar"><i id="pb"></i></div></div>
   <button class="hbtn" id="bExp" aria-pressed="true" title="Muestra por qué ACL y qué línea pasa o se descarta cada paquete">Explicar paquetes</button>
@@ -56,6 +57,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
   </section>
   <aside class="sheet" id="sheet">
     <div class="card tut" id="tut" aria-live="polite"></div>
+    <div class="card tut exam" id="exam"></div>
     <div class="card ngen">
       <h2>Nuevo ejercicio</h2>
       <div class="gen">
@@ -67,7 +69,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
     <div id="win"></div>
     <div class="card en" id="enun"></div>
     <div id="tasks" style="display:flex;flex-direction:column;gap:10px"></div>
-    <div class="card"><h2>Avisos del profesor</h2><div class="logc" id="log"></div></div>
+    <div class="card" id="logc"><h2>Avisos del profesor</h2><div class="logc" id="log"></div></div>
     <div class="card" id="drill"></div>
     <details class="card"><summary>Chuleta de ACL</summary><div class="cs">
       <p><b>Reglas de oro:</b> se lee de arriba abajo · manda la primera coincidencia · al final hay un <code>deny</code> implícito (por eso <code>permit ip any any</code>).</p>
@@ -80,9 +82,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
     </div></details>
   </aside>
 </main>
-<script src="net.js"></script>
-<script src="ios.js"></script>
-<script src="gen.js"></script>
-<script src="app.js"></script>
+<script src="net.js?v=20261211b"></script>
+<script src="ios.js?v=20261211b"></script>
+<script src="gen.js?v=20261211b"></script>
+<script src="app.js?v=20261211b"></script>
 </body>
 </html>

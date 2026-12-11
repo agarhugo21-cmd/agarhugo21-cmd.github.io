@@ -2,8 +2,9 @@
   const KEY = 'aclLab.v2';
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const S = { opts: { level: 'facil', focus: 'mix' }, seed: 0, sc: null, st: null, sel: null, log: [], hint: {}, explain: true, sheet: true, drill: { seed: 1, ok: 0, n: 0, ans: null }, tut: { checked: false, sol: false } };
-  let terms = {};
+  const S = { opts: { level: 'facil', focus: 'mix' }, seed: 0, sc: null, st: null, sel: null, log: [], hint: {}, explain: true, sheet: true, drill: { seed: 1, ok: 0, n: 0, ans: null }, tut: { checked: false, sol: false }, mode: 'lab', lab: null, ex: { seed: 0, st: null, corr: false } };
+  let terms = {}; const termsBy = {};
+  const EXOPTS = { level: 'examen', focus: 'mix' };
   const ICON = {
     ms: '<svg viewBox="0 0 32 32"><rect x="2" y="9" width="28" height="14" rx="3" fill="#049fd9"/><path d="M8 14h7l-2-2M24 18h-7l2 2M8 18h5M24 14h-5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
     r: '<svg viewBox="0 0 32 32"><ellipse cx="16" cy="20" rx="13" ry="5" fill="#0479a8"/><rect x="3" y="12" width="26" height="8" fill="#049fd9"/><ellipse cx="16" cy="12" rx="13" ry="5" fill="#5cc3ee"/><path d="M10 12h5M17 12h5M16 9v6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>',
@@ -12,7 +13,7 @@
   const LV = { facil: 'Paso a paso', normal: 'Normal', examen: 'Examen' };
 
   /* ---------- estado ---------- */
-  function save() { try { localStorage.setItem(KEY, N.ser({ opts: S.opts, seed: S.seed, st: S.st, log: S.log.slice(0, 40), hint: S.hint, explain: S.explain, sheet: S.sheet, drill: S.drill, tut: S.tut })); } catch (e) { } }
+  function save() { try { const lab = S.mode === 'lab' ? { seed: S.seed, st: S.st } : S.lab; if (S.mode === 'exam') S.ex.st = S.st; localStorage.setItem(KEY, N.ser({ mode: S.mode, ex: { seed: S.ex.seed, st: S.ex.st, corr: S.ex.corr }, opts: S.opts, seed: lab.seed, st: lab.st, log: S.log.slice(0, 40), hint: S.hint, explain: S.explain, sheet: S.sheet, drill: S.drill, tut: S.tut })); } catch (e) { } }
   function load() {
     try {
       const j = localStorage.getItem(KEY); if (!j) return false;
@@ -21,6 +22,8 @@
       S.sc = GEN.build(S.seed, S.opts);
       S.st = o.st && o.st.devs ? o.st : N.newState(S.sc);
       S.sc.devs.forEach(d => { if (!S.st.devs[d.name]) S.st = N.newState(S.sc); });
+      if (o.ex && o.ex.seed) S.ex = { seed: o.ex.seed, st: o.ex.st, corr: !!o.ex.corr };
+      if (o.mode === 'exam' && S.ex.seed) { S.lab = { seed: S.seed, st: S.st, sel: null }; S.mode = 'exam'; S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = S.ex.st && S.ex.st.devs ? S.ex.st : N.newState(S.sc); }
       return true;
     } catch (e) { return false; }
   }
@@ -32,7 +35,25 @@
     renderAll(); save();
   }
   function coach(m, k) { S.log.unshift({ m, k }); if (S.log.length > 40) S.log.length = 40; renderLog(); }
-  function changed() { renderTasks(); renderTopo(); save(); }
+  function changed() { if (S.mode === 'exam') { renderTopo(); if (S.ex.corr) { S.ex.corr = false; renderExam(); } save(); return; } renderTasks(); renderTopo(); save(); }
+  function switchMode(m) {
+    if (m === S.mode) return;
+    termsBy[S.mode] = terms;
+    if (S.mode === 'lab') S.lab = { seed: S.seed, st: S.st, sel: S.sel }; else { S.ex.st = S.st; S.ex.sel = S.sel; }
+    S.mode = m; terms = termsBy[m] || {};
+    if (m === 'lab') { S.seed = S.lab.seed; S.sc = GEN.build(S.seed, S.opts); S.st = S.lab.st; S.sel = S.lab.sel || (S.sc.reqs[0] ? S.sc.reqs[0].dev : S.sc.devs[0].name); }
+    else {
+      if (!S.ex.seed) { S.ex = { seed: Math.floor(Math.random() * 1e9) + 11, st: null, corr: false }; }
+      S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = S.ex.st && S.ex.st.devs ? S.ex.st : N.newState(S.sc); S.ex.st = S.st;
+      S.sel = S.ex.sel || S.sc.reqs[0].dev;
+    }
+    renderAll(); save();
+  }
+  function newExam() {
+    S.ex = { seed: Math.floor(Math.random() * 1e9) + 11, st: null, corr: false };
+    S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = N.newState(S.sc); S.ex.st = S.st; terms = {};
+    S.sel = S.sc.reqs[0].dev; renderAll(); save();
+  }
 
   /* ---------- topología ---------- */
   function hasAcl(name) {
@@ -110,7 +131,7 @@
     const dev = N.dev(S.sc, k);
     let t;
     if (dev) {
-      t = mkTerm('cli'); t.cli = new IOS.Cli(S.sc, k, S.st, { coach, change: changed });
+      t = mkTerm('cli'); t.cli = new IOS.Cli(S.sc, k, S.st, { coach, change: changed }); t.cli.quiet = S.mode === 'exam';
       print(t, '\n' + k + ' con0 is now available\n\nPress RETURN to get started!\n');
       t.pr.textContent = t.cli.prompt();
     } else {
@@ -166,7 +187,7 @@
 
   /* ---------- PC ---------- */
   function why(t, res) {
-    if (!S.explain) return;
+    if (!S.explain || S.mode === 'exam') return;
     const L = [];
     const txt = (s) => {
       if (s.missing) return s.acl + ' no existe → deja pasar';
@@ -298,12 +319,14 @@
     $('bExp').setAttribute('aria-pressed', S.explain); $('bSheet').setAttribute('aria-pressed', S.sheet);
     $('main').classList.toggle('nosheet', !S.sheet);
     $('main').classList.toggle('guided', guided());
-    renderTopo(); renderScreen(); renderEnun(); renderTasks(); renderLog(); renderDrill(); renderTut();
+    $('main').classList.toggle('exam', S.mode === 'exam'); document.body.classList.toggle('exmode', S.mode === 'exam');
+    $('mLab').setAttribute('aria-pressed', S.mode === 'lab'); $('mEx').setAttribute('aria-pressed', S.mode === 'exam');
+    renderTopo(); renderScreen(); renderEnun(); renderTasks(); renderLog(); renderDrill(); renderTut(); renderExam();
   }
   function select(k) { S.sel = k; renderTopo(); renderScreen(); if (guided()) renderTut(); const t = getTerm(k); if (matchMedia('(min-width: 700px)').matches) t.inp.focus({ preventScroll: true }); }
 
   /* ---------- tutor paso a paso ---------- */
-  const guided = () => S.opts.level === 'facil';
+  const guided = () => S.mode === 'lab' && S.opts.level === 'facil';
   const CMD = { ftp: 'ftp', tftp: 'tftp', http: 'http', https: 'https', smtp: 'smtp', snmp: 'snmp', dns: 'nslookup', telnet: 'telnet', ssh: 'ssh -l admin', ping: 'ping' };
   const SVN = { ftp: 'FTP', tftp: 'TFTP', http: 'HTTP (web)', https: 'HTTPS', smtp: 'SMTP (correo)', snmp: 'SNMP', dns: 'DNS', telnet: 'Telnet', ssh: 'SSH', ping: 'ping' };
   const pcBy = ip => S.sc.pcs.find(p => p.ip === ip || p.ip6 === ip);
@@ -517,6 +540,46 @@
     renderTut(); save();
   });
 
+  /* ---------- PRÁCTICA EXAMEN ACLS ---------- */
+  function exScore(r, gi) {
+    const ok = gi.res.filter(Boolean).length, real = r.crit.some((c, j) => !c.base && gi.res[j]);
+    return real ? ok / r.crit.length : 0;
+  }
+  function fmt(n) { return (Math.round(n * 100) / 100).toFixed(2).replace(/\.?0+$/, '').replace('.', ','); }
+  function renderExam() {
+    if (S.mode !== 'exam') { $('exam').innerHTML = ''; return; }
+    const sc = S.sc, n = sc.reqs.length, pts = 10 / n;
+    $('sub').textContent = 'Examen nº ' + sc.id + ' · ' + (sc.kind === 'ms' ? '3 switches de capa 3' : '3 routers con subinterfaces') + (sc.v6 ? ' · dual-stack' : '') + ' · sin pistas';
+    let h = '<h2>PRÁCTICA EXAMEN ACLS</h2><p class="exid">Examen nº ' + sc.id + ' · ' + n + ' apartados · nota sobre 10</p>';
+    h += '<p>Como en el examen: configura las ACL en la consola de cada equipo, sin pistas ni avisos. Puedes probar el tráfico desde los PC. Cuando acabes, pulsa <b>Corregir examen</b>.</p>';
+    let g = null, nota = 0;
+    if (S.ex.corr) { g = GEN.grade(sc, S.st); sc.reqs.forEach((r, i) => { nota += exScore(r, g[i]) * pts; }); h += '<div class="nota ' + (nota >= 5 ? 'ok' : 'no') + '">Nota: <b>' + fmt(nota) + '</b> / 10</div>'; }
+    h += '<ol class="exq">' + sc.reqs.map((r, i) => {
+      let li = '<li><p class="big">' + esc(r.ex) + '</p><p class="fm">' + esc(r.exFmt) + ' <span>(' + fmt(pts) + ' puntos)</span></p>';
+      if (g) {
+        const gi = g[i], sco = exScore(r, gi) * pts;
+        li += '<p class="sc ' + (gi.done ? 'ok' : sco ? 'pa' : 'no') + '">' + (gi.done ? 'Correcto' : sco ? 'A medias' : 'Mal') + ': ' + fmt(sco) + ' de ' + fmt(pts) + '</p>';
+        if (!gi.done) {
+          const dg = diagnose(r);
+          li += '<ul class="exc">' + r.crit.map((c, j) => '<li class="' + (gi.res[j] ? 'ok' : 'x') + '">' + esc(c.t) + '</li>').join('') + '</ul>';
+          if (dg.length) li += '<div class="twhy no"><b>Qué tienes mal:</b><ul>' + dg.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+        }
+        const dev = Object.keys(r.sol)[0];
+        li += '<details' + (gi.done ? '' : ' open') + '><summary>Solución</summary><pre>' + esc(['! ' + dev + ': ' + r.ex].concat(r.sol[dev].filter(l => l.trim() !== 'exit')).join('\n')) + '</pre></details>';
+      }
+      return li + '</li>';
+    }).join('') + '</ol>';
+    h += '<div class="tnav"><button class="tgo" data-x="corr">' + (S.ex.corr ? 'Volver a corregir' : 'Corregir examen') + '</button><button class="sb" data-x="new">Nuevo examen</button></div>';
+    $('exam').innerHTML = h;
+  }
+  $('exam').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.x === 'corr') { S.ex.corr = true; renderExam(); save(); }
+    else if (b.dataset.x === 'new') newExam();
+  });
+  $('mLab').addEventListener('click', () => switchMode('lab'));
+  $('mEx').addEventListener('click', () => switchMode('exam'));
+
   /* ---------- eventos ---------- */
   $('topo').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) select(b.dataset.k); });
   $('tasks').addEventListener('click', e => {
@@ -533,7 +596,7 @@
     renderDrill(); save();
   });
   $('bNew').addEventListener('click', () => { S.opts = { level: $('sLevel').value, focus: $('sFocus').value }; newEx(); });
-  $('bReset').addEventListener('click', () => { S.st = N.newState(S.sc); S.log = []; terms = {}; S.tut = { checked: false, sol: false }; renderAll(); save(); });
+  $('bReset').addEventListener('click', () => { if (S.mode === 'exam') { S.st = N.newState(S.sc); S.ex.st = S.st; S.ex.corr = false; terms = {}; renderAll(); save(); return; } S.st = N.newState(S.sc); S.log = []; terms = {}; S.tut = { checked: false, sol: false }; renderAll(); save(); });
   $('bExp').addEventListener('click', () => { S.explain = !S.explain; $('bExp').setAttribute('aria-pressed', S.explain); save(); });
   $('bSheet').addEventListener('click', () => { S.sheet = !S.sheet; $('bSheet').setAttribute('aria-pressed', S.sheet); $('main').classList.toggle('nosheet', !S.sheet); save(); });
 

@@ -156,6 +156,28 @@ details.card summary{cursor:pointer;font-weight:600;min-height:28px}
 .tsol li.d code{background:var(--okbg);color:var(--okink)}
 .tsol li.x code{background:var(--badbg);color:var(--badink)}
 .tsol li.d::marker{color:var(--ok)}.tsol li.x::marker{color:var(--bad)}
+/* ---------- modos ---------- */
+.modes{display:flex;gap:4px;background:#ffffff14;border-radius:8px;padding:3px}
+.modes button{min-height:36px;padding:4px 12px;border:0;border-radius:6px;background:transparent;color:#d9e1e8;font-size:13.5px;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--cisco);color:#04202e}
+.exmode .prog,.exmode #bExp{display:none}
+.exam:empty{display:none}
+.main.exam #tut,.main.exam #tasks,.main.exam #logc,.main.exam #drill,.main.exam details.card,.main.exam .ngen,.main.exam #win{display:none!important}
+@media(max-width:1060px){.main.exam .sheet{order:-1}}
+.exid{color:var(--mut);font-size:13px!important}
+.nota{border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:20px}
+.nota.ok{background:var(--okbg);color:var(--okink)}.nota.no{background:var(--badbg);color:var(--badink)}
+.exq{margin:0 0 12px;padding-left:22px}
+.exq>li{padding:10px 0;border-top:1px solid var(--line)}
+.exq .big{font-size:16px;margin:0 0 4px}
+.exq .fm{color:var(--mut);font-size:14px;margin:0 0 6px}.exq .fm span{white-space:nowrap}
+.sc{font-weight:600;margin:6px 0!important}.sc.ok{color:var(--ok)}.sc.pa{color:var(--warn)}.sc.no{color:var(--bad)}
+.exc{list-style:none;margin:0 0 8px;padding:0;font-size:13.5px}
+.exc li{padding:2px 0 2px 22px;position:relative}
+.exc li::before{position:absolute;left:2px;font-weight:700}
+.exc li.ok::before{content:"✓";color:var(--ok)}.exc li.x::before{content:"✗";color:var(--bad)}
+.exq details summary{cursor:pointer;font-weight:600;min-height:30px}
+.exq pre{margin:4px 0 0;font:12.5px/1.45 Consolas,"Courier New",monospace;background:light-dark(#f6f8fa,#0e141b);border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto}
 
 /* Escritorio: la hoja de examen ocupa el mismo alto que la topología y la consola y se desplaza por dentro,
    así las dos columnas quedan igual de altas y no hay hueco vacío a la izquierda al bajar */
