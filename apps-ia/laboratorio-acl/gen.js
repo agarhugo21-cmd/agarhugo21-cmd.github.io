@@ -52,17 +52,18 @@ var GEN = (function () {
     if (focus === 'ext') { nExt = level === 'facil' ? 1 : level === 'normal' ? 2 : 3; wantVty = false; }
     if (focus === 'std') { nExt = level === 'examen' ? 1 : 0; wantVty = true; }
     if (focus === 'v6') { nExt = level === 'facil' ? 0 : 1; wantVty = true; }
+    if (focus === 'dual') { nExt = level === 'examen' ? 2 : level === 'facil' ? 0 : 1; wantVty = true; }
     var pool = R.shuffle(level === 'facil' ? ['hostNet', 'netNet', 'hostNet', 'hostRange', 'netNet'] : extTypes);
     for (var i = 0; i < nExt; i++) reqTypes.push(pool[i % pool.length]);
     var vtyType = null;
-    if (wantVty) vtyType = focus === 'v6' ? 'vty6' : focus === 'std' ? 'vty4' : (R.chance(0.3) ? 'vty6' : 'vty4');
+    if (wantVty) vtyType = focus === 'v6' ? 'vty6' : focus === 'std' ? 'vty4' : focus === 'dual' ? 'dual' : (R.chance(0.3) ? 'vty6' : R.chance(0.35) ? 'dual' : 'vty4');
     if (!reqTypes.length && !vtyType) vtyType = 'vty4';
 
     /* --- topología --- */
     var kind = R.chance(0.55) ? 'ms' : 'r';
     var plan = kind === 'r' && R.chance(0.5) && reqTypes.length <= 2 ? 'vlsm' : 'v24';
-    if (kind === 'ms' && reqTypes.length <= 2 && vtyType !== 'vty6' && R.chance(0.35)) plan = 'v23';
-    var v6 = vtyType === 'vty6' || (plan === 'v24' && R.chance(0.25));
+    if (kind === 'ms' && reqTypes.length <= 2 && vtyType !== 'vty6' && vtyType !== 'dual' && R.chance(0.35)) plan = 'v23';
+    var v6 = vtyType === 'vty6' || vtyType === 'dual' || (plan === 'v24' && R.chance(0.25));
     if (plan !== 'v24' && v6) plan = 'v24';
     var dn = kind === 'ms' ? R.pick([['MS1', 'MS2', 'MS3'], ['SW1', 'SW2', 'SW3'], ['L3-A', 'L3-B', 'L3-C']]) : R.pick([['R1', 'R2', 'R3'], ['RT1', 'RT2', 'RT3']]);
     var vlans = [], devs = [];
@@ -296,12 +297,15 @@ var GEN = (function () {
     if (vtyType) {
       var X = R.pick(devs), xd = X.name;
       var xv = vlans.filter(function (v) { return v.dev === xd && dests.indexOf(v) < 0; })[0] || vlans.filter(function (v) { return v.dev === xd; })[0];
-      var target = vtyType === 'vty6' ? xv.v6gw : NN.s(xv.gw);
       var allowN = R.int(1, Math.min(3, vlans.length - 2));
       var allowed = R.shuffle(vlans).slice(0, allowN);
       var denied = vlans.filter(function (v) { return allowed.indexOf(v) < 0; });
+      var dual = vtyType === 'dual', dualBase = dual ? R.pick(['SSH_ADMIN', 'SSH_ADMIN', 'ADMIN_SSH']) : null;
+      if (dual) { usedNames[xd + dualBase] = 1; usedNames[xd + dualBase + '6'] = 1; }
+      (dual ? ['vty4', 'vty6'] : [vtyType]).forEach(function (vtyType) {
+      var target = vtyType === 'vty6' ? xv.v6gw : NN.s(xv.gw);
       var req2 = { type: vtyType, dev: xd, crit: [], sol: {}, hints: [] };
-      var nm = aclName(xd, vtyType === 'vty6' ? 'v6' : 'std', 'SSH');
+      var nm = dual ? (vtyType === 'vty6' ? dualBase + '6' : dualBase) : aclName(xd, vtyType === 'vty6' ? 'v6' : 'std', 'SSH');
       req2.acl = nm; req2.aclType = vtyType === 'vty6' ? 'ipv6' : 'standard';
       var adminHost = null;
       if (false) {
@@ -346,7 +350,25 @@ var GEN = (function () {
       req2.g = { t: vtyType, nets: nets, allowed: allowed.map(function (v) { return { net: NN.s(v.net), len: v.len, wc: wc(v.len), mask: NN.s(NN.mask(v.len)), v6: v.v6 }; }), admin: adminHost ? adminHost.ip : null };
       req2.demo = { ok: [mk4(allowed[0], safe(allowed[0], 2)), target, 'ssh'], blk: [mk4(dpk[0], safe(dpk[0], 5)), target, 'ssh'] };
       req2.pcs = [mk4(allowed[0], safe(allowed[0], 2)), mk4(dpk[0], safe(dpk[0], 5))].concat(adminHost ? [adminHost.ip, adminHost.nb] : []);
+      if (dual) {
+        var vl2 = list(allowed.map(function (v) { return String(v.vid); })), pl = allowed.length > 1;
+        var n4 = list(allowed.map(function (v) { return NET(v); })), n6 = list(allowed.map(function (v) { return v.v6 + '/64'; }));
+        req2.dual = true;
+        req2.based = 'Como la Práctica 3 (SSH_ADMIN + SSH_ADMIN6)';
+        if (vtyType === 'vty4') {
+          req2.title = 'SSH en IPv4 e IPv6 a ' + xd + ' · 1/2: IPv4';
+          req2.text = 'Los PC tienen IPv4 e IPv6. Solo ' + (pl ? 'las VLAN de administración (' + vl2 + ') pueden' : 'la VLAN de administración (' + vl2 + ') puede') + ' entrar por SSH (TCP 22) a ' + xd + ', tanto por IPv4 como por IPv6. Este apartado es la parte IPv4: ' + n4 + '.';
+          req2.ex = 'Solo ' + (pl ? 'las VLAN de administración (' + vl2 + ') pueden' : 'la VLAN de administración (' + vl2 + ') puede') + ' entrar por SSH (TCP 22) a ' + xd + ', por IPv4 y por IPv6. Parte IPv4.';
+          req2.hints.splice(2, 0, 'Es la mitad de un requisito doble: en el apartado siguiente harás la ACL IPv6 ' + dualBase + '6. Las dos van en la misma "line vty 0 15".');
+        } else {
+          req2.title = 'SSH en IPv4 e IPv6 a ' + xd + ' · 2/2: IPv6';
+          req2.text = 'Parte IPv6 del mismo requisito: por IPv6, solo ' + (pl ? 'las redes ' + n6 + ' pueden' : 'la red ' + n6 + ' puede') + ' entrar por SSH (TCP 22) a ' + xd + '. Si solo pones la ACL IPv4, por IPv6 sigue entrando cualquiera.';
+          req2.ex = 'Mismo requisito por IPv6: solo ' + (pl ? 'las VLAN de administración (' + vl2 + ') pueden' : 'la VLAN de administración (' + vl2 + ') puede') + ' entrar por SSH (TCP 22) a ' + xd + '. Parte IPv6.';
+          req2.hints.splice(2, 0, 'Una ACL no puede mezclar IPv4 e IPv6: esta es otra ACL distinta (' + dualBase + '6) y se aplica en la misma line vty con "ipv6 access-class ' + dualBase + '6 in", junto a "access-class ' + dualBase + ' in".');
+        }
+      }
       sc.reqs.push(req2);
+      });
     }
 
     /* --- PCs --- */
