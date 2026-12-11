@@ -43,6 +43,7 @@ var GEN = (function () {
   function build(seed, opts) {
     var R = mk(seed); opts = opts || {};
     var level = opts.level || 'normal', focus = opts.focus || 'mix';
+    if (focus === 'v6' || focus === 'dual') focus = 'std'; /* sin ACL IPv6: el SSH solo se practica en IPv4 */
     /* --- qué se pide --- */
     var extTypes = ['hostRange', 'netRange', 'hostNet', 'netNet'];
     var reqTypes = [], nExt, wantVty;
@@ -56,7 +57,7 @@ var GEN = (function () {
     var pool = R.shuffle(level === 'facil' ? ['hostNet', 'netNet', 'hostNet', 'hostRange', 'netNet'] : extTypes);
     for (var i = 0; i < nExt; i++) reqTypes.push(pool[i % pool.length]);
     var vtyType = null;
-    if (wantVty) vtyType = focus === 'v6' ? 'vty6' : focus === 'std' ? 'vty4' : focus === 'dual' ? 'dual' : (R.chance(0.3) ? 'vty6' : R.chance(0.35) ? 'dual' : 'vty4');
+    if (wantVty) vtyType = focus === 'v6' ? 'vty6' : focus === 'std' ? 'vty4' : focus === 'dual' ? 'dual' : (R.chance(0.3) ? 'vty4' : (R.chance(0.35), 'vty4'));
     if (!reqTypes.length && !vtyType) vtyType = 'vty4';
 
     /* --- topología --- */

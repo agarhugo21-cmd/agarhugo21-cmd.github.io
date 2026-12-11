@@ -18,6 +18,7 @@
     try {
       const j = localStorage.getItem(KEY); if (!j) return false;
       const o = N.deser(j);
+      if (o.opts && (o.opts.focus === 'v6' || o.opts.focus === 'dual')) o.opts.focus = 'std';
       Object.assign(S, { opts: o.opts, seed: o.seed, log: o.log || [], hint: o.hint || {}, explain: o.explain !== false, sheet: o.sheet !== false, drill: o.drill || S.drill, tut: o.tut || { checked: false, sol: false } });
       S.sc = GEN.build(S.seed, S.opts);
       S.st = o.st && o.st.devs ? o.st : N.newState(S.sc);

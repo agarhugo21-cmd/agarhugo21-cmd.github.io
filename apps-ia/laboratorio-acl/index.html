@@ -22,7 +22,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--cisco);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lab.css?v=20261211e">
+<link rel="stylesheet" href="lab.css?v=20261211f">
 <style>
 .ia-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 14px;background:#0a0f16;color:#e6edf5;border-bottom:2px solid #d97757;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
 .ia-aviso b{color:#f0a37f;font-weight:600}
@@ -62,7 +62,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
       <h2>Nuevo ejercicio</h2>
       <div class="gen">
         <label>Nivel<select id="sLevel"><option value="facil">Aprender paso a paso</option><option value="normal">Normal</option><option value="examen">Examen</option></select></label>
-        <label>Qué practicar<select id="sFocus"><option value="mix">De todo</option><option value="ext">ACL extendidas</option><option value="std">Estándar en VTY (SSH)</option><option value="v6">SSH por IPv6</option><option value="dual">SSH en IPv4 + IPv6</option></select></label>
+        <label>Qué practicar<select id="sFocus"><option value="mix">De todo</option><option value="ext">ACL extendidas</option><option value="std">Estándar en VTY (SSH)</option></select></label>
         <button class="go" id="bNew">Generar otro ejercicio</button>
       </div>
     </div>
@@ -76,15 +76,15 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
       <p><b>Estándar</b>: solo origen → en tus prácticas, en <code>line vty</code> para limitar el SSH. <b>Extendida</b>: origen, destino, protocolo y puerto → en la VLAN del origen, de entrada.</p>
       <p><b>Wildcard</b> = 255.255.255.255 − máscara · /24 <code>0.0.0.255</code> · /26 <code>0.0.0.63</code> · /27 <code>0.0.0.31</code> · /28 <code>0.0.0.15</code> · <code>host X</code> = una IP · <code>any</code> = todas.</p>
       <p><b>Puertos:</b> FTP <code>tcp range 20 ftp</code> · SSH <code>tcp eq 22</code> · Telnet <code>tcp eq telnet</code> · SMTP <code>tcp eq smtp</code> · DNS <code>udp eq domain</code> · TFTP <code>udp eq tftp</code> · HTTP <code>tcp eq www</code> · SNMP <code>udp range 161 162</code>.</p>
-      <p><b>Crear:</b> <code>ip access-list extended NOMBRE</code> (o <code>standard</code>) → líneas → <code>exit</code>. IPv6 (solo para SSH): <code>ipv6 access-list NOMBRE</code> con <code>permit ipv6 2001:DB8:ACAD:30::/64 any</code>.</p>
-      <p><b>Aplicar:</b> interfaz → <code>ip access-group NOMBRE in|out</code> · VTY → <code>access-class NOMBRE in</code> · SSH por IPv6 → <code>ipv6 access-class NOMBRE in</code>.</p>
+      <p><b>Crear:</b> <code>ip access-list extended NOMBRE</code> (o <code>standard</code>) → líneas → <code>exit</code>.</p>
+      <p><b>Aplicar:</b> interfaz → <code>ip access-group NOMBRE in|out</code> · VTY → <code>access-class NOMBRE in</code>.</p>
       <p><b>Comprobar:</b> <code>show access-lists</code> (coincidencias) · <code>show ip interface</code> · <code>show running-config | section access</code>. Borrar línea: dentro de la ACL, <code>no 20</code>.</p>
     </div></details>
   </aside>
 </main>
-<script src="net.js?v=20261211e"></script>
-<script src="ios.js?v=20261211e"></script>
-<script src="gen.js?v=20261211e"></script>
-<script src="app.js?v=20261211e"></script>
+<script src="net.js?v=20261211f"></script>
+<script src="ios.js?v=20261211f"></script>
+<script src="gen.js?v=20261211f"></script>
+<script src="app.js?v=20261211f"></script>
 </body>
 </html>
