@@ -613,12 +613,26 @@ var IOS = (function () {
     var self = this;
     if (acl.type === 'extended' && e.act === 'deny' && (e.proto === 'tcp' || e.proto === 'udp') && !e.dp) this.coach('la línea "' + txt + '" no tiene puerto: bloquea TODO el ' + e.proto.toUpperCase() + ' (web, FTP, correo…), no un solo servicio. El servicio se pone al final con eq.', 'w');
     if (e.dp && e.dp.op === 'eq') { var known = [20, 21, 22, 23, 25, 53, 67, 68, 69, 80, 110, 123, 143, 161, 162, 443, 514]; if (known.indexOf(e.dp.p1) < 0) this.coach('"eq ' + e.dp.p1 + '" significa PUERTO ' + e.dp.p1 + ', y ese puerto no es de ningún servicio de la práctica. Si querías una IP, va en el destino (host o red + wildcard). Puertos: FTP 20-21, Telnet 23, SMTP 25, DNS 53, TFTP 69, HTTP 80, SNMP 161-162.', 'w'); }
+    if (acl.fam !== 6) ['src', 'dst'].forEach(function (k) { var o = e[k]; if (o && !o.any) self.checkNet(o, k === 'src' ? 'origen' : 'destino'); });
     var before = acl.aces.filter(function (x) { return x.seq < e.seq && self.catchAll(acl, x); })[0];
     if (before) this.coach('la línea ' + seq + ' (' + txt + ') NUNCA se usará: la ' + before.seq + ' (' + NN.aceTxt(acl, before) + ') ya atrapa todo antes. Bórrala ("no ' + before.seq + '") y vuelve a ponerla al final.', 'w');
     else if (this.catchAll(acl, e)) {
       var after = acl.aces.filter(function (x) { return x.seq > e.seq && x.act !== 'remark'; });
       if (after.length) this.coach('detrás de "' + txt + '" hay líneas que nunca se usarán (' + after.map(function (x) { return x.seq; }).join(', ') + ').', 'w');
     }
+  };
+
+  /* avisa si una dirección de la ACL no cae en ninguna red de la topología (p. ej. 192.163.33.0 en vez de 192.168.33.0) */
+  P.checkNet = function (o, rol) {
+    var nets = [];
+    this.sc.devs.forEach(function (d) { d.ifs.forEach(function (f) { if (f.ip) { var m = NN.mask(f.len); nets.push({ a: (NN.ip(f.ip) & m) >>> 0, m: m, len: f.len }); } }); });
+    var fixed = ~o.w >>> 0;
+    var hit = nets.some(function (n) { var both = (fixed & n.m) >>> 0; return (((o.a ^ n.a) & both) >>> 0) === 0; });
+    if (hit) return;
+    var oc = function (x) { return [x >>> 24, (x >>> 16) & 255, (x >>> 8) & 255, x & 255]; };
+    var mine = oc(o.a), best = null, bd = 9;
+    nets.forEach(function (n) { var t = oc(n.a), d = 0; for (var i = 0; i < 4; i++) if (t[i] !== mine[i]) d++; if (d < bd) { bd = d; best = n; } });
+    this.coach('el ' + rol + ' ' + NN.s(o.a) + ' no pertenece a ninguna red de esta topología, así que esa línea no afectará a ningún equipo.' + (best && bd <= 1 ? ' ¿Querías poner ' + NN.s(best.a) + ' (red /' + best.len + ')? Revisa si hay una errata en algún número.' : ' Revisa la tabla de direccionamiento.'), 'w');
   };
 
   /* ---------- parseo de líneas ---------- */
