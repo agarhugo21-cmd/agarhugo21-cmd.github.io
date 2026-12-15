@@ -497,6 +497,28 @@ table.if .ev a{color:var(--cyan)}
 /* si un laboratorio queda solo en su fila, ocupa todo el ancho */
 .labs>.lab:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .labs>.lab:last-child:nth-child(3n+1) .lab-topo{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid var(--line);padding:22px}
+
+/* Examen oficial: tarjeta destacada a lo ancho con acento ámbar */
+.exam-h{display:flex;align-items:center;gap:12px}
+.exam-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,181,71,.4),transparent)}
+.exam-wrap{margin:0 0 8px}
+.lab.exam{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-color:rgba(255,181,71,.45);box-shadow:0 0 0 1px rgba(255,181,71,.12),0 18px 44px rgba(0,0,0,.4);background:linear-gradient(180deg,rgba(255,181,71,.05),transparent 120px),var(--bg-2)}
+.lab.exam:hover{border-color:rgba(255,181,71,.7)}
+.lab.exam .lab-topo{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid var(--line);padding:22px;position:relative;cursor:zoom-in}
+.lab.exam .lab-bd{padding:26px 26px 24px;gap:14px;justify-content:center}
+.lab.exam .if-line{color:var(--amber)}
+.lab.exam h3{font-size:25px}
+.lab.exam .btn.pri{background:var(--amber);border-color:var(--amber);color:#2a1a02}
+.lab.exam .btn.pri:hover{border-color:var(--amber);filter:brightness(1.08)}
+.lab.exam .lab-topo .badge{cursor:zoom-in}
+.lab.exam .chips span{background:rgba(255,181,71,.1);color:#ffd79a}
+@media (max-width:860px){.lab.exam{display:flex;flex-direction:column}.lab.exam .lab-topo{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:12px}.lab.exam .lab-bd{padding:18px 18px 20px}.lab.exam h3{font-size:21px}}
+/* diálogo del examen: acento ámbar en la cabecera y badge sobre la topología */
+#dlg-lab-examen1 header{border-bottom:1px solid rgba(255,181,71,.35)}
+#dlg-lab-examen1 header span{color:var(--amber)}
+#dlg-lab-examen1 .lab-big{position:relative}
+#dlg-lab-examen1 .lab-info .btn.pri{background:var(--amber);border-color:var(--amber);color:#2a1a02}
+
 @media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.labs>.lab:last-child:nth-child(3n+1){grid-column:auto;display:flex}.labs>.lab:last-child:nth-child(3n+1) .lab-topo{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:10px}.labs>.lab:last-child:nth-child(odd){grid-column:1/-1}.lab-dl{grid-template-columns:minmax(0,1fr)}.lab-big{border-right:0;border-bottom:1px solid var(--line)}}
 @media (max-width:640px){.labs{grid-template-columns:minmax(0,1fr)}}
 
