@@ -7,21 +7,21 @@
   var EN=(document.documentElement.lang||'').slice(0,2)==='en';
   var T=EN?{
     title:'Cookies',
-    text:'This site uses no cookies of its own and no analytics. The contact form uses <b>hCaptcha</b> to stop spam bots, and hCaptcha may set third-party cookies. Do you allow it?',
+    text:'This site uses no cookies of its own and no analytics. The contact and review forms use <b>hCaptcha</b> to stop spam bots, and hCaptcha may set third-party cookies. Do you allow it?',
     accept:'Allow',reject:'Reject',config:'Settings',
     pTitle:'Cookie settings',
     nec:'Strictly necessary',necD:'Remembers this choice in your browser (local storage). It is not a cookie and it is never sent anywhere.',always:'Always on',
-    hc:'hCaptcha (contact form)',hcD:'Checks that whoever sends the form is a person. It is only loaded if you allow it, and it receives your IP address and technical data from your browser.',
+    hc:'hCaptcha (contact and review forms)',hcD:'Checks that whoever sends the form is a person. It is only loaded if you allow it, and it receives your IP address and technical data from your browser.',
     save:'Save',more:'More information',policy:'/en/privacy/#cookies',
     gate:'To send the form you need the hCaptcha check, which may set third-party cookies.',gateBtn:'Enable the check',
     link:'Cookies',hl:'en'
   }:{
     title:'Cookies',
-    text:'Esta web no usa cookies propias ni analítica. El formulario de contacto usa <b>hCaptcha</b> para frenar a los bots, y hCaptcha puede usar cookies de terceros. ¿Lo permites?',
+    text:'Esta web no usa cookies propias ni analítica. Los formularios de contacto y de opiniones usan <b>hCaptcha</b> para frenar a los bots, y hCaptcha puede usar cookies de terceros. ¿Lo permites?',
     accept:'Permitir',reject:'Rechazar',config:'Configurar',
     pTitle:'Configuración de cookies',
     nec:'Estrictamente necesarias',necD:'Recuerda esta elección en tu navegador (almacenamiento local). No es una cookie y no se envía a ningún sitio.',always:'Siempre activas',
-    hc:'hCaptcha (formulario de contacto)',hcD:'Comprueba que quien envía el formulario es una persona. Solo se carga si lo permites, y recibe tu dirección IP y datos técnicos de tu navegador.',
+    hc:'hCaptcha (formularios de contacto y opiniones)',hcD:'Comprueba que quien envía el formulario es una persona. Solo se carga si lo permites, y recibe tu dirección IP y datos técnicos de tu navegador.',
     save:'Guardar',more:'Más información',policy:'/privacidad/#cookies',
     gate:'Para enviar el formulario hace falta la verificación de hCaptcha, que puede usar cookies de terceros.',gateBtn:'Activar verificación',
     link:'Cookies',hl:'es'
