@@ -149,7 +149,12 @@
   }
   function valid(o){ return o&&typeof o.texto==='string'&&o.texto.trim()&&APPS.some(function(a){return a.id===o.app;})&&o.estrellas>=1&&o.estrellas<=5; }
   render();
-  fetch(DATA+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  /* Tolera comas de más o de menos entre opiniones, para poder pegarlas a mano sin preocuparse. */
+  function parse(t){
+    t=t.replace(/}\s*(?=\s*{)/g,'},').replace(/,(\s*[\]}])/g,'$1');
+    return JSON.parse(t);
+  }
+  fetch(DATA+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var j=parse(t);
     list=((j&&j.opiniones)||[]).filter(valid).map(function(o){o.estrellas=Math.round(o.estrellas);return o;})
       .sort(function(a,b){return String(b.fecha||'').localeCompare(String(a.fecha||''));});
     render();
@@ -174,8 +179,8 @@
         subject:'Nueva opinión · '+appName(o.app)+' · '+estrellas,from_name:'hugogonzalezgarcia.es · opiniones',
         laboratorio:appName(o.app),valoracion:estrellas+' ('+o.estrellas+'/5)',nombre:o.nombre||'(anónimo)',opinion:o.texto,
         pagina:EN?'inglés':'español',
-        como_publicarla:'Si la apruebas, abre '+EDIT+' y pega la línea de abajo dentro de "opiniones": [ ... ], separada de las demás por una coma. Si no la apruebas, no hagas nada: no se publica sola.',
-        linea_para_publicar:JSON.stringify(o)})})
+        como_publicarla:'Si la apruebas, abre '+EDIT+', pega la línea de abajo en una línea nueva justo debajo de "opiniones": [ y pulsa Commit changes. No hace falta poner ni quitar comas. Si no la apruebas, no hagas nada: no se publica sola.',
+        linea_para_publicar:JSON.stringify(o)+','})})
     .then(function(r){return r.json();}).then(function(j){
       if(!j.success) throw 0;
       f.reset(); cnt.textContent='0/800'; msg.className='ay-msg ok'; msg.textContent=T.sent;
