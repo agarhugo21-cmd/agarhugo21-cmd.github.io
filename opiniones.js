@@ -8,7 +8,7 @@
     repo:'agarhugo21-cmd/agarhugo21-cmd.github.io',
     repoId:'R_kgDOV84rig',
     category:'Announcements',
-    categoryId:'__CATEGORY_ID__'
+    categoryId:'DIC_kwDOV84ris4DNhef'
   };
   var KEY='hgg-opiniones';
   var box=document.getElementById('opiniones'); if(!box) return;
