@@ -1,4 +1,5 @@
 {
-  "opiniones": [ {"app":"formacion","nombre":"Marco Roblin Bianchi","estrellas":5,"texto":"Lo usé para estudiar el examen de Sistemas Operativos del Grado de 2ºASIR. Está muy bien planteado y resuelto.","fecha":"2026-12-15"}
+  "opiniones": [ {"app":"formacion","nombre":"Marco Roblin Bianchi","estrellas":5,"texto":"Lo usé para estudiar el examen de Sistemas Operativos del Grado de 2ºASIR. Está muy bien planteado y resuelto.","fecha":"2026-12-15"},
+    {"app":"acl","nombre":"Marco Roblin Bianchi","estrellas":5,"texto":"Muchos tipos diferentes y bien explicado. Lo usé para el examen del curso SRI de 2ºASIR y me ayudó a entender las ACL.","fecha":"2026-12-15"}
   ]
 }
