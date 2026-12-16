@@ -122,32 +122,6 @@
 <script src="/main.js?v=202612112030"></script>
 <script src="/cookies.js?v=202612151300"></script>
 <script>
-/* ---------- formulario de ayuda ---------- */
-(function(){
-  var W3F_KEY='a6db93aa-3311-4868-9f0c-7cc693b6d7f8'; // clave pública de web3forms.com
-  var f=document.getElementById('ay-form'); if(!f) return;
-  var msg=document.getElementById('ay-msg');
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); msg.className='ay-msg';
-    if(!f.checkValidity()){msg.className='ay-msg err';msg.textContent='Rellena tu nombre, cómo contactarte y tu mensaje, y marca la casilla.';return;}
-    if(f.botcheck.checked) return;
-    var d={nombre:f.nombre.value.trim(),contacto:f.contacto.value.trim(),motivo:f.motivo.value,preferencia:f.preferencia.value,mensaje:f.mensaje.value.trim()};
-    var texto='Nombre: '+d.nombre+'\nContacto: '+d.contacto+'\nMotivo: '+d.motivo+'\nPrefiere: '+d.preferencia+'\n\n'+d.mensaje;
-    if(!W3F_KEY){
-      location.href='mailto:agarhugo21@gmail.com?subject='+encodeURIComponent(d.motivo+': '+d.nombre)+'&body='+encodeURIComponent(texto);
-      msg.textContent='Se ha abierto tu correo con el mensaje preparado. Solo tienes que pulsar Enviar.';return;
-    }
-    var b=f.querySelector('button'); b.disabled=true; msg.textContent='Enviando…';
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:W3F_KEY,subject:'Web · '+d.motivo+': '+d.nombre,from_name:'hugogonzalezgarcia.es',nombre:d.nombre,contacto:d.contacto,motivo:d.motivo,preferencia:d.preferencia,mensaje:d.mensaje})})
-    .then(function(r){return r.json();}).then(function(j){
-      if(j.success){f.reset();msg.className='ay-msg ok';msg.textContent='¡Recibido! Te contesto lo antes posible.';}
-      else throw 0;
-    }).catch(function(){msg.className='ay-msg err';msg.textContent='No se ha podido enviar. Escríbeme por WhatsApp o llámame al 620 591 880.';})
-    .finally(function(){b.disabled=false;});
-  });
-})();
-
 /* ---------- menú flotante, progreso y animaciones ---------- */
 (function(){
   var bar=document.getElementById('bar'),prog=document.getElementById('progress'),btn=document.getElementById('menu-btn'),mnav=document.getElementById('mnav');
