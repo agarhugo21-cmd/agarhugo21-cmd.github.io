@@ -91,6 +91,7 @@ ACT.pkfok=c=>{const w=c.w;const o=byId(fv(w,'s'));const pw=winById(c.n,w.d.pw);c
 ACT.nop=()=>{};
 
 /* ---------- generic wizard ---------- */
+const wzTarget=x=>x?x+(S.m[x]&&S.m[x].domain&&!S.m[x].pend?'.'+S.forest:''):'';
 function wizard(n,spec,o={}){const Sx=WZ[spec];return openWin(n,'wiz',{parent:o.parent||null,title:Sx.title,d:{spec,i:0,err:'',...(o.d||{})},f:{...(Sx.f?Sx.f(n,o):{}),...(o.f||{})},size:Sx.size||[760,540]})}
 const wzSteps=(n,w)=>WZ[w.d.spec].steps.filter(s=>!s.skip||!s.skip(n,w));
 KINDS.wiz={render:(n,w)=>{const Sx=WZ[w.d.spec];const st=wzSteps(n,w);const i=Math.min(w.d.i,st.length-1);const s=st[i];const body=s.render(n,w);
@@ -101,7 +102,9 @@ KINDS.wiz={render:(n,w)=>{const Sx=WZ[w.d.spec];const st=wzSteps(n,w);const i=Ma
   const err=w.d.err?`<div class="ban e">${ico('s_err')}<div>${esc(w.d.err)}</div></div>`:'';
   if(Sx.classic){if(s.welcome)return`<div class="cw"><div class="cww"><div class="side">${ICO[Sx.icon||'dom']}</div><div class="c">${body}</div></div><div class="wzf">${back}${next}${cancel}</div></div>`;
     return`<div class="cw"><div class="cwh"><div><b>${esc(s.label)}</b><span>${esc(s.sub||'')}</span></div>${ico(Sx.icon||'dom','bico')}</div><div class="cwc">${err}${body}</div><div class="wzf">${back}${next}${cancel}</div></div>`}
-  return`<div class="wz"><div class="wzh"><h1>${esc(s.head||s.label)}</h1><div class="tg"><b>SERVIDOR DE DESTINO</b>${esc(Sx.target?Sx.target(n,w):'')}</div></div><div class="wzm"><div class="wzn">${st.map((x,j)=>`<div class="${j===i?'on':''} ${x.dis&&x.dis(n,w)?'dis':''}">${esc(x.label)}</div>`).join('')}</div><div class="wzc">${err}${body}</div></div><div class="wzf">${back}${next}${s.inst?'':''}${cancel}</div></div>`}};
+  const nx4=`<button class="btn" data-a="wzn" ${fin||w.d.busy?'disabled':'data-def'}>Siguiente &gt;</button>`;const fb4=`<button class="btn" data-a="wzf" ${fin&&!w.d.busy&&!(s.blockFin&&s.blockFin(n,w))?'data-def':'disabled'}>${esc(s.fin&&s.fin!=='Finalizar'?s.fin:(Sx.finLabel||'Instalar'))}</button>`;
+  const skip=i===0&&Sx.skipFirst?`<label class="cb wzskip"><input type="checkbox" data-f="skipfirst" ${fv(w,'skipfirst')?'checked':''}> Omitir esta página de manera predeterminada</label>`:'';
+  return`<div class="wz"><div class="wzh"><h1>${esc(s.head||s.label)}</h1><div class="tg"><b>SERVIDOR DE DESTINO</b>${esc(Sx.target?Sx.target(n,w):'')}</div></div><div class="wzm"><div class="wzn">${st.map((x,j)=>`<div class="${j===i?'on':''} ${x.dis&&x.dis(n,w)?'dis':''}">${esc(x.label)}</div>`).join('')}</div><div class="wzc">${err}${body}${skip}</div></div><div class="wzf">${back}${nx4}${fb4}${cancel}</div></div>`}};
 function wzGo(n,w,d){const st=wzSteps(n,w);w.d.i=Math.max(0,Math.min(st.length-1,w.d.i+d));w.d.err='';const s=wzSteps(n,w)[w.d.i];if(s.enter)s.enter(n,w);render()}
 ACT.wzb=c=>{const s=wzSteps(c.n,c.w)[c.w.d.i];if(s.back){s.back(c.n,c.w);return}wzGo(c.n,c.w,-1)};
 ACT.wzn=c=>{const w=c.w;const s=wzSteps(c.n,w)[w.d.i];const e=s.v?s.v(c.n,w):'';if(e===false)return;if(e){if(WZ[w.d.spec].classic)msg(c.n,{parent:w.id,title:WZ[w.d.spec].title,text:e,icon:'err'});else{w.d.err=e;render()}return}wzGo(c.n,w,1)};

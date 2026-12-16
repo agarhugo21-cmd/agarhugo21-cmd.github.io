@@ -92,3 +92,21 @@
 .optl{display:flex;flex-direction:column;gap:2px;max-width:600px}.optr{display:flex;gap:10px;align-items:flex-start;padding:8px;border:1px solid #e5e5e5}.optr span{display:flex;flex-direction:column}.optr small{color:#666}.optr.dis{opacity:.6}
 .set10 .btn.pri{background:#0078d7;color:#fff;border-color:#0078d7}
 .set10.dlg .err{color:#c42b1c;min-height:18px;margin-top:6px}
+.wz .wzc .wzskip{display:block;margin-top:28px;color:#222}
+/* inicio de sesión 2012 R2 */
+.login .lgrow{position:relative;z-index:1;display:flex;align-items:center;gap:18px}
+.login .lgback{width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:18px;line-height:1;align-self:center}
+.login .lgback:hover{background:#ffffff30}
+.login .lgcol{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.login .lgcol h2{margin:0 0 4px}
+.login .lnkh{text-decoration:underline;cursor:default}
+.login .lgtiles{position:relative;z-index:1;display:flex;gap:22px}
+.login .lgtile{display:flex;flex-direction:column;align-items:center;gap:10px;background:transparent;border:2px solid transparent;color:#fff;padding:8px;font-size:15px}
+.login .lgtile:hover{border-color:#ffffff80;background:#ffffff14}
+.login .lgcorner{position:absolute;right:20px;bottom:16px;display:flex;gap:10px;align-items:center;z-index:2}
+.login .lgcorner button{width:34px;height:34px;border:0;background:transparent;color:#fff;display:grid;place-items:center}.login .lgcorner button:hover{background:#ffffff26}.login .lgcorner svg{width:20px;height:20px}
+.login .lgcorner .lang{font-size:13px;margin-right:4px}
+.login.srv .others{display:none}
+/* conexiones de red */
+.ncpa .ncaddr{display:flex;align-items:center;gap:6px}.ncnav{display:flex;gap:2px}.ncnav button{border:0;background:transparent;width:22px;height:20px;padding:2px;color:#444;opacity:.45}.ncnav svg{width:12px;height:12px}
+.ncbc{flex:1;border:1px solid #d9d9d9;padding:1px 6px;background:#fff}.ncsrch{width:190px;border:1px solid #d9d9d9;padding:1px 6px;color:#888;background:#fff}
+.ncpa .cmds{display:flex;flex-wrap:wrap;gap:2px 12px}.ncpa .cmds .lnk:disabled{color:#999;text-decoration:none}

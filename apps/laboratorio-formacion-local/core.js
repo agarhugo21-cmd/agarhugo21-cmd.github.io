@@ -49,7 +49,7 @@ const apipa=n=>'169.254.'+(40+VMS.indexOf(n)*31)+'.'+(17+VMS.indexOf(n)*50);
 const powered=n=>!S.hv||!S.hv[n]||S.hv[n].power==='on';
 const up=n=>S.screen[n]!=='boot'&&powered(n);
 function net(n){const m=S.m[n];
-  if(m.nicOff)return{ip:'',mask:'',dns:'',dns2:'',gw:'',off:true};
+  if(m.nicOff||(m.itOff&&m.itOff.v4))return{ip:'',mask:'',dns:'',dns2:'',gw:'',off:true};
   if(m.mode==='static')return{ip:m.ip,mask:m.mask,dns:m.dns,dns2:m.dns2,gw:m.gw};
   if(m.rel)return{ip:'',mask:'',dns:'',dns2:'',gw:'',rel:true};
   const l=S.dhcp.leases[n];if(l)return{ip:l.ip,mask:l.mask,dns:l.dns,dns2:'',gw:l.gw,lease:l};
@@ -129,9 +129,10 @@ function parseU(s,n,def){s=String(s||'').trim();let d=def,u=s;
   if(s.includes(BS)){const i=s.indexOf(BS);d=s.slice(0,i);u=s.slice(i+1);if(d==='.')d=n}
   else if(s.includes('@')){const i=s.lastIndexOf('@');u=s.slice(0,i);d=s.slice(i+1)}
   d=String(d||'').toUpperCase();if(S.forest&&(lc(d)===lc(S.forest)||d===nb()))d=nb();return{d,u}}
+const DEFPW='Abc123.';const lpw=(n,u)=>(S.lpw&&S.lpw[n+':'+lc(u)])||DEFPW;
 function auth(n,uStr,pass,def){const{d,u}=parseU(uStr,n,def);if(!u)return{err:'bad'};
-  if(S.forest&&d===nb()){if(!S.m.SRV1.dc||!up('SRV1'))return{err:'nodc'};const o=findUser(u);if(!o||o.pass==='#'||!(o.pass==='*'?!!pass:o.pass===pass))return{err:'bad'};if(!o.enabled)return{err:'dis'};return{ok:1,dom:true,u:o.sam,d,o}}
-  if(d===n){const loc=n==='CLIENTE'?['usuario']:['administrador'];if(!loc.includes(lc(u))||!pass)return{err:'bad'};return{ok:1,dom:false,u:cap(lc(u)),d:n}}
+  if(S.forest&&d===nb()){if(!S.m.SRV1.dc||!up('SRV1'))return{err:'nodc'};const o=findUser(u);if(!o||o.pass==='#'||!(o.pass==='*'?pass===DEFPW:o.pass===pass))return{err:'bad'};if(!o.enabled)return{err:'dis'};return{ok:1,dom:true,u:o.sam,d,o}}
+  if(d===n){const loc=n==='CLIENTE'?['usuario']:['administrador'];if(!loc.includes(lc(u))||pass!==lpw(n,u))return{err:'bad'};return{ok:1,dom:false,u:cap(lc(u)),d:n}}
   if(S.forest===null&&(d===nb()||d!==n))return{err:'nodc'};
   return{err:'bad'}}
 
