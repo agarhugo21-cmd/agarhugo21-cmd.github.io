@@ -50,7 +50,7 @@ EVAL.solved=()=>{const keep=S;S=fresh();const m=S.m;
   Object.assign(S.dhcp,{on:'SRV2',auth:true,scope:{name:'Formacion',desc:'',start:'192.168.10.100',end:'192.168.10.200',mask:'255.255.255.0',net:'192.168.10.0',ex:[],delay:0,days:8,gw:[],dns:['192.168.10.1'],dom:DOMN,active:true},
    resv:[{name:'IMPRESORA-01',ip:'192.168.10.150',mac:'00155D0A0150',desc:'Impresora de Ventas',types:'Ambos'}],deny:[{mac:'00155D0A0199',desc:'Portátil no autorizado'}],denyOn:true,t0:Date.now()});
   const nbx=nb();VMS.forEach(n=>{S.sess[n]={u:'Administrador',d:nbx};S.screen[n]='desk'});S.lastUser={SRV1:nbx+'\\Administrador',SRV2:nbx+'\\Administrador',CLIENTE:nbx+'\\Administrador'};
-  renew('CLIENTE');S.fs.push('c:\\copiadhcp');S.dhcp.bk['c:\\copiadhcp']=JSON.parse(JSON.stringify({scope:S.dhcp.scope,resv:S.dhcp.resv,allow:S.dhcp.allow,deny:S.dhcp.deny,allowOn:S.dhcp.allowOn,denyOn:S.dhcp.denyOn,leases:S.dhcp.leases}));S.dhcp.didBk=true;S.dhcp.didRs=true;
+  renew('CLIENTE');vfs('SRV2').push('c:\\copiadhcp');S.dhcp.bk['c:\\copiadhcp']=JSON.parse(JSON.stringify({scope:S.dhcp.scope,resv:S.dhcp.resv,allow:S.dhcp.allow,deny:S.dhcp.deny,allowOn:S.dhcp.allowOn,denyOn:S.dhcp.denyOn,leases:S.dhcp.leases}));S.dhcp.didBk=true;S.dhcp.didRs=true;
   ['fsmo','ping:SRV2:SRV1','ns:SRV2','ping:CLIENTE:SRV1','ns:CLIENTE','sysdm:SRV2','sysdm:CLIENTE','small','adget','leases','pingdhcp','denied'].forEach(markVer);S.anaReset=true;S.seenAll=true;
   S.ord={promote:{t:Date.now(),ok:true},'join:SRV2':{ok:true},'join:CLIENTE':{ok:true},dhcp:{ok:true},issues:[]};
   const res=S;S=keep;return res};

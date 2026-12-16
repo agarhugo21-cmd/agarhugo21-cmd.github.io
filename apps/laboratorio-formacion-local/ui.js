@@ -55,11 +55,11 @@ ACT.promptok=c=>{const w=c.w;const v=fv(w,'v').trim();const r=w.d.cb&&w.d.cb(v);
 
 /* ---------- folder browser ---------- */
 function browseDlg(n,parent,o){return openWin(n,'browse',{parent,title:'Buscar carpeta',d:o,f:{sel:lc(o.sel||'c:\\windows\\system32\\dhcp\\backup')},size:[380,420]})}
-KINDS.browse={dialog:true,render:(n,w)=>{const sel=fv(w,'sel');const fs=[...S.fs].sort();const rows=['pc',...fs].map(p=>{if(p==='pc')return`<div class="n" style="padding-left:4px">${ico('comp')}<span class="tx">Este equipo</span></div>`;
+KINDS.browse={dialog:true,render:(n,w)=>{const sel=fv(w,'sel');const fs=[...dirsOf(n)].sort();const rows=['pc',...fs].map(p=>{if(p==='pc')return`<div class="n" style="padding-left:4px">${ico('comp')}<span class="tx">Este equipo</span></div>`;
     const dep=p.split(BS).length;const nm=p==='c:'?'Disco local (C:)':p.split(BS).pop().replace(/\b\w/g,x=>x.toUpperCase());return`<div class="n ${sel===p?'sel':''}" style="padding-left:${dep*14+4}px" data-a="bsel" data-p="${esc(p)}">${ico('folder')}<span class="tx">${esc(nm)}</span></div>`}).join('');
   return`<div>${esc(w.d.text||'')}</div><div class="box tv fsb" style="margin:8px 0;flex:1;max-height:none">${rows}</div><div class="note">Carpeta: ${esc(sel.toUpperCase().slice(0,1)+sel.slice(1))}</div><div class="dbtns" style="justify-content:space-between"><button class="btn" data-a="bnew">Crear nueva carpeta</button><span style="display:flex;gap:7px"><button class="btn" data-a="bok" data-def>Aceptar</button><button class="btn" data-a="wcls" data-cancel>Cancelar</button></span></div>`}};
 ACT.bsel=c=>{c.w.f.sel=c.d.p;render()};
-ACT.bnew=c=>{const w=c.w;promptDlg(c.n,w.id,{title:'Nueva carpeta',label:'Nombre de la nueva carpeta:',value:'CopiaDHCP',cb:v=>{if(!v||/[\\/:*?"<>|]/.test(v)){msg(c.n,{title:'Error',text:'El nombre de archivo no es válido.',icon:'err'});return false}const p=lc(fv(w,'sel')+BS+v);if(!S.fs.includes(p))S.fs.push(p);w.f.sel=p}})};
+ACT.bnew=c=>{const w=c.w;promptDlg(c.n,w.id,{title:'Nueva carpeta',label:'Nombre de la nueva carpeta:',value:'CopiaDHCP',cb:v=>{if(!v||/[\\/:*?"<>|]/.test(v)){msg(c.n,{title:'Error',text:'El nombre de archivo no es válido.',icon:'err'});return false}const p=lc(fv(w,'sel')+BS+v);if(!HV.dirs(c.n).includes(p))vfs(c.n).push(p);w.f.sel=p}})};
 ACT.bok=c=>{const w=c.w;closeWin(c.n,w,true);w.d.cb&&w.d.cb(fv(w,'sel'));render()};
 
 /* ---------- object picker ---------- */

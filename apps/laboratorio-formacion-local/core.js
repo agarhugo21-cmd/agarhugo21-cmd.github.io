@@ -19,7 +19,7 @@ const netOf=(ip,m)=>ip.split('.').map((x,i)=>+x&+m.split('.')[i]).join('.');
 const classMask=ip=>{const a=+String(ip).split('.')[0];return a<128?'255.0.0.0':a<192?'255.255.0.0':'255.255.255.0'};
 const nmac=s=>String(s||'').toUpperCase().replace(/[^0-9A-F]/g,'');
 const fmac=s=>(nmac(s).match(/../g)||[]).join('-');
-const complex=p=>String(p).length>=7&&[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length>=3;
+const complex=p=>{const pol=(typeof GP!=='undefined'&&S&&S.forest)?GP.pwPolicy():{len:7,cx:true};return String(p).length>=pol.len&&(!pol.cx||[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length>=3)};
 let _id=1;const uid=()=>'w'+(_id++);
 const fdate=d=>{d=new Date(d);return d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
@@ -119,7 +119,7 @@ function seedAD(){const g=(name,cont,scope,desc)=>({type:'group',name,cont,scope
 
 /* ---------- sessions / permissions ---------- */
 const sessDomUser=n=>{const s=S.sess[n];return s&&S.forest&&s.d===nb()?s.u:null};
-const isLocalAdmin=n=>{const s=S.sess[n];if(!s)return false;if(s.d===n)return true;return isDomAdmin(s.u)};
+const isLocalAdmin=n=>{const s=S.sess[n];if(!s)return false;if(typeof SH!=='undefined'&&SH.isAdmin)return SH.isAdmin(n);if(s.d===n)return true;return isDomAdmin(s.u)};
 const sessLabel=n=>{const s=S.sess[n];return s?s.d+BS+s.u:''};
 const TASKMAP={reset:['reset','users','full'],cuser:['users','full'],duser:['users','full'],euser:['users','full'],cgroup:['groups','full'],dgroup:['groups','full'],member:['member','groups','full'],ccomp:['comps','full'],dcomp:['comps','full'],cou:['ous','full'],dou:['ous','full'],move:['full'],deleg:['full']};
 function canAD(n,act,cont){const u=sessDomUser(n);if(!u)return false;if(isDomAdmin(u))return true;if(act==='read')return true;
@@ -129,10 +129,11 @@ function parseU(s,n,def){s=String(s||'').trim();let d=def,u=s;
   if(s.includes(BS)){const i=s.indexOf(BS);d=s.slice(0,i);u=s.slice(i+1);if(d==='.')d=n}
   else if(s.includes('@')){const i=s.lastIndexOf('@');u=s.slice(0,i);d=s.slice(i+1)}
   d=String(d||'').toUpperCase();if(S.forest&&(lc(d)===lc(S.forest)||d===nb()))d=nb();return{d,u}}
+const vfs=n=>{S.vfs=S.vfs||{};return S.vfs[n]=S.vfs[n]||[]};const dirsOf=n=>[...S.fs,...vfs(n)];
 const DEFPW='Abc123.';const lpw=(n,u)=>(S.lpw&&S.lpw[n+':'+lc(u)])||DEFPW;
 function auth(n,uStr,pass,def){const{d,u}=parseU(uStr,n,def);if(!u)return{err:'bad'};
   if(S.forest&&d===nb()){if(!S.m.SRV1.dc||!up('SRV1'))return{err:'nodc'};const o=findUser(u);if(!o||o.pass==='#'||!(o.pass==='*'?pass===DEFPW:o.pass===pass))return{err:'bad'};if(!o.enabled)return{err:'dis'};return{ok:1,dom:true,u:o.sam,d,o}}
-  if(d===n){const loc=n==='CLIENTE'?['usuario']:['administrador'];if(!loc.includes(lc(u))||pass!==lpw(n,u))return{err:'bad'};return{ok:1,dom:false,u:cap(lc(u)),d:n}}
+  if(d===n&&typeof LU!=='undefined')return LU.auth(n,u,pass);if(d===n){const loc=n==='CLIENTE'?['usuario']:['administrador'];if(!loc.includes(lc(u))||pass!==lpw(n,u))return{err:'bad'};return{ok:1,dom:false,u:cap(lc(u)),d:n}}
   if(S.forest===null&&(d===nb()||d!==n))return{err:'nodc'};
   return{err:'bad'}}
 

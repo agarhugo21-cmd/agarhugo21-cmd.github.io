@@ -102,11 +102,11 @@ const PSIDX={};Object.keys(PSP).forEach(k=>PSIDX[lc(k)]=k);
 FID.psTokens=line=>{const out=[];let d=0,q=null;for(let i=0;i<line.length;i++){const c=line[i];if(q){if(c===q)q=null;continue}if(c==='"'||c==="'"){q=c;continue}if(c==='('||c==='{'||c==='@'&&line[i+1]==='{')d+=c==='@'?0:1;else if(c===')'||c==='}')d=Math.max(0,d-1);
   else if(c==='-'&&d===0&&(i===0||/\s/.test(line[i-1]))&&/[A-Za-z]/.test(line[i+1]||'')){let j=i+1;while(j<line.length&&/[A-Za-z0-9_]/.test(line[j]))j++;out.push({name:line.slice(i+1,j),at:i,end:j});i=j-1}}return out};
 FID.psErr=(w,cmd,line,at,len,msg,cat,fq)=>{const pad=' '.repeat(at);w.d.lines.push({t:`${cmd} : ${msg}\nEn línea: 1 Carácter: ${at+1}\n+ ${line}\n+ ${pad}${'~'.repeat(Math.max(1,len))}\n    + CategoryInfo          : ${cat}: (:) [${cmd}], ParameterBindingException\n    + FullyQualifiedErrorId : ${fq}`,c:'er'})};
-{const _run=SHELL.run;SHELL.run=(n,w,line)=>{if(w.kind!=='ps')return _run(n,w,line);const raw=String(line);const trimmed=raw.trim();const first=(trimmed.split(/\s+/)[0]||'');const cname=PSIDX[lc(first)];
+FID.installValidator=()=>{const _run=SHELL.run;SHELL.run=(n,w,line)=>{if(w.kind!=='ps')return _run(n,w,line);const raw=String(line);const trimmed=raw.trim();const first=(trimmed.split(/\s+/)[0]||'');const cname=PSIDX[lc(first)];
   if(!cname||/\|/.test(trimmed))return _run(n,w,line);const valid=[...PSP[cname],...PSCOMMON];const off=raw.indexOf(trimmed);let fixed=trimmed;let shift=0;
   for(const t of FID.psTokens(trimmed)){const nm=t.name;const exact=valid.find(v=>lc(v)===lc(nm));if(exact)continue;const cand=valid.filter(v=>lc(v).startsWith(lc(nm)));
     if(cand.length===1){fixed=fixed.slice(0,t.at+1+shift)+cand[0]+fixed.slice(t.end+shift);shift+=cand[0].length-nm.length;continue}
     w.d.lines.push({t:''});if(cand.length>1)FID.psErr(w,cname,trimmed,t.at,nm.length+1,`No se puede procesar el parámetro porque el nombre de parámetro '${nm}' es ambiguo. Las posibles coincidencias son: ${cand.map(x=>'-'+x).join(' ')}.`,'InvalidArgument','AmbiguousParameter,'+cname);
     else FID.psErr(w,cname,trimmed,t.at,nm.length+1,`No se encuentra ningún parámetro que coincida con el nombre del parámetro '${nm}'.`,'InvalidArgument','NamedParameterNotFound,'+cname);
     if(typeof AUD!=='undefined')AUD.add({vm:w.d.t||n,src:'CLI',act:'PS> '+AUD.mask(trimmed).slice(0,200),res:'ERROR',detail:'Parámetro no válido: -'+nm});return}
-  return _run(n,w,fixed===trimmed?line:fixed)}}
+  return _run(n,w,fixed===trimmed?line:fixed)}};

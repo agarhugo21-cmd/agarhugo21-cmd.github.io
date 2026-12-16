@@ -110,3 +110,18 @@
 .ncpa .ncaddr{display:flex;align-items:center;gap:6px}.ncnav{display:flex;gap:2px}.ncnav button{border:0;background:transparent;width:22px;height:20px;padding:2px;color:#444;opacity:.45}.ncnav svg{width:12px;height:12px}
 .ncbc{flex:1;border:1px solid #d9d9d9;padding:1px 6px;background:#fff}.ncsrch{width:190px;border:1px solid #d9d9d9;padding:1px 6px;color:#888;background:#fff}
 .ncpa .cmds{display:flex;flex-wrap:wrap;gap:2px 12px}.ncpa .cmds .lnk:disabled{color:#999;text-decoration:none}
+/* GPMC y editor de GPO */
+.gpr{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:#fff}
+.gph{padding:6px 10px 0}.gph h3{margin:0;font-size:15px;font-weight:600}
+.gptabs{display:flex;gap:0;border-bottom:1px solid #ccc;padding:4px 8px 0}.gptabs button{border:1px solid transparent;border-bottom:0;background:transparent;padding:4px 10px;font-size:12px}.gptabs button.on{border-color:#ccc;background:#fff;margin-bottom:-1px}
+.gpc{flex:1;overflow:auto;padding:4px 8px}.gpc h4{font-size:12.5px;margin:10px 0 4px;color:#1e395b;border-bottom:1px solid #e3e8ee}
+.gprep{border:1px solid #d6dee8;margin:8px 0}.gprh{background:#e9f0f8;color:#1e395b;font-weight:600;padding:4px 10px}.gpri{display:grid;grid-template-columns:1fr auto;gap:10px;padding:3px 10px;border-top:1px solid #eef2f6}
+.gmw{display:flex;flex-direction:column}.gmdesc{background:#f5f7fa;border-bottom:1px solid #e3e8ee;padding:6px 10px;max-height:120px;overflow:auto;font-size:12px}.gmdesc p{margin:4px 0 0}.gml{flex:1;overflow:auto}
+.gma{display:flex;flex-direction:column;gap:8px;height:calc(100% - 44px)}.gmah{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ddd;padding-bottom:6px}
+.gmab{display:grid;grid-template-columns:180px 1fr;gap:12px}.gmal{display:flex;flex-direction:column;gap:6px}.gmar textarea{width:100%}
+.gmab2{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}.gmab2>div{display:flex;flex-direction:column;min-height:0}.gmop{flex:1;overflow:auto;padding:6px 8px;font-size:12px;min-height:140px}
+.gpban{position:relative;z-index:1;max-width:520px;text-align:center;background:#00000030;padding:22px 28px}.gpban h2{margin:0 0 10px}.gpban p{white-space:pre-wrap;line-height:1.5}
+.desk.wp-gpo{background:linear-gradient(135deg,#0b3954 0%,#087e8b 60%,#0b3954 100%)!important}
+.desk.wp-gpo::after{content:attr(data-wpn);position:absolute;left:auto;top:auto;width:auto;height:auto;clip-path:none;transform:none;opacity:1;background:none;right:18px;bottom:50px;color:#ffffff70;font-size:11px}
+.desk.wp-gpo::before{content:"FORMACION";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:300 64px "Segoe UI",sans-serif;letter-spacing:.3em;color:#ffffff22;pointer-events:none}
+.desk.gp-noicons .dicons{display:none}.desk.gp-norec .dicon[data-k="recyc"],.desk.gp-norec .dicons .dicon:first-child{display:none}
