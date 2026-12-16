@@ -49,6 +49,7 @@ const apipa=n=>'169.254.'+(40+VMS.indexOf(n)*31)+'.'+(17+VMS.indexOf(n)*50);
 const powered=n=>!S.hv||!S.hv[n]||S.hv[n].power==='on';
 const up=n=>S.screen[n]!=='boot'&&powered(n);
 function net(n){const m=S.m[n];
+  if(m.nicOff)return{ip:'',mask:'',dns:'',dns2:'',gw:'',off:true};
   if(m.mode==='static')return{ip:m.ip,mask:m.mask,dns:m.dns,dns2:m.dns2,gw:m.gw};
   if(m.rel)return{ip:'',mask:'',dns:'',dns2:'',gw:'',rel:true};
   const l=S.dhcp.leases[n];if(l)return{ip:l.ip,mask:l.mask,dns:l.dns,dns2:'',gw:l.gw,lease:l};
@@ -79,7 +80,7 @@ function renew(n){S.m[n].rel=false;const e=dhcpServe(n);if(e){delete S.dhcp.leas
 const dcIp=()=>S.m.SRV1.dc&&up('SRV1')?net('SRV1').ip:null;
 const dnsList=n=>{const e=net(n);return(e.lease?e.lease.dnsl:[e.dns,e.dns2]).filter(Boolean)};
 const dnsOk=(srv,n)=>{const dc=dcIp();return!!dc&&!(S.svc&&S.svc['SRV1:DNS']==='stop')&&(srv===dc||(n==='SRV1'&&srv==='127.0.0.1'))};
-const registered=h=>h==='SRV1'?S.m.SRV1.dc:!!(S.m[h].domain&&!S.m[h].pend);
+const registered=h=>h==='SRV1'?S.m.SRV1.dc:!!(S.m[h].domain&&!S.m[h].pend&&S.m[h].dnsReg!==false);
 function resolve(n,name){const ds=dnsList(n);if(!ds.length)return{err:'nodns'};const good=ds.find(d=>dnsOk(d,n));if(!good)return{err:'noresp',srv:ds[0]};
   let q=lc(name).replace(/\.$/,'');const f=S.forest;if(q===f)return{ip:dcIp(),srv:good};
   if(q===('_ldap._tcp.dc._msdcs.'+f))return{ip:dcIp(),srv:good,srvrec:true};

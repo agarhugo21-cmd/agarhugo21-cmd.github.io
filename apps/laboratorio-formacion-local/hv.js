@@ -45,7 +45,7 @@ HV.offHTML=n=>{const p=S.hv[n].power;return`<div class="vmoff"><div class="vmoff
 ACT.hvstart=c=>HV.start(c.n);
 
 /* ---------- red virtual: vNIC, ARP, rutas ---------- */
-HV.vnic=n=>{const e=net(n);return{name:'Ethernet0',sw:VSWITCH,mac:MAC[n],ip:e.ip||'',mask:e.mask||'',gw:e.gw||'',dns:dnsList(n),link:powered(n)&&S.screen[n]!=='boot',apipa:!!e.apipa,mode:S.m[n].mode}};
+HV.vnic=n=>{const e=net(n);return{name:'Ethernet0',sw:VSWITCH,mac:MAC[n],ip:e.ip||'',mask:e.mask||'',gw:e.gw||'',dns:dnsList(n),link:powered(n)&&S.screen[n]!=='boot'&&!S.m[n].nicOff,apipa:!!e.apipa,mode:S.m[n].mode}};
 HV.arp=n=>{const me=net(n);if(!me.ip)return[];const L=[];
   VMS.forEach(h=>{if(h===n||!reach(n,h))return;const used=S.hv[n].arp.includes(h)||(h==='SRV1'&&S.m[n].domain&&!S.m[n].pend)||(S.dhcp.leases[n]&&S.dhcp.on===h)||(n===S.dhcp.on&&S.dhcp.leases[h]);if(used)L.push({ip:net(h).ip,mac:MAC[h].toLowerCase(),t:'dinámico'})});
   const bc=me.apipa?'169.254.255.255':me.mask?nIp(ipN(netOf(me.ip,me.mask))+Math.pow(2,32-maskLen(me.mask))-1):'';
