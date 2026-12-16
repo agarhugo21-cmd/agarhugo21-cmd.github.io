@@ -96,8 +96,8 @@ document.addEventListener('keydown',ev=>{const box=document.getElementById('ctl'
   if(CTL.open&&ev.key==='Escape'){ev.preventDefault();CTL.hide();return}
   if(CTL.open&&ev.key==='Tab'&&box){const fs=[...box.querySelectorAll('button,select,input,[tabindex="0"],label.filel')].filter(x=>!x.hidden&&x.offsetParent);if(!fs.length)return;const i=fs.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();fs[fs.length-1].focus()}else if(!ev.shiftKey&&i===fs.length-1){ev.preventDefault();fs[0].focus()}}
   if(CTL.open&&(ev.key==='Enter'||ev.key===' ')&&ev.target.dataset&&ev.target.dataset.hvgo&&ev.target.tagName==='g'){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
-  if(ev.altKey&&!ev.ctrlKey&&!ev.metaKey){const k=ev.key.toLowerCase();const map={h:'hv',t:'topo',a:'aud',m:'mode',i:'rep'};
+  if(ev.altKey&&!ev.ctrlKey&&!ev.metaKey){const k=ev.key.toLowerCase();const map={};
     if(map[k]){ev.preventDefault();CTL.open&&CTL.tab===map[k]?CTL.hide():CTL.show(map[k]);return}
     if(['1','2','3'].includes(k)){ev.preventDefault();S.cur=VMS[+k-1];if(CTL.open)CTL.hide();render();$('#screen').focus({preventScroll:true});return}
-    if(k==='s'){ev.preventDefault();HV.snapCreate('Rápida '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}));CTL.render(true)}}},true);
+  }},true);
 setInterval(()=>{if(CTL.open)CTL.render()},1500);

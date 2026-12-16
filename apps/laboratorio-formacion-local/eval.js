@@ -88,11 +88,11 @@ EVAL.start=(k,opt={})=>{const now=Date.now();EVAL.autoSnap('Automática · antes
   AUD.add({vm:'HOST',src:'EVAL',user:'Evaluador',act:'Modo iniciado: '+MODEN[k]+(k==='exam'?' · '+opt.min+' min'+(opt.hide?' · sin pistas':''):k==='ts'?' · '+S.faults.length+' incidencia(s)':''),res:'INFO'});
   toast(k==='exam'?'Examen iniciado: '+opt.min+' minutos. ¡Suerte!':k==='ts'?'Escenario de averías cargado: lee las incidencias en la hoja.':'Modo guiado activado.','o');render();CTL.render(true)};
 EVAL.finish=(auto)=>{if(S.mode.done)return;S.mode.done=true;S.mode.t1=Date.now();const sc=EVAL.score();AUD.add({vm:'HOST',src:'EVAL',user:'Evaluador',act:(auto?'Tiempo agotado. ':'Entregado. ')+MODEN[S.mode.k]+': nota '+sc.nota.toFixed(1).replace('.',',')+' / 10',res:'INFO'});
-  if(document.activeElement)document.activeElement.blur();toast(auto?'Tiempo agotado: el examen se ha entregado automáticamente.':'Examen entregado.','o');render();CTL.show('rep')};
+  if(document.activeElement)document.activeElement.blur();toast(auto?'Tiempo agotado: el examen se ha entregado automáticamente. Tienes la nota a la derecha.':'Examen entregado. Tienes la nota a la derecha.','o');S.sheet=true;render();const sh=$('#sheet');sh&&sh.scrollIntoView({behavior:'smooth',block:'start'})};
 
 /* ---------- hoja de examen: añadidos ---------- */
-EVAL.sheetTop=()=>{const md=S.mode;const sc=EVAL.score();let h=`<div class="card modec"><h2>Modo: ${esc(MODEN[md.k])}${md.done?' · entregado':''}</h2>`;
-  if(md.k==='exam'){const left=md.dur-EVAL.elapsed();h+=`<div class="big ${left<300000&&!md.done?'urg':''}">${md.done?'Nota: '+sc.nota.toFixed(1).replace('.',',')+' / 10':'Quedan '+fclock(left)}</div><div class="mut">${md.hide?'Pistas ocultas · ':''}Diagnóstico en vivo desactivado. La rúbrica se calcula sola.</div>${md.done?'':'<button class="b pri" data-ctl="mode">Entregar examen…</button>'}`}
+EVAL.sheetTop=()=>{const md=S.mode;if(md.k==='guided')return'';const sc=EVAL.score();let h=`<div class="card modec"><h2>Modo: ${esc(MODEN[md.k])}${md.done?' · entregado':''}</h2>`;
+  if(md.k==='exam'){const left=md.dur-EVAL.elapsed();h+=`<div class="big ${left<300000&&!md.done?'urg':''}">${md.done?'Nota: '+sc.nota.toFixed(1).replace('.',',')+' / 10':'Quedan '+fclock(left)}</div><div class="mut">${md.hide?'Pistas ocultas · ':''}Diagnóstico en vivo desactivado. La rúbrica se calcula sola.</div>${md.done?`<div class="mut">Tiempo empleado: ${fdur(EVAL.elapsed())} · ${sc.done}/9 apartados${sc.pen?' · penalización por orden −'+sc.pen:''}</div><table class="ct rub">${sc.rows.map(r=>`<tr class="${r.done?'ok':''}"><td>${r.i+1}. ${esc(r.t)}</td><td>${String(r.pts).replace('.',',')}/${r.max}</td></tr>`).join('')}</table>${sc.iss.length?`<ul class="iss">${sc.iss.map(x=>`<li>${esc(x.msg)}</li>`).join('')}</ul>`:''}<div class="exb"><button class="b pri" data-ev="rep-open">Ver informe imprimible</button><button class="b" data-ev="rep-html">Descargar</button><button class="b" data-ev="exit">Volver a práctica</button></div>`:`<button class="b pri" data-ev="finish">Entregar examen</button>`}`}
   else if(md.k==='ts'&&sc.fz){h+=`<div class="mut">Los 9 apartados estaban terminados, pero alguien ha tocado la configuración. Diagnostica con ipconfig, nslookup, el Visor de eventos y las consolas, y repara sin romper lo demás.</div><ol class="inc">${sc.fz.L.map(x=>`<li class="${x.ok?'ok':''}"><b>${x.ok?'Resuelta':'Abierta'}:</b> ${esc(x.sym)}${x.ok?` <i>(${esc(x.t)})</i>`:''}</li>`).join('')}</ol>${sc.fz.ok===sc.fz.L.length&&sc.done===9?'<div class="okmsg">¡Todas las incidencias resueltas y el laboratorio sigue completo!</div>':''}`}
   else h+=`<div class="mut">Pistas progresivas y explicación técnica en cada apartado. Cambia a examen o averías desde <button class="lnk" data-ctl="mode">Modo y evaluación</button>.</div>`;
   return h+`</div>`};
@@ -142,8 +142,22 @@ EVAL.reportDoc=()=>{const r=EVAL.reportData();const li=(ok,t)=>`<li class="${ok?
 EVAL.openReport=()=>{const u=URL.createObjectURL(new Blob([EVAL.reportDoc()],{type:'text/html'}));const w=window.open(u,'_blank');if(!w){download('informe-formacion-'+stamp()+'.html',EVAL.reportDoc(),'text/html');toast('El navegador bloqueó la ventana: se ha descargado el informe en HTML.','w')}AUD.add({vm:'HOST',src:'EVAL',user:'Evaluador',act:'Informe final generado',res:'INFO'})};
 
 /* ---------- cabecera, congelación y enganche con render ---------- */
-EVAL.header=()=>{const md=S.mode;const t=document.getElementById('timer');const bm=document.getElementById('bMode');if(bm)bm.textContent='Modo: '+{guided:'Guiado',exam:'Examen',ts:'Averías'}[md.k];
+EVAL.header=()=>{const md=S.mode;const t=document.getElementById('timer');const bx=document.getElementById('bExam');if(bx&&!bx.dataset.arm)bx.textContent=md.k==='exam'&&!md.done?'Entregar examen':'Modo examen';
   if(t){if(md.k==='exam'||md.k==='ts'){const left=md.dur?md.dur-EVAL.elapsed():null;t.hidden=false;t.textContent=md.done?'Entregado':md.k==='exam'?'⏱ '+fclock(left):'⏱ '+fclock(EVAL.elapsed());t.className='timer'+(left!=null&&left<300000&&!md.done?' urg':'')}else t.hidden=true}
   const fr=md.k==='exam'&&md.done;$('#main').classList.toggle('frozen',fr)};
 {const _render=render;render=function(){EVAL.watch();_render();EVAL.header();if(CTL.open)CTL.render()}}
 setInterval(()=>{if(!S||!S.mode)return;EVAL.header();if(S.mode.k==='exam'&&!S.mode.done&&S.mode.dur&&EVAL.elapsed()>=S.mode.dur)EVAL.finish(true)},1000);
+
+document.getElementById('bReset').onclick=ev=>{const b=ev.currentTarget;if(b.dataset.arm){delete b.dataset.arm;b.textContent='Reiniciar laboratorio';S.mode={k:'guided',t0:Date.now(),hintLv:{},hintsUsed:0};S.faults=null;S.ord={};EVAL.resetLab();return}b.dataset.arm=1;b.textContent='¿Borrar todo? Pulsa otra vez';setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent='Reiniciar laboratorio'}},3500)};
+
+/* botón «Modo examen» y acciones de la hoja */
+{const pop=$('#examPop'),bx=$('#bExam');const close=()=>{pop.hidden=true;bx.setAttribute('aria-expanded','false')};
+ bx.onclick=()=>{const md=S.mode;if(md.k==='exam'&&!md.done){if(bx.dataset.arm){delete bx.dataset.arm;EVAL.finish(false);return}bx.dataset.arm=1;bx.textContent='¿Entregar? Pulsa otra vez';setTimeout(()=>{delete bx.dataset.arm;EVAL.header()},3500);return}
+   pop.hidden=!pop.hidden;bx.setAttribute('aria-expanded',String(!pop.hidden));if(!pop.hidden)$('#exMin').focus()};
+ $('#exCancel').onclick=()=>{close();bx.focus()};
+ pop.onsubmit=ev=>{ev.preventDefault();close();EVAL.start('exam',{min:+$('#exMin').value,hide:$('#exHide').checked})};
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!pop.hidden){close();bx.focus()}});
+ document.addEventListener('click',ev=>{if(!pop.hidden&&!ev.target.closest('.exw'))close();const t=ev.target.closest('#sheet [data-ev]');if(!t)return;const a=t.dataset.ev;
+   if(a==='finish'){if(t.dataset.arm){EVAL.finish(false);return}t.dataset.arm=1;t.textContent='¿Entregar ya? Pulsa otra vez';setTimeout(()=>{if(document.body.contains(t)){delete t.dataset.arm;t.textContent='Entregar examen'}},3500);return}
+   if(a==='exit'){S.mode={k:'guided',t0:Date.now(),hintLv:{},hintsUsed:0};S.hints=true;AUD.add({vm:'HOST',src:'EVAL',user:'Alumno',act:'Vuelta al modo práctica',res:'INFO'});render();return}
+   EVAL.click(t)})}
