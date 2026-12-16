@@ -131,8 +131,9 @@ N.link = function (sc, a, b) {
 N.hops = function (sc, sL, dL) {
   var c = [];
   if (!sL.self) c.push([sL.dev, sL.ifn, 'in']);
-  if (sL.dev !== dL.dev) { c.push([sL.dev, N.link(sc, sL.dev, dL.dev), 'out']); c.push([dL.dev, N.link(sc, dL.dev, sL.dev), 'in']); }
-  if (!dL.self) c.push([dL.dev, dL.ifn, 'out']);
+  /* el tráfico que genera el propio router no pasa por sus ACL de salida (como en IOS) */
+  if (sL.dev !== dL.dev) { if (!sL.self) c.push([sL.dev, N.link(sc, sL.dev, dL.dev), 'out']); c.push([dL.dev, N.link(sc, dL.dev, sL.dev), 'in']); }
+  if (!dL.self && !(sL.self && sL.dev === dL.dev)) c.push([dL.dev, dL.ifn, 'out']);
   return c;
 };
 N.flow = function (sc, st, hops, pk, count) {

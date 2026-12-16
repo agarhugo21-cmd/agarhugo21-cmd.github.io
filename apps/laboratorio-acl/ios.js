@@ -62,7 +62,7 @@ var IOS = (function () {
     return this.out.join('\n');
   };
 
-  var DESC = { enable: 'Pasar a modo privilegiado (#)', configure: 'Entrar en configuración', terminal: 'Configurar desde este terminal', show: 'Ver información', 'access-lists': 'Lista de ACL', 'access-list': 'Crear o ver una ACL', interface: 'Entrar en una interfaz', line: 'Líneas de consola/VTY', no: 'Borrar o desactivar', end: 'Volver a modo #', exit: 'Salir un nivel', do: 'Ejecutar un comando de modo #', ip: 'Comandos IPv4', ipv6: 'Comandos IPv6', standard: 'ACL estándar (solo origen)', extended: 'ACL extendida (origen, destino, puerto)', 'access-group': 'Aplicar una ACL a la interfaz', 'access-class': 'Aplicar una ACL a las líneas VTY', 'traffic-filter': 'Aplicar una ACL IPv6 a la interfaz', permit: 'Permitir', deny: 'Bloquear', remark: 'Comentario', any: 'Cualquier dirección', host: 'Una sola dirección', eq: 'Puerto igual a', range: 'Rango de puertos', gt: 'Puerto mayor que', lt: 'Puerto menor que', neq: 'Puerto distinto de', ip_: '', tcp: 'Protocolo TCP', udp: 'Protocolo UDP', icmp: 'Protocolo ICMP (ping)', in: 'Tráfico que entra', out: 'Tráfico que sale', vty: 'Líneas de acceso remoto (SSH/Telnet)', 'running-config': 'Configuración actual', 'startup-config': 'Configuración guardada', established: 'Solo respuestas TCP', log: 'Registrar coincidencias', echo: 'Petición de ping', 'echo-reply': 'Respuesta de ping', www: 'HTTP (80)', ftp: 'FTP control (21)', 'ftp-data': 'FTP datos (20)', telnet: 'Telnet (23)', smtp: 'Correo SMTP (25)', domain: 'DNS (53)', tftp: 'TFTP (69)', snmp: 'SNMP (161)', snmptrap: 'SNMP trap (162)', pop3: 'POP3 (110)', bootps: 'DHCP servidor (67)', bootpc: 'DHCP cliente (68)' };
+  var DESC = { clear: 'Poner a cero (contadores)', copy: 'Copiar un archivo en otro', disable: 'Salir del modo privilegiado', ping: 'Enviar mensajes de eco', write: 'Guardar la configuración', interfaces: 'Estado de las interfaces', version: 'Versión del sistema', resequence: 'Renumerar las líneas de una ACL', counters: 'Contadores de coincidencias', 'startup-config': 'Configuración guardada', 'running-config': 'Configuración actual', enable: 'Pasar a modo privilegiado (#)', configure: 'Entrar en configuración', terminal: 'Configurar desde este terminal', show: 'Ver información', 'access-lists': 'Lista de ACL', 'access-list': 'Crear o ver una ACL', interface: 'Entrar en una interfaz', line: 'Líneas de consola/VTY', no: 'Borrar o desactivar', end: 'Volver a modo #', exit: 'Salir un nivel', do: 'Ejecutar un comando de modo #', ip: 'Comandos IPv4', ipv6: 'Comandos IPv6', standard: 'ACL estándar (solo origen)', extended: 'ACL extendida (origen, destino, puerto)', 'access-group': 'Aplicar una ACL a la interfaz', 'access-class': 'Aplicar una ACL a las líneas VTY', 'traffic-filter': 'Aplicar una ACL IPv6 a la interfaz', permit: 'Permitir', deny: 'Bloquear', remark: 'Comentario', any: 'Cualquier dirección', host: 'Una sola dirección', eq: 'Puerto igual a', range: 'Rango de puertos', gt: 'Puerto mayor que', lt: 'Puerto menor que', neq: 'Puerto distinto de', ip_: '', tcp: 'Protocolo TCP', udp: 'Protocolo UDP', icmp: 'Protocolo ICMP (ping)', in: 'Tráfico que entra', out: 'Tráfico que sale', vty: 'Líneas de acceso remoto (SSH/Telnet)', 'running-config': 'Configuración actual', 'startup-config': 'Configuración guardada', established: 'Solo respuestas TCP', log: 'Registrar coincidencias', echo: 'Petición de ping', 'echo-reply': 'Respuesta de ping', www: 'HTTP (80)', ftp: 'FTP control (21)', 'ftp-data': 'FTP datos (20)', telnet: 'Telnet (23)', smtp: 'Correo SMTP (25)', domain: 'DNS (53)', tftp: 'TFTP (69)', snmp: 'SNMP (161)', snmptrap: 'SNMP trap (162)', pop3: 'POP3 (110)', bootps: 'DHCP servidor (67)', bootpc: 'DHCP cliente (68)' };
   P.help = function (raw) {
     var endsSpace = /\s$/.test(raw) || raw === '';
     var W = raw.trim() ? raw.trim().split(/\s+/) : [];
@@ -73,6 +73,7 @@ var IOS = (function () {
       var prev = (W[W.length - 1] || '').toLowerCase();
       if (prev === 'host' || /^(any)$/.test(prev) === false && (this.mode === 'std' || this.mode === 'ext' || /access-list \d/.test(raw))) this.p('  A.B.C.D   Dirección IP' + (this.mode === 'std' ? ' (y opcionalmente su wildcard)' : ' (+ wildcard, o usa host/any)'));
       else if (W.length && /^(access-group|access-class|traffic-filter)$/.test(prev)) this.p('  WORD      Nombre o número de la ACL');
+      else if (/^(no )?access-list$/i.test(W.join(' ').trim()) && (this.mode === 'config')) this.p(['  <1-99>            IP standard access list', '  <100-199>         IP extended access list', '  <1300-1999>       IP standard access list (expanded range)', '  <2000-2699>       IP extended access list (expanded range)'].join('\n'));
       else this.p('  <cr>');
       return;
     }
@@ -254,6 +255,7 @@ var IOS = (function () {
     } else if (c === 'running-config' || c === 'startup-config') {
       if (!priv) throw new E('inv', i);
       lines = this.runCfg();
+      if (T[i + 1] && kw(T[i + 1].t, ['interface']) === 'interface') { var ifn = this.ifName(T, i + 2); var ix0 = lines.indexOf('interface ' + ifn), body = []; for (var q = ix0 + 1; ix0 >= 0 && q < lines.length && /^ /.test(lines[q]); q++) body.push(lines[q]); lines = ['Building configuration...', '', 'Current configuration : ' + (40 + body.join('').length) + ' bytes', '!', 'interface ' + ifn].concat(body, ['end']); }
     } else if (c === 'interfaces') lines = this.showIpInt([{ t: 'brief' }], 0);
     else lines = ['Cisco IOS Software, Version 15.0 (Laboratorio ACL)'];
     if (pipe) lines = this.filter(lines, pipe);
@@ -305,7 +307,7 @@ var IOS = (function () {
     var d = this.d, ds = this.ds(), out = [];
     if (i < T.length && kw(T[i].t, ['brief']) === 'brief') {
       out.push('Interface              IP-Address      OK? Method Status                Protocol');
-      d.ifs.forEach(function (f) { out.push((f.n + '                         ').slice(0, 23) + (f.ip + '                ').slice(0, 16) + 'YES manual up                    up'); });
+      d.ifs.forEach(function (f) { out.push((f.n.length >= 23 ? f.n + ' ' : (f.n + '                         ').slice(0, 23)) + (f.ip + '                ').slice(0, 16) + 'YES manual up                    up'); });
       return out;
     }
     var only = null;
@@ -382,6 +384,7 @@ var IOS = (function () {
     if (c === 'ip') {
       var s = K(T, i + 1, ['access-list', 'routing', 'domain-name', 'ssh', 'route', 'default-gateway', 'dhcp', 'nat']);
       if (s !== 'access-list') { if (s === 'routing') return; this.p('% [Laboratorio] Eso ya está configurado: esta práctica es solo de ACL.'); return; }
+      if (i + 2 < T.length && kw(T[i + 2].t, ['resequence']) === 'resequence') return this.reseq(T, i + 3);
       if (i + 2 < T.length && !kw(T[i + 2].t, ['standard', 'extended'])) { var et = new E('inv', i + 2); et.hint = 'Falta decir el TIPO de ACL: ip access-list extended ' + T[i + 2].t + '  (o standard).'; throw et; }
       var ty = K(T, i + 2, ['standard', 'extended']);
       if (i + 3 >= T.length) throw new E('inc', i + 3);
@@ -447,11 +450,23 @@ var IOS = (function () {
     this.mode = type === 'standard' ? 'std' : type === 'extended' ? 'ext' : 'v6';
     this.ctx = name; this.changed();
   };
+  P.reseq = function (T, i) {
+    if (i >= T.length) throw new E('inc', i);
+    var ds = this.ds(), name = T[i].t, acl = ds.acls[name];
+    var st = 10, inc = 10;
+    if (i + 1 < T.length) { if (!/^\d+$/.test(T[i + 1].t) || +T[i + 1].t < 1 || +T[i + 1].t > 2147483647) throw new E('inv', i + 1); st = +T[i + 1].t; }
+    if (i + 2 < T.length) { if (!/^\d+$/.test(T[i + 2].t) || +T[i + 2].t < 1 || +T[i + 2].t > 2147483647) throw new E('inv', i + 2); inc = +T[i + 2].t; }
+    if (i + 1 >= T.length || i + 2 >= T.length) throw new E('inc', T.length);
+    if (!acl || acl.fam === 6) throw new E('msg', 0, '% Access list ' + name + ' does not exist');
+    acl.aces.forEach(function (e, k) { e.seq = st + k * inc; });
+    this.coach('líneas de ' + name + ' renumeradas: empiezan en ' + st + ' y van de ' + inc + ' en ' + inc + '. Así puedes meter líneas en medio con un número intermedio.');
+    this.changed();
+  };
   P.numbered = function (T, i) {
     if (i >= T.length) throw new E('inc', i);
     if (!/^\d+$/.test(T[i].t)) throw new E('inv', i);
     var n = +T[i].t, type = this.aclRange(n);
-    if (!type) { var e = new E('inv', i); e.hint = 'Los números válidos son 1-99 (estándar) y 100-199 (extendida).'; throw e; }
+    if (!type) { var e = new E('inv', i); e.hint = 'Los números válidos son 1-99 y 1300-1999 (estándar) y 100-199 y 2000-2699 (extendida).'; throw e; }
     var act = K(T, i + 1, ['permit', 'deny', 'remark']);
     var ds = this.ds();
     var exists = ds.acls[T[i].t];
@@ -657,6 +672,13 @@ var IOS = (function () {
       var e2 = new E(i + 1 >= T.length ? 'inc' : 'inv', i + 1);
       e2.hint = 'En una extendida, tras una IP va su wildcard (o usa "host ' + T[i].t + '" para un solo equipo).';
       throw e2;
+    }
+    if (((w & (w + 1)) >>> 0) !== 0 && /^(0|255)\./.test(T[i + 1].t)) {
+      var len2 = /\.0\.0\.0$/.test(T[i].t) ? 8 : /\.0\.0$/.test(T[i].t) ? 16 : 24;
+      if (/^255\./.test(T[i + 1].t)) this.coach(T[i + 1].t + ' es una MÁSCARA, no una wildcard. IOS la acepta sin quejarse, pero la usa como wildcard y la línea casi nunca coincidirá con lo que querías. Para /' + len2 + ' es ' + NN.s((~NN.mask(len2)) >>> 0) + '.', 'w');
+      else this.coach('la wildcard ' + T[i + 1].t + ' no es contigua (no corresponde a ninguna máscara). IOS la acepta y compara bit a bit, pero en el examen casi seguro que querías ' + NN.s((~NN.mask(len2)) >>> 0) + '.', 'w');
+      var na2 = (a & ~w) >>> 0;
+      return [{ a: na2, w: w }, i + 2];
     }
     if (((w & (w + 1)) >>> 0) !== 0) {
       var ew = new E('inv', i + 1);

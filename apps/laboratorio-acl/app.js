@@ -227,7 +227,9 @@
       o('\nPinging ' + dst + ' with 32 bytes of data:\n');
       r = tryC('ping', 4);
       const first = r.stage === 'fwd' && r.f.block === r.f.steps[0] && r.f.steps[0] && r.f.steps[0].dir === 'in';
-      for (let i = 0; i < 4; i++) o(r.ok ? 'Reply from ' + dst + ': bytes=32 time<1ms TTL=' + (fam === 6 ? '' : '126') : first ? 'Reply from ' + (fam === 6 ? p.gw6 : p.gw) + ': Destination host unreachable.' : 'Request timed out.', r.ok ? 'good' : 'bad');
+      const sLc = N.locate(S.sc, N.parse(src), fam), dLc = N.locate(S.sc, N.parse(dst), fam);
+      const ttl = dLc && dLc.self ? (sLc && sLc.dev === dLc.dev ? 255 : 254) : (sLc && dLc && sLc.dev === dLc.dev ? 127 : 126);
+      for (let i = 0; i < 4; i++) o(r.ok ? 'Reply from ' + dst + ': bytes=32 time' + (i ? '<1ms' : '=1ms') + ' TTL=' + ttl : first ? 'Reply from ' + (fam === 6 ? p.gw6 : p.gw) + ': Destination host unreachable.' : 'Request timed out.', r.ok ? 'good' : 'bad');
       o('\nPing statistics for ' + dst + ':\n    Packets: Sent = 4, Received = ' + (r.ok ? 4 : 0) + ', Lost = ' + (r.ok ? 0 : 4) + ' (' + (r.ok ? 0 : 100) + '% loss),');
     } else if (svc === 'ftp') {
       o('Trying to connect...' + dst);

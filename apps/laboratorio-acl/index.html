@@ -19,7 +19,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--cisco);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lab.css?v=20261212a">
+<link rel="stylesheet" href="lab.css?v=20261216a">
 <style>
 .ia-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 14px;background:#0a0f16;color:#e6edf5;border-bottom:2px solid #d97757;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
 .ia-aviso b{color:#f0a37f;font-weight:600}
@@ -74,13 +74,13 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
       <p><b>Puertos:</b> FTP <code>tcp range 20 ftp</code> · SSH <code>tcp eq 22</code> · Telnet <code>tcp eq telnet</code> · SMTP <code>tcp eq smtp</code> · DNS <code>udp eq domain</code> · TFTP <code>udp eq tftp</code> · HTTP <code>tcp eq www</code> · SNMP <code>udp range 161 162</code>.</p>
       <p><b>Crear:</b> <code>ip access-list extended NOMBRE</code> (o <code>standard</code>) → líneas → <code>exit</code>.</p>
       <p><b>Aplicar:</b> interfaz → <code>ip access-group NOMBRE in|out</code> · VTY → <code>access-class NOMBRE in</code>.</p>
-      <p><b>Comprobar:</b> <code>show access-lists</code> (coincidencias) · <code>show ip interface</code> · <code>show running-config | section access</code>. Borrar línea: dentro de la ACL, <code>no 20</code>.</p>
+      <p><b>Comprobar:</b> <code>show access-lists</code> (coincidencias) · <code>show ip interface</code> · <code>show running-config | section access</code>. Borrar línea: dentro de la ACL, <code>no 20</code>. Meter una línea en medio: <code>15 deny …</code> · renumerar: <code>ip access-list resequence NOMBRE 10 10</code>.</p>
     </div></details>
   </aside>
 </main>
-<script src="net.js?v=20261212a"></script>
-<script src="ios.js?v=20261212a"></script>
-<script src="gen.js?v=20261212a"></script>
-<script src="app.js?v=20261212a"></script>
+<script src="net.js?v=20261216a"></script>
+<script src="ios.js?v=20261216a"></script>
+<script src="gen.js?v=20261216a"></script>
+<script src="app.js?v=20261216a"></script>
 </body>
 </html>
