@@ -368,6 +368,7 @@ var IOS = (function () {
     L.push('line con 0', '!', 'line vty 0 4');
     if (ds.vty['in']) L.push(' access-class ' + ds.vty['in'] + ' in');
     if (ds.vty.in6) L.push(' ipv6 access-class ' + ds.vty.in6 + ' in');
+    if (ds.vty.out) L.push(' access-class ' + ds.vty.out + ' out');
     L.push(' login local', ' transport input ssh', 'line vty 5 15', ' login local', ' transport input ssh', '!', 'end');
     return L;
   };

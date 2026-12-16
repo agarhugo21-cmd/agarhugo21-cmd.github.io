@@ -186,3 +186,5 @@ details.card summary{cursor:pointer;font-weight:600;min-height:28px}
   .sheet{contain:size;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .sheet::-webkit-scrollbar{width:8px}.sheet::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 }
+
+.dtop{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:-2px 0 8px}.dtop select{flex:1;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--pan)}

@@ -1,5 +1,6 @@
 {
   const KEY = 'aclLab.v2';
+  function freshSt() { const st = N.newState(S.sc); if (S.sc.pre) Object.keys(S.sc.pre).forEach(d => { const c = new IOS.Cli(S.sc, d, st, {}); c.quiet = true; ['enable', 'configure terminal'].concat(S.sc.pre[d], ['end']).forEach(l => c.exec(l)); }); return st; }
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const S = { opts: { level: 'facil', focus: 'mix' }, seed: 0, sc: null, st: null, sel: null, log: [], hint: {}, explain: true, sheet: true, drill: { seed: 1, ok: 0, n: 0, ans: null }, tut: { checked: false, sol: false }, mode: 'lab', lab: null, ex: { seed: 0, st: null, corr: false } };
@@ -21,16 +22,16 @@
       if (o.opts && (o.opts.focus === 'v6' || o.opts.focus === 'dual')) o.opts.focus = 'std';
       Object.assign(S, { opts: o.opts, seed: o.seed, log: o.log || [], hint: o.hint || {}, explain: o.explain !== false, sheet: o.sheet !== false, drill: o.drill || S.drill, tut: o.tut || { checked: false, sol: false } });
       S.sc = GEN.build(S.seed, S.opts);
-      S.st = o.st && o.st.devs ? o.st : N.newState(S.sc);
-      S.sc.devs.forEach(d => { if (!S.st.devs[d.name]) S.st = N.newState(S.sc); });
+      S.st = o.st && o.st.devs ? o.st : freshSt();
+      S.sc.devs.forEach(d => { if (!S.st.devs[d.name]) S.st = freshSt(); });
       if (o.ex && o.ex.seed) S.ex = { seed: o.ex.seed, st: o.ex.st, corr: !!o.ex.corr };
-      if (o.mode === 'exam' && S.ex.seed) { S.lab = { seed: S.seed, st: S.st, sel: null }; S.mode = 'exam'; S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = S.ex.st && S.ex.st.devs ? S.ex.st : N.newState(S.sc); }
+      if (o.mode === 'exam' && S.ex.seed) { S.lab = { seed: S.seed, st: S.st, sel: null }; S.mode = 'exam'; S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = S.ex.st && S.ex.st.devs ? S.ex.st : freshSt(); }
       return true;
     } catch (e) { return false; }
   }
   function newEx(seed) {
     S.seed = seed || (Math.floor(Math.random() * 1e9) + 7);
-    S.sc = GEN.build(S.seed, S.opts); S.st = N.newState(S.sc);
+    S.sc = GEN.build(S.seed, S.opts); S.st = freshSt();
     S.log = []; S.hint = {}; terms = {}; S.tut = { checked: false, sol: false };
     S.sel = S.sc.reqs[0] ? S.sc.reqs[0].dev : S.sc.devs[0].name;
     renderAll(); save();
@@ -45,14 +46,14 @@
     if (m === 'lab') { S.seed = S.lab.seed; S.sc = GEN.build(S.seed, S.opts); S.st = S.lab.st; S.sel = S.lab.sel || (S.sc.reqs[0] ? S.sc.reqs[0].dev : S.sc.devs[0].name); }
     else {
       if (!S.ex.seed) { S.ex = { seed: Math.floor(Math.random() * 1e9) + 11, st: null, corr: false }; }
-      S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = S.ex.st && S.ex.st.devs ? S.ex.st : N.newState(S.sc); S.ex.st = S.st;
+      S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = S.ex.st && S.ex.st.devs ? S.ex.st : freshSt(); S.ex.st = S.st;
       S.sel = S.ex.sel || S.sc.reqs[0].dev;
     }
     renderAll(); save();
   }
   function newExam() {
     S.ex = { seed: Math.floor(Math.random() * 1e9) + 11, st: null, corr: false };
-    S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = N.newState(S.sc); S.ex.st = S.st; terms = {};
+    S.sc = GEN.build(S.ex.seed, EXOPTS); S.st = freshSt(); S.ex.st = S.st; terms = {};
     S.sel = S.sc.reqs[0].dev; renderAll(); save();
   }
 
@@ -282,7 +283,7 @@
   }
   function renderEnun() {
     const sc = S.sc;
-    let h = '<h2>Enunciado</h2><p>' + (sc.kind === 'ms' ? 'Tres switches multicapa enrutan entre VLAN con SVI.' : 'Tres routers enrutan las VLAN con subinterfaces 802.1Q (router-on-a-stick).') + ' Todo el direccionamiento y el enrutamiento ya funcionan: solo te falta configurar las ACL de cada apartado.</p>';
+    let h = '<h2>Enunciado</h2><p>' + (sc.kind === 'ms' ? 'Tres switches multicapa enrutan entre VLAN con SVI.' : 'Tres routers enrutan las VLAN con subinterfaces 802.1Q (router-on-a-stick).') + ' ' + (sc.fix ? 'Todo el direccionamiento y el enrutamiento ya funcionan, y <b>las ACL ya están configuradas</b>, pero cada apartado tiene un fallo. Encuéntralo y corrígelo.' : 'Todo el direccionamiento y el enrutamiento ya funcionan: solo te falta configurar las ACL de cada apartado.') + '</p>';
     h += '<table class="nets"><tr><th>Equipo</th><th>VLAN</th><th>Red</th><th>Gateway</th></tr>';
     sc.vlans.forEach(v => { h += '<tr><td>' + esc(v.dev) + '</td><td>' + v.vid + '</td><td>' + N.s(v.net) + '/' + v.len + (v.v6 ? '<br>' + esc(v.v6) + '/64' : '') + '</td><td>' + N.s(v.gw).split('.').slice(-1)[0].replace(/^/, '.') + '</td></tr>'; });
     $('enun').innerHTML = h + '</table>';
@@ -293,13 +294,13 @@
       const lv = S.hint[i] || 0, gi = g[i];
       let h = '<div class="tk ' + (gi.done ? 'done' : gi.part ? 'part' : '') + '"><h3><span class="n">' + (i + 1) + '.</span>' + esc(r.title) + '<small>' + esc(r.based) + '</small></h3>';
       h += '<p class="tx">' + esc(r.text) + '</p><p class="fm">' + esc(r.fmt) + '</p><ul>' + r.crit.map((c, j) => '<li class="' + (gi.res[j] ? 'ok' : '') + '">' + esc(c.t) + '</li>').join('') + '</ul>';
-      h += '<div class="hb">' + (lv < 3 ? '<button data-h="' + i + '">' + ['Pista 1: analizar', 'Pista 2: wildcards', 'Pista 3: comandos'][lv] + '</button>' : '') + (lv ? '<button data-hh="' + i + '">Ocultar pistas</button>' : '') + '</div>';
+      h += '<div class="hb">' + (lv < 3 ? '<button data-h="' + i + '">' + (r.fault ? ['Pista 1: dónde mirar', 'Pista 2: el fallo', 'Pista 3: cómo arreglarlo'] : ['Pista 1: analizar', 'Pista 2: wildcards', 'Pista 3: comandos'])[lv] + '</button>' : '') + (lv ? '<button data-hh="' + i + '">Ocultar pistas</button>' : '') + '</div>';
       if (lv) {
         h += '<div class="hint">';
-        if (lv >= 1) h += '<p><b>Analiza:</b> ' + esc(r.hints[0]) + '</p>';
-        if (lv >= 2) h += '<p><b>Wildcards y orden:</b> ' + esc(r.hints[1]) + '</p>';
-        if (lv >= 3) Object.keys(r.sol).forEach(d => {
-          const txt = ['enable', 'configure terminal'].concat(r.sol[d], ['end']).join('\n');
+        if (lv >= 1) h += '<p><b>' + (r.fault ? 'Dónde mirar' : 'Analiza') + ':</b> ' + esc(r.hints[0].replace(/^Pista: /, '')) + '</p>';
+        if (lv >= 2) h += '<p><b>' + (r.fault ? 'El fallo' : 'Wildcards y orden') + ':</b> ' + esc(r.hints[1].replace(/^El fallo: /, '')) + '</p>';
+        if (lv >= 3) Object.keys(r.fixSol || r.sol).forEach(d => {
+          const txt = ['enable', 'configure terminal'].concat((r.fixSol || r.sol)[d], ['end']).join('\n');
           h += '<p class="dv">En ' + esc(d) + ' <button class="sb" data-cp="' + esc(txt) + '">Copiar</button> <button class="sb" data-go="' + esc(d) + '">Ir a ' + esc(d) + '</button></p><pre>' + esc(txt) + '</pre>';
         });
         h += '</div>';
@@ -311,8 +312,8 @@
     $('log').innerHTML = S.log.length ? S.log.map(l => '<div class="' + (l.k === 'w' ? 'w' : l.k === 'ok' ? 'ok' : '') + '">' + esc(l.m) + '</div>').join('') : '<div class="em">Aquí aparecerán avisos mientras configuras: wildcards mal puestas, líneas que nunca se usarán, ACL sin permit…</div>';
   }
   function renderDrill() {
-    const d = GEN.drill(S.drill.seed), a = S.drill.ans;
-    let h = '<h2>Reto rápido</h2><p class="dq">' + esc(d.q) + '</p><div class="dopts">' + d.opts.map(o => '<button data-o="' + esc(o) + '" class="' + (a == null ? '' : o === d.a ? 'ok' : o === a ? 'no' : '') + '"' + (a != null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') + '</div>';
+    const d = GEN.drill(S.drill.seed, S.drill.topic || 'acl'), a = S.drill.ans;
+    let h = '<h2>Reto rápido</h2><label class="dtop">Tema <select id="dTopic"><option value="acl"' + ((S.drill.topic || 'acl') === 'acl' ? ' selected' : '') + '>Wildcards, puertos y ACL</option><option value="sub"' + (S.drill.topic === 'sub' ? ' selected' : '') + '>Subnetting y VLSM</option><option value="all"' + (S.drill.topic === 'all' ? ' selected' : '') + '>Todo mezclado</option></select></label><p class="dq">' + esc(d.q) + '</p><div class="dopts">' + d.opts.map(o => '<button data-o="' + esc(o) + '" class="' + (a == null ? '' : o === d.a ? 'ok' : o === a ? 'no' : '') + '"' + (a != null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') + '</div>';
     if (a != null) h += '<p class="dwhy">' + (a === d.a ? '<b>Correcto.</b> ' : '<b>No.</b> ') + esc(d.why) + '</p>';
     h += '<div class="drow"><span>' + S.drill.ok + ' de ' + S.drill.n + ' bien</span><button class="sb" id="dNext">Otra pregunta</button></div>';
     $('drill').innerHTML = h;
@@ -329,7 +330,7 @@
   function select(k) { S.sel = k; renderTopo(); renderScreen(); if (guided()) renderTut(); const t = getTerm(k); if (matchMedia('(min-width: 700px)').matches) t.inp.focus({ preventScroll: true }); }
 
   /* ---------- tutor paso a paso ---------- */
-  const guided = () => S.mode === 'lab' && S.opts.level === 'facil';
+  const guided = () => S.mode === 'lab' && S.opts.level === 'facil' && S.opts.focus !== 'fix';
   const CMD = { ftp: 'ftp', tftp: 'tftp', http: 'http', https: 'https', smtp: 'smtp', snmp: 'snmp', dns: 'nslookup', telnet: 'telnet', ssh: 'ssh -l admin', ping: 'ping' };
   const SVN = { ftp: 'FTP', tftp: 'TFTP', http: 'HTTP (web)', https: 'HTTPS', smtp: 'SMTP (correo)', snmp: 'SNMP', dns: 'DNS', telnet: 'Telnet', ssh: 'SSH', ping: 'ping' };
   const pcBy = ip => S.sc.pcs.find(p => p.ip === ip || p.ip6 === ip);
@@ -592,14 +593,15 @@
     else if (b.dataset.cp != null) { try { navigator.clipboard.writeText(b.dataset.cp).then(() => { b.textContent = 'Copiado'; }, () => { b.textContent = 'No se pudo copiar'; }); } catch (er) { b.textContent = 'No se pudo copiar'; } }
     else if (b.dataset.go) select(b.dataset.go);
   });
+  $('drill').addEventListener('change', e => { if (e.target.id === 'dTopic') { S.drill.topic = e.target.value; S.drill.seed = Math.floor(Math.random() * 1e9) + 1; S.drill.ans = null; renderDrill(); save(); } });
   $('drill').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'dNext') { S.drill.seed = Math.floor(Math.random() * 1e9) + 1; S.drill.ans = null; }
-    else if (b.dataset.o != null && S.drill.ans == null) { S.drill.ans = b.dataset.o; S.drill.n++; if (b.dataset.o === GEN.drill(S.drill.seed).a) S.drill.ok++; }
+    else if (b.dataset.o != null && S.drill.ans == null) { S.drill.ans = b.dataset.o; S.drill.n++; if (b.dataset.o === GEN.drill(S.drill.seed, S.drill.topic || 'acl').a) S.drill.ok++; }
     renderDrill(); save();
   });
   $('bNew').addEventListener('click', () => { S.opts = { level: $('sLevel').value, focus: $('sFocus').value }; newEx(); });
-  $('bReset').addEventListener('click', () => { if (S.mode === 'exam') { S.st = N.newState(S.sc); S.ex.st = S.st; S.ex.corr = false; terms = {}; renderAll(); save(); return; } S.st = N.newState(S.sc); S.log = []; terms = {}; S.tut = { checked: false, sol: false }; renderAll(); save(); });
+  $('bReset').addEventListener('click', () => { if (S.mode === 'exam') { S.st = freshSt(); S.ex.st = S.st; S.ex.corr = false; terms = {}; renderAll(); save(); return; } S.st = freshSt(); S.log = []; terms = {}; S.tut = { checked: false, sol: false }; renderAll(); save(); });
   $('bExp').addEventListener('click', () => { S.explain = !S.explain; $('bExp').setAttribute('aria-pressed', S.explain); save(); });
   $('bSheet').addEventListener('click', () => { S.sheet = !S.sheet; $('bSheet').setAttribute('aria-pressed', S.sheet); $('main').classList.toggle('nosheet', !S.sheet); save(); });
 

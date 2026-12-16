@@ -43,6 +43,7 @@ var GEN = (function () {
   function build(seed, opts) {
     var R = mk(seed); opts = opts || {};
     var level = opts.level || 'normal', focus = opts.focus || 'mix';
+    var fixFocus = focus === 'fix'; if (fixFocus) focus = 'mix';
     if (focus === 'v6' || focus === 'dual') focus = 'std'; /* sin ACL IPv6: el SSH solo se practica en IPv4 */
     /* --- qué se pide --- */
     var extTypes = ['hostRange', 'netRange', 'hostNet', 'netNet'];
@@ -54,7 +55,10 @@ var GEN = (function () {
     if (focus === 'std') { nExt = level === 'examen' ? 1 : 0; wantVty = true; }
     if (focus === 'v6') { nExt = level === 'facil' ? 0 : 1; wantVty = true; }
     if (focus === 'dual') { nExt = level === 'examen' ? 2 : level === 'facil' ? 0 : 1; wantVty = true; }
+    var placeFocus = focus === 'place';
+    if (placeFocus) { nExt = level === 'facil' ? 1 : 2; wantVty = false; }
     var pool = R.shuffle(level === 'facil' ? ['hostNet', 'netNet', 'hostNet', 'hostRange', 'netNet'] : extTypes);
+    if (placeFocus) pool = level === 'facil' ? ['onlyNet'] : R.shuffle(['stdIf', 'onlyNet', 'stdIf']).slice(0, 2);
     for (var i = 0; i < nExt; i++) reqTypes.push(pool[i % pool.length]);
     var vtyType = null;
     if (wantVty) vtyType = focus === 'v6' ? 'vty6' : focus === 'std' ? 'vty4' : focus === 'dual' ? 'dual' : (R.chance(0.3) ? 'vty4' : (R.chance(0.35), 'vty4'));
@@ -156,6 +160,39 @@ var GEN = (function () {
       return [h].concat(lines.map(function (l) { return ' ' + l; }), [' exit']);
     }
 
+    function stdIf(A, B) {
+      var C = freeVlan([A, B]);
+      var name;
+      for (var g0 = 0; g0 < 20; g0++) { name = R.pick(['BLOQUEO_' + A.vid, 'STD_VLAN' + B.vid, String(R.int(10, 99)), String(R.int(10, 99))]); if (!usedNames[B.dev + name]) break; }
+      usedNames[B.dev + name] = 1;
+      var req = { type: 'stdIf', dev: B.dev, crit: [], sol: {}, hints: [], acl: name, aclType: 'standard', ifn: B.ifn, dir: 'out', org: A, dst: B };
+      var srcProbe = [H(A, safe(A, 1)), H(A, A.size - 2 === A.gw - A.net ? A.size - 3 : A.size - 2)];
+      var inside = [H(B, safe(B, 1)), H(B, B.size - 3 === B.gw - B.net ? B.size - 4 : B.size - 3)];
+      var cIp = H(C, safe(C, 10 % C.size));
+      var srcTxt = NN.s(A.net) + ' ' + wc(A.len);
+      req.title = 'Estándar en una interfaz: aislar una red';
+      req.based = 'Variante nueva (estándar cerca del destino)';
+      req.text = R.pick(['Ningún equipo de la VLAN ' + A.vid + ' (' + NET(A) + ') puede comunicarse con la VLAN ' + B.vid + ' (' + NET(B) + '): se bloquea TODO el tráfico. La VLAN ' + A.vid + ' debe seguir llegando al resto de redes, y el resto de redes a la VLAN ' + B.vid + '.',
+        'Aísla la VLAN ' + B.vid + ' (' + NET(B) + ') de la VLAN ' + A.vid + ' (' + NET(A) + '): nada de la ' + A.vid + ' puede llegar a ella. Todo lo demás debe seguir funcionando.']);
+      req.fmt = 'Usa una ACL ESTÁNDAR ' + (/^\d+$/.test(name) ? 'numerada ' + name : 'con nombre ' + name) + ' en ' + B.dev + '. ' + placeTxt(B.dev, B.ifn, 'out', 'Piensa bien dónde: una estándar solo mira el origen.');
+      var L = ['deny ' + srcTxt, 'permit any'];
+      req.sol[B.dev] = aclBody(name, 'std', L).concat(['interface ' + B.ifn, ' ip access-group ' + name + ' out', ' exit']);
+      req.hints.push('Solo importa el ORIGEN (toda la VLAN ' + A.vid + ') y se bloquea todo el tráfico → basta una ACL estándar. Regla: la estándar, lo más cerca posible del DESTINO. Si la pusieras de entrada en la VLAN ' + A.vid + ', esa VLAN tampoco podría llegar a ninguna otra red. Por eso va en ' + B.dev + ' ' + B.ifn + ' de SALIDA (out).');
+      req.hints.push('Red ' + NET(A) + ' → ' + srcTxt + '. Después, "permit any": sin él, el deny implícito cortaría también al resto de redes que van hacia la VLAN ' + B.vid + '.');
+      req.hints.push(null);
+      var c = req.crit;
+      c.push({ t: 'Existe la ACL estándar ' + name + ' en ' + B.dev, f: { k: 'acl', dev: B.dev, name: name, type: 'standard' } });
+      c.push({ t: 'La VLAN ' + A.vid + ' ya no llega a la VLAN ' + B.vid + ' (ni ping ni web)', f: { k: 'blk', src: srcProbe, dst: inside, svc: ['ping', 'http'] } });
+      c.push({ t: 'Otra red (VLAN ' + C.vid + ') sí llega a la VLAN ' + B.vid, base: 1, f: { k: 'ok', src: [cIp], dst: inside, svc: ['ping'] } });
+      c.push({ t: 'La VLAN ' + A.vid + ' sigue llegando a otras redes (VLAN ' + C.vid + ')', base: 1, f: { k: 'ok', src: srcProbe, dst: [cIp], svc: ['ping'] } });
+      c.push({ t: 'Aplicada en ' + B.dev + ' ' + B.ifn + ' de salida', f: { k: 'bind', dev: B.dev, ifn: B.ifn, dir: 'out', name: name } });
+      req.ex = 'Ningún equipo de la VLAN ' + A.vid + ' puede comunicarse con la VLAN ' + B.vid + ' (todo el tráfico); el resto debe seguir funcionando.';
+      req.exFmt = 'ACL estándar ' + (/^\d+$/.test(name) ? 'numerada ' : 'con nombre ') + name + ' en ' + B.dev + '.';
+      req.pcs = [srcProbe[0], inside[0], cIp];
+      req.g = { t: 'stdIf', srcLabel: 'la VLAN ' + A.vid, dstLabel: 'la VLAN ' + B.vid, srcAcl: srcTxt, svcs: [] };
+      req.demo = { blk: [srcProbe[0], inside[0], 'ping'], ok: [srcProbe[0], cIp, 'ping'] };
+      sc.reqs.push(req);
+    }
     var roles = reqTypes.map(function () {
       var A, B, guard = 0;
       do {
@@ -168,6 +205,7 @@ var GEN = (function () {
     reqTypes.forEach(function (t, ri) {
       var A = roles[ri][0], B = roles[ri][1];
       if (!A || !B) return;
+      if (t === 'stdIf') return stdIf(A, B);
       var req = { type: t, dev: A.dev, crit: [], sol: {}, hints: [] };
       var svcs = R.shuffle(['ftp', 'tftp', 'http', 'smtp', 'snmp', 'dns', 'telnet']).slice(0, t === 'ping' || t === 'onlyNet' ? 1 : level === 'facil' ? 1 : R.int(1, 3));
       if (t === 'ping') svcs = [];
@@ -372,6 +410,7 @@ var GEN = (function () {
       });
     }
 
+    if (fixFocus) breakAll(sc, R);
     /* --- PCs --- */
     var seen = {}, pcs = [];
     function addPc(ip) {
@@ -399,6 +438,74 @@ var GEN = (function () {
     return sc;
   }
 
+  /* --- modo «Encuentra el fallo»: se estropea la solución de cada apartado --- */
+  var isAce = function (l) { return /^\s*(permit|deny)\b/.test(l) || /^access-list \d+ (permit|deny)/.test(l); };
+  var NUMP = { 'eq www': 'eq 80', 'range 20 ftp': 'range 20 21', 'eq smtp': 'eq 25', 'eq telnet': 'eq 23', 'eq tftp': 'eq 69', 'eq domain': 'eq 53', 'eq 443': 'eq 443', 'range 161 162': 'range 161 162' };
+  function aclHead(r) { return /^\d+$/.test(r.acl) ? null : (r.aclType === 'ipv6' ? 'ipv6 access-list ' : 'ip access-list ' + r.aclType + ' ') + r.acl; }
+  function rebuild(r, body) { var h = aclHead(r); return [h ? 'no ' + h : 'no access-list ' + r.acl].concat(body.filter(function (l) { return !/^\s*(interface|ip access-group|line vty|access-class|ipv6 access-class|exit)\b/.test(l.trim()) || /^(ip|ipv6) access-list/.test(l.trim()); }).filter(function (l) { return l.trim() !== 'exit'; })); }
+  function faults(sc, r, R) {
+    var dev = Object.keys(r.sol)[0], sol = r.sol[dev], F = [];
+    var vty = !r.ifn, ag = vty ? null : sol.findIndex(function (l) { return /access-group/.test(l); });
+    var body = function () { return rebuild(r, sol); };
+    if (!vty) {
+      var od = r.dir === 'in' ? 'out' : 'in';
+      F.push({ k: 'dir', cat: 'Mira en qué SENTIDO está aplicada la ACL.', d: 'La ACL está aplicada de ' + (od === 'in' ? 'entrada (in)' : 'salida (out)') + ' en ' + r.ifn + ', y el tráfico que hay que filtrar va en el otro sentido: tiene que ser ' + r.dir + '.',
+        pre: sol.map(function (l) { return /access-group/.test(l) ? l.replace(/ (in|out)$/, ' ' + od) : l; }), fix: ['interface ' + r.ifn, ' no ip access-group ' + r.acl + ' ' + od, ' ip access-group ' + r.acl + ' ' + r.dir, ' exit'] });
+      var others = N_dev(sc, dev).ifs.filter(function (f) { return f.n !== r.ifn && !sc.reqs.some(function (q) { return q.ifn === f.n && q.dev === dev; }); });
+      if (others.length) { var wi = R.pick(others).n; F.push({ k: 'iface', cat: 'Comprueba en qué INTERFAZ está aplicada (show ip interface).', d: 'La ACL está aplicada en ' + wi + ', pero va en ' + r.ifn + '.',
+        pre: sol.map(function (l) { return l.trim() === 'interface ' + r.ifn ? 'interface ' + wi : l; }), fix: ['interface ' + wi, ' no ip access-group ' + r.acl + ' ' + r.dir, ' exit', 'interface ' + r.ifn, ' ip access-group ' + r.acl + ' ' + r.dir, ' exit'] }); }
+      var wn = /_/.test(r.acl) ? r.acl.replace('_', '') : /^\d+$/.test(r.acl) ? String(+r.acl + 1) : r.acl + '_1';
+      F.push({ k: 'name', cat: 'Compara el NOMBRE de la ACL con el que se usa al aplicarla.', d: 'En la interfaz se aplicó "' + wn + '", que no existe (una ACL inexistente deja pasar todo). El nombre correcto es ' + r.acl + '.',
+        pre: sol.map(function (l) { return /access-group/.test(l) ? l.replace(' ' + r.acl + ' ', ' ' + wn + ' ') : l; }), fix: ['interface ' + r.ifn, ' no ip access-group ' + wn + ' ' + r.dir, ' ip access-group ' + r.acl + ' ' + r.dir, ' exit'] });
+    } else {
+      F.push({ k: 'vtyapp', cat: 'Revisa si la ACL está realmente aplicada en las líneas VTY.', d: 'La ACL existe pero no está aplicada en line vty: falta "access-class ' + r.acl + ' in".',
+        pre: sol.filter(function (l) { return !/access-class/.test(l); }), fix: ['line vty 0 15', (r.aclType === 'ipv6' ? ' ipv6 access-class ' : ' access-class ') + r.acl + ' in', ' exit'] });
+      if (r.aclType !== 'ipv6') F.push({ k: 'vtyout', cat: 'Mira el SENTIDO de access-class.', d: 'Está puesta como "access-class ' + r.acl + ' out", que filtra las conexiones que SALEN del equipo. Para limitar quién entra por SSH es "in".',
+        pre: sol.map(function (l) { return /access-class/.test(l) ? l.replace(/ in$/, ' out') : l; }), fix: ['line vty 0 15', ' no access-class ' + r.acl + ' out', ' access-class ' + r.acl + ' in', ' exit'] });
+    }
+    var aces = sol.filter(isAce), lastP = sol.map(function (l, i) { return [l, i]; }).filter(function (x) { return /permit (ip|ipv6) any any|permit any\s*$/.test(x[0]); }).pop();
+    if (lastP && !vty) F.push({ k: 'noperm', cat: 'Lee la ACL de arriba abajo: ¿qué pasa con el tráfico que no coincide con ninguna línea?', d: 'Falta la última línea "' + lastP[0].trim().replace(/^access-list \d+ /, '') + '": sin ella, el deny implícito bloquea todo lo demás.',
+      pre: sol.filter(function (l, i) { return i !== lastP[1]; }), fix: body() });
+    if (lastP && aces.length > 1) { var fi = sol.findIndex(isAce); F.push({ k: 'order', cat: 'El ORDEN de las líneas importa: manda la primera que coincide.', d: 'La línea "' + lastP[0].trim().replace(/^access-list \d+ /, '') + '" está la primera, así que deja pasar todo y las demás nunca se usan. Tiene que ir al final.',
+      pre: sol.filter(function (l, i) { return i !== lastP[1]; }).reduce(function (a, l, i) { if (i === fi) a.push(lastP[0]); a.push(l); return a; }, []), fix: body() }); }
+    var wl = sol.findIndex(function (l) { return isAce(l) && /\b0\.0\.(0\.(3|7|15|31|63|127|255)|1\.255|3\.255)\b/.test(l); });
+    if (wl >= 0) { var m = sol[wl].match(/\b0\.0\.(?:0\.(?:3|7|15|31|63|127|255)|1\.255|3\.255)\b/)[0]; var wcv = m.split('.').map(Number), mask = wcv.map(function (x) { return 255 - x; }).join('.');
+      var bad = R.chance(0.5) ? mask : (wcv[3] > 3 && wcv[2] === 0 ? '0.0.0.' + ((wcv[3] + 1) / 2 - 1) : mask);
+      F.push({ k: 'wc', cat: 'Revisa las WILDCARD (255.255.255.255 − máscara).', d: 'En la línea "' + sol[wl].trim().replace(/^access-list \d+ /, '') + '" la wildcard debería ser ' + m + ' y está puesta ' + bad + (bad === mask ? ' (eso es la máscara, no la wildcard).' : ' (solo cubre la mitad de la red).'),
+        pre: sol.map(function (l, i) { return i === wl ? l.replace(m, bad) : l; }), fix: body() }); }
+    var pl = sol.findIndex(function (l) { return isAce(l) && /deny (tcp|udp) /.test(l) && Object.keys(NUMP).some(function (k) { return l.indexOf(' ' + k) > 0; }); });
+    if (pl >= 0) { var ln = sol[pl]; Object.keys(NUMP).forEach(function (k) { ln = ln.replace(' ' + k, ' ' + NUMP[k]); }); var wrongP = /deny tcp /.test(ln) ? 'udp' : 'tcp'; ln = ln.replace(/deny (tcp|udp) /, 'deny ' + wrongP + ' ');
+      F.push({ k: 'proto', cat: 'Comprueba el PROTOCOLO de cada servicio (¿TCP o UDP?).', d: 'La línea del servicio usa ' + wrongP + ', pero ese servicio va por ' + (wrongP === 'tcp' ? 'udp' : 'tcp') + '.',
+        pre: sol.map(function (l, i) { return i === pl ? ln : l; }), fix: body() }); }
+    var hl = sol.findIndex(function (l) { return isAce(l) && /host \d+\.\d+\.\d+\.\d+/.test(l) && /deny/.test(l); });
+    if (hl >= 0) { var hm = sol[hl].match(/host (\d+\.\d+\.\d+\.)(\d+)/); var nh = hm[1] + (+hm[2] < 250 ? +hm[2] + 1 : +hm[2] - 1);
+      F.push({ k: 'host', cat: 'Compara cada dirección de la ACL con la del enunciado, número a número.', d: 'Pone "host ' + nh + '" y el enunciado habla de ' + hm[1] + hm[2] + '.',
+        pre: sol.map(function (l, i) { return i === hl ? l.replace(hm[0], 'host ' + nh) : l; }), fix: body() }); }
+    return F;
+  }
+  function N_dev(sc, name) { return sc.devs.filter(function (d) { return d.name === name; })[0]; }
+  function breakAll(sc, R) {
+    var IOSm = typeof IOS !== 'undefined' ? IOS : require('./ios.js');
+    var pre = {};
+    var stOf = function (cfg) { var st = NN.newState(sc); Object.keys(cfg).forEach(function (d) { var c = new IOSm.Cli(sc, d, st, {}); c.quiet = true; ['enable', 'configure terminal'].concat(cfg[d], ['end']).forEach(function (l) { c.exec(l); }); }); return st; };
+    sc.reqs.forEach(function (r, ri) {
+      var dev = Object.keys(r.sol)[0], F = R.shuffle(faults(sc, r, R)), pick = null;
+      for (var i = 0; i < F.length && !pick; i++) { var cfg = {}; cfg[dev] = F[i].pre; if (!grade(sc, stOf(cfg))[ri].done) pick = F[i]; }
+      if (!pick) pick = F[0];
+      r.fault = { k: pick.k, cat: pick.cat, d: pick.d };
+      r.fixSol = {}; r.fixSol[dev] = pick.fix;
+      pre[dev] = (pre[dev] || []).concat(pick.pre);
+      r.orig = r.text;
+      r.title = 'Encuentra el fallo · ' + r.title;
+      r.text = 'Ya está configurado en ' + dev + ', pero NO funciona como se pedía: «' + r.orig + '»';
+      r.fmt = 'Investiga con show access-lists, show ip interface y show running-config, prueba el tráfico desde los PC y corrige solo lo que esté mal.';
+      r.hints = ['Pista: ' + pick.cat, 'El fallo: ' + pick.d, null];
+      r.based = 'Modo «Encuentra el fallo»';
+      r.ex = 'Arregla en ' + dev + ': ' + r.ex;
+    });
+    sc.pre = pre; sc.fix = true;
+  }
+
   /* --- corrección --- */
   function check(sc, st, f) {
     var NNc = NN;
@@ -422,7 +529,27 @@ var GEN = (function () {
   }
 
   /* --- retos rápidos --- */
-  function drill(seed) {
+  function subDrill(R) {
+    for (var w0 = 0; w0 < 5; w0++) R.f();
+    var q, a, opts, why, k = R.int(0, 6);
+    var l = R.int(18, 30), base = R.pick([[192, 168, R.int(0, 255)], [172, R.int(16, 31), R.int(0, 255)], [10, R.int(0, 255), R.int(0, 255)]]);
+    var ip = (((base[0] * 256 + base[1]) * 256 + base[2]) * 256 + R.int(1, 254)) >>> 0;
+    if (l < 24) ip = (ip & 0xffff0000 | (R.int(0, 255) << 8) | R.int(1, 254)) >>> 0;
+    var m = NN.mask(l), net = (ip & m) >>> 0, bc = (net | (~m >>> 0)) >>> 0, size = Math.pow(2, 32 - l);
+    var S_ = NN.s, near = function (x) { return [S_((x + size) >>> 0), S_((x - size) >>> 0 > 0 ? (x - size) >>> 0 : (x + 2 * size) >>> 0)]; };
+    if (k === 0) { q = '¿Cuál es la dirección de RED de ' + S_(ip) + '/' + l + '?'; a = S_(net); opts = [a, S_(bc), S_((net + 1) >>> 0)].concat(near(net).slice(0, 1)); why = 'Se hace un AND de la IP con la máscara ' + S_(m) + '. Los bloques son de ' + size + ' direcciones, así que la red empieza en ' + a + '.'; }
+    else if (k === 1) { q = '¿Cuál es la dirección de BROADCAST de ' + S_(ip) + '/' + l + '?'; a = S_(bc); opts = [a, S_(net), S_((bc - 1) >>> 0)].concat(near(bc).slice(0, 1)); why = 'Red ' + S_(net) + ' + ' + size + ' direcciones − 1 = ' + a + ' (la última del bloque).'; }
+    else if (k === 2) { q = '¿Cuántos equipos (hosts útiles) caben en una red /' + l + '?'; a = String(size - 2); opts = [a, String(size), String(size / 2 - 2), String(size * 2 - 2)]; why = '2^(32−' + l + ') = ' + size + ' direcciones, menos la de red y la de broadcast = ' + a + '.'; }
+    else if (k === 3) { var hosts = R.pick([5, 10, 12, 25, 30, 50, 60, 100, 120, 200, 250, 500, 1000]); var need = 32 - Math.ceil(Math.log2(hosts + 2)); q = 'VLSM: una VLAN necesita ' + hosts + ' equipos. ¿Qué prefijo es el más pequeño que vale?'; a = '/' + need; opts = [a, '/' + (need + 1), '/' + (need - 1), '/' + (need - 2)]; why = 'Hace falta 2^n − 2 ≥ ' + hosts + ' → n = ' + (32 - need) + ' bits de host (' + (Math.pow(2, 32 - need) - 2) + ' equipos) → /' + need + '. Con /' + (need + 1) + ' solo caben ' + (Math.pow(2, 31 - need) - 2) + '.'; }
+    else if (k === 4) { q = '¿Qué máscara corresponde a /' + l + '?'; a = S_(m); opts = [a, wc(l), S_(NN.mask(Math.min(30, l + 1))), S_(NN.mask(l - 1))]; why = '/' + l + ' son ' + l + ' unos seguidos: ' + a + '.'; }
+    else if (k === 5) { q = 'Primer y último host útil de ' + S_(net) + '/' + l + ':'; a = S_((net + 1) >>> 0) + ' – ' + S_((bc - 1) >>> 0); opts = [a, S_(net) + ' – ' + S_(bc), S_((net + 1) >>> 0) + ' – ' + S_(bc), S_((net + 2) >>> 0) + ' – ' + S_((bc - 2) >>> 0)]; why = 'El primero es red + 1 y el último, broadcast − 1 (' + S_(bc) + ' − 1).'; }
+    else { var l2 = R.int(25, 28), sub = Math.pow(2, l2 - 24); q = 'Divides 192.168.' + base[2] + '.0/24 en subredes /' + l2 + '. ¿Cuántas subredes salen y de cuántas direcciones?'; a = sub + ' subredes de ' + (256 / sub); opts = [a, (sub * 2) + ' subredes de ' + (128 / sub), (sub / 2) + ' subredes de ' + (512 / sub), sub + ' subredes de ' + (256 / sub - 2)]; why = 'Se toman ' + (l2 - 24) + ' bits prestados → 2^' + (l2 - 24) + ' = ' + sub + ' subredes; cada una tiene 2^' + (32 - l2) + ' = ' + (256 / sub) + ' direcciones (' + (256 / sub - 2) + ' útiles).'; }
+    var u = []; opts.forEach(function (o) { if (u.indexOf(o) < 0) u.push(o); });
+    return { q: q, a: a, opts: R.shuffle(u), why: why };
+  }
+  function drill(seed, topic) {
+    var R0 = mk(seed);
+    if (topic === 'sub' || (topic === 'all' && R0.chance(0.5))) return subDrill(R0);
     var R = mk(seed), t = R.int(0, 6), q, opts, a, why;
     if (t === 4) t = 3;
     if (t === 0) {
