@@ -37,7 +37,7 @@ function fresh(){return{v:3,m:{SRV1:mkM('SRV1'),SRV2:mkM('SRV2'),CLIENTE:mkM('CL
 /* extensión v4: hipervisor, auditoría, modos de evaluación */
 const HWSPEC={SRV1:{cpu:2,ram:4096,disk:60},SRV2:{cpu:2,ram:2048,disk:60},CLIENTE:{cpu:2,ram:2048,disk:50}};
 function bootEv(n){const t=Date.now();const e=(d,lvl,src,id,msg,log='Sistema')=>({t:t-d,lvl,src,id,msg,log});return[e(1000,'Información','Service Control Manager',7036,'El servicio Cliente DHCP entró en estado de ejecución.'),e(2000,'Información','EventLog',6005,'Se inició el servicio Registro de eventos.'),e(2100,'Información','EventLog',6009,(n==='CLIENTE'?'Microsoft (R) Windows (R) 10.00. 19045':'Microsoft (R) Windows (R) 6.03. 9600')+' Multiprocessor Free.'),e(3000,'Información','Kernel-General',12,'El sistema operativo se inició.'),e(900,'Advertencia','Time-Service',129,'NtpClient no pudo establecer un par de dominio como origen de hora (el equipo no está en un dominio).'),e(800,'Información','Winlogon',7001,'Notificación de inicio de sesión de usuario para el Programa de experiencia del cliente.','Aplicación'),e(700,'Información','Microsoft-Windows-Security-Auditing',4624,'Se inició sesión correctamente en una cuenta: '+n+'\\'+(n==='CLIENTE'?'Usuario':'Administrador')+'.','Seguridad')]}
-function extFresh(){const hv={};VMS.forEach(n=>hv[n]={power:'on',cpu:HWSPEC[n].cpu,ram:HWSPEC[n].ram,disk:HWSPEC[n].disk,arp:[],ev:bootEv(n),boot0:Date.now()});return{hv,audit:[],mode:{k:'guided',t0:Date.now(),hintLv:{},hintsUsed:0},ord:{},faults:null,traffic:[]}}
+function extFresh(){const hv={};VMS.forEach(n=>hv[n]={power:'on',cpu:HWSPEC[n].cpu,ram:HWSPEC[n].ram,disk:HWSPEC[n].disk,arp:[],ev:bootEv(n),boot0:Date.now()});return{hv,audit:[],mode:{k:'guided',t0:Date.now(),hintLv:{},hintsUsed:0},ord:{},faults:null,traffic:[],svc:{},ufiles:{}}}
 function ensureExt(x){const f=extFresh();Object.keys(f).forEach(k=>{if(x[k]===undefined||x[k]===null&&k!=='faults')x[k]=f[k]});VMS.forEach(n=>{x.hv[n]={...f.hv[n],...(x.hv[n]||{})}});x.mode={...f.mode,...x.mode};return x}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===3)return ensureExt(x)}catch(e){}return fresh()}
 S=load();VMS.forEach(n=>{if(S.screen[n]==='boot')S.screen[n]='lock'});
@@ -57,6 +57,7 @@ function dhcpServe(n){const d=S.dhcp;
   if(!d.on)return'No hay ningún servidor DHCP en la red.';
   if(n===d.on)return'El propio servidor DHCP no puede concederse una IP a sí mismo.';
   if(!up(d.on))return'El servidor DHCP está apagado o reiniciándose.';
+  if(S.svc&&S.svc[d.on+':DHCPServer']==='stop')return'El servicio Servidor DHCP está detenido en '+d.on+'.';
   const sv=S.m[d.on];if(sv.mode!=='static'||!ipOk(sv.ip))return'El servidor DHCP no tiene IP estática configurada, así que el servicio no atiende.';
   d.st.d++;
   if(sv.domain&&!d.auth)return'El servidor DHCP no está autorizado en Active Directory: no responde a los clientes.';
@@ -77,7 +78,7 @@ function dhcpServe(n){const d=S.dhcp;
 function renew(n){S.m[n].rel=false;const e=dhcpServe(n);if(e){delete S.dhcp.leases[n];return e}return''}
 const dcIp=()=>S.m.SRV1.dc&&up('SRV1')?net('SRV1').ip:null;
 const dnsList=n=>{const e=net(n);return(e.lease?e.lease.dnsl:[e.dns,e.dns2]).filter(Boolean)};
-const dnsOk=(srv,n)=>{const dc=dcIp();return!!dc&&(srv===dc||(n==='SRV1'&&srv==='127.0.0.1'))};
+const dnsOk=(srv,n)=>{const dc=dcIp();return!!dc&&!(S.svc&&S.svc['SRV1:DNS']==='stop')&&(srv===dc||(n==='SRV1'&&srv==='127.0.0.1'))};
 const registered=h=>h==='SRV1'?S.m.SRV1.dc:!!(S.m[h].domain&&!S.m[h].pend);
 function resolve(n,name){const ds=dnsList(n);if(!ds.length)return{err:'nodns'};const good=ds.find(d=>dnsOk(d,n));if(!good)return{err:'noresp',srv:ds[0]};
   let q=lc(name).replace(/\.$/,'');const f=S.forest;if(q===f)return{ip:dcIp(),srv:good};
