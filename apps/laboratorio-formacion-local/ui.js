@@ -133,6 +133,7 @@ function render(){
   if(target){target.focus({preventScroll:true});try{if(selEnd!=null&&target.setSelectionRange&&target.type!=='radio'&&target.type!=='checkbox')target.setSelectionRange(selEnd,selEnd)}catch(e){}}
   renderSheet();save()}
 function screenHTML(n){const st=S.screen[n];
+  if(!powered(n))return HV.offHTML(n);
   if(st==='boot')return SYS.bootHTML(n);
   if(st==='lock')return SYS.lockHTML(n);
   if(st==='login')return SYS.loginHTML(n);

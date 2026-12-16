@@ -15,7 +15,7 @@ SYS.taskbarHTML=(n,aw)=>{const srv=isSrv(n);const e=net(n);const ck=clock();cons
 ACT.pin=c=>openApp(c.n,c.d.k);
 ACT.twin=c=>{const w=winById(c.n,c.d.id);const aw=activeWin(c.n);if(aw&&topChild(c.n,aw)===topChild(c.n,w)&&!w.min){w.min=true}else{w.min=false;raise(c.n,w);V(c.n).wins.filter(x=>x.parent===w.id).forEach(x=>raise(c.n,x))}render()};
 ACT.start=c=>{const vm=V(c.n);vm.start=!vm.start;vm.ctx=null;render()};
-CTXF.winx=c=>{const n=c.n;return[{l:'Programas y características',dis:1},{l:'Opciones de energía',dis:1},{l:'Visor de eventos',dis:1},{l:'Sistema',f:()=>openApp(n,'system')},{l:'Administrador de dispositivos',dis:1},{l:'Conexiones de red',f:()=>openApp(n,'ncpa')},{l:'Administración de discos',dis:1},{l:'Administración de equipos',dis:1},'-',{l:'Símbolo del sistema',f:()=>openApp(n,'cmd')},{l:'Símbolo del sistema (administrador)',f:()=>openApp(n,'cmd')},{l:'Windows PowerShell',f:()=>openApp(n,'ps')},'-',{l:'Administrador de tareas',dis:1},{l:'Panel de control',f:()=>openApp(n,'control')},{l:'Explorador de archivos',dis:1},{l:'Buscar',f:()=>openApp(n,'run')},{l:'Ejecutar',f:()=>openApp(n,'run')},'-',{l:'Apagar o cerrar sesión',sub:[{l:'Cerrar sesión',f:()=>SYS.signout(n)},{l:'Apagar',f:()=>SYS.restart(n,'Apagando')},{l:'Reiniciar',f:()=>SYS.restart(n)}]},{l:'Escritorio',f:()=>{V(n).wins.forEach(w=>w.min=true);render()}}]};
+CTXF.winx=c=>{const n=c.n;return[{l:'Programas y características',dis:1},{l:'Opciones de energía',dis:1},{l:'Visor de eventos',f:()=>openWin(n,'eventvwr')},{l:'Sistema',f:()=>openApp(n,'system')},{l:'Administrador de dispositivos',dis:1},{l:'Conexiones de red',f:()=>openApp(n,'ncpa')},{l:'Administración de discos',dis:1},{l:'Administración de equipos',dis:1},'-',{l:'Símbolo del sistema',f:()=>openApp(n,'cmd')},{l:'Símbolo del sistema (administrador)',f:()=>openApp(n,'cmd')},{l:'Windows PowerShell',f:()=>openApp(n,'ps')},'-',{l:'Administrador de tareas',dis:1},{l:'Panel de control',f:()=>openApp(n,'control')},{l:'Explorador de archivos',dis:1},{l:'Buscar',f:()=>openApp(n,'run')},{l:'Ejecutar',f:()=>openApp(n,'run')},'-',{l:'Apagar o cerrar sesión',sub:[{l:'Cerrar sesión',f:()=>SYS.signout(n)},{l:'Apagar',f:()=>SYS.restart(n,'Apagando')},{l:'Reiniciar',f:()=>SYS.restart(n)}]},{l:'Escritorio',f:()=>{V(n).wins.forEach(w=>w.min=true);render()}}]};
 CTXF.desk=c=>[{l:'Ver',sub:[{l:'Iconos grandes'},{l:'Iconos medianos',chk:1},{l:'Iconos pequeños'}]},{l:'Ordenar por',dis:1},{l:'Actualizar',f:()=>render()},'-',{l:'Nuevo',dis:1},'-',{l:'Resolución de pantalla',dis:1},{l:'Personalizar',dis:1}];
 
 /* ---------- start ---------- */
@@ -27,16 +27,16 @@ SYS.startHTML=n=>{const s=S.sess[n];const who=s?s.u:'';
 ACT.noop2=()=>{};
 ACT.sapp=c=>{V(c.n).start=false;if(c.d.k==='desk'){render();return}openApp(c.n,c.d.k)};
 ACT.umenu=c=>{const n=c.n;menuAt(n,c.el,[{l:'Cambiar imagen de cuenta',dis:1},{l:'Bloquear',f:()=>{V(n).start=false;S.screen[n]='lock';render()}},{l:'Cerrar sesión',f:()=>SYS.signout(n)}]);V(n).start=true;render()};
-ACT.pmenu=c=>{const n=c.n;menuAt(n,c.el,[{l:'Suspender',dis:1},{l:'Apagar',f:()=>SYS.restart(n,'Apagando')},{l:'Reiniciar',f:()=>SYS.restart(n)}]);V(n).start=true;render()};
+ACT.pmenu=c=>{const n=c.n;menuAt(n,c.el,[{l:'Suspender',f:()=>HV.suspend(n)},{l:'Apagar',f:()=>SYS.restart(n,'Apagando')},{l:'Reiniciar',f:()=>SYS.restart(n)}]);V(n).start=true;render()};
 
 /* ---------- open apps ---------- */
 function hasTool(n,t){const m=S.m[n];if(t==='ad')return m.dc||m.feats.includes('RSAT-ADDS');if(t==='dhcp')return m.roles.includes('DHCP')||m.feats.includes('RSAT-DHCP');if(t==='dns')return m.roles.includes('DNS')||m.feats.includes('RSAT-DNS');return false}
 function openApp(n,k){const srv=isSrv(n);
   const map={sm:()=>srv?openWin(n,'sm'):null,ps:()=>openWin(n,'ps'),cmd:()=>openWin(n,'cmd'),run:()=>openWin(n,'run'),ncpa:()=>openWin(n,'ncpa'),control:()=>openWin(n,'control'),system:()=>openWin(n,'system'),sysdm:()=>openWin(n,'sysdm'),set:()=>srv?null:openWin(n,'settings'),admtools:()=>openWin(n,'admtools'),
-    aduc:()=>ADUC.open(n),dhcp:()=>DHCPC.open(n),dns:()=>hasTool(n,'dns')?openWin(n,'dnsmgr'):null,adac:()=>hasTool(n,'ad')?ADUC.openAdac(n):null};
+    aduc:()=>ADUC.open(n),dhcp:()=>DHCPC.open(n),dns:()=>hasTool(n,'dns')?openWin(n,'dnsmgr'):null,eventvwr:()=>openWin(n,'eventvwr'),adac:()=>hasTool(n,'ad')?ADUC.openAdac(n):null};
   const f=map[k];const r=f?f():null;if(!r&&!['aduc','dhcp'].includes(k))runNotFound(n,k);return r}
 function runNotFound(n,k){msg(n,{parent:null,title:k,icon:'err',text:`Windows no puede encontrar '${k}'. Asegúrese de que el nombre es correcto e inténtelo de nuevo.`})}
-const RUNMAP={'ncpa.cpl':'ncpa','sysdm.cpl':'sysdm','cmd':'cmd','cmd.exe':'cmd','powershell':'ps','powershell.exe':'ps','servermanager':'sm','servermanager.exe':'sm','control':'control','control.exe':'control','dsa.msc':'aduc','dhcpmgmt.msc':'dhcp','dnsmgmt.msc':'dns','dsac':'adac','dsac.exe':'adac','ms-settings:':'set','control admintools':'admtools','control system':'system'};
+const RUNMAP={'ncpa.cpl':'ncpa','sysdm.cpl':'sysdm','cmd':'cmd','cmd.exe':'cmd','powershell':'ps','powershell.exe':'ps','servermanager':'sm','servermanager.exe':'sm','control':'control','control.exe':'control','dsa.msc':'aduc','dhcpmgmt.msc':'dhcp','dnsmgmt.msc':'dns','dsac':'adac','dsac.exe':'adac','ms-settings:':'set','control admintools':'admtools','control system':'system','eventvwr':'eventvwr','eventvwr.msc':'eventvwr','msinfo32':'system'};
 function runCommand(n,str){const k=lc(str).trim();if(!k)return;const a=RUNMAP[k];if(!a){runNotFound(n,str);return}
   if(a==='sm'&&!isSrv(n)||a==='set'&&isSrv(n)){runNotFound(n,str);return}
   if((a==='aduc'||a==='adac')&&!hasTool(n,'ad')||a==='dhcp'&&!hasTool(n,'dhcp')||a==='dns'&&!hasTool(n,'dns')){msg(n,{parent:null,title:str,icon:'err',text:`Windows no puede encontrar '${str}'. Asegúrese de que el nombre es correcto e inténtelo de nuevo.\n\n(Esta consola solo existe si el equipo tiene el rol o las herramientas de administración instaladas.)`});return}
@@ -45,14 +45,16 @@ KINDS.run={title:'Ejecutar',dialog:true,size:[420,200],render:(n,w)=>`<div style
 ACT.runok=c=>{const v=fv(c.w,'c');closeWin(c.n,c.w,true);runCommand(c.n,v);render()};
 
 /* ---------- boot / lock / login ---------- */
-SYS.restart=(n,txt='Reiniciando')=>{const vm=V(n);vm.wins=[];vm.start=false;vm.ctx=null;vm.pop=null;S.screen[n]='boot';vm.boot=txt;S.sess[n]=null;render();
-  setTimeout(()=>{SYS.afterBoot(n);S.screen[n]='lock';vm.login=null;render()},txt==='Apagando'?2600:1900)};
+SYS.restart=(n,txt='Reiniciando')=>{const vm=V(n);const off=txt==='Apagando';const ms=off?2600:txt==='Iniciando'?2400:1900;vm.wins=[];vm.start=false;vm.ctx=null;vm.pop=null;S.screen[n]='boot';vm.boot=txt;vm.bootEnd=Date.now()+ms;S.sess[n]=null;
+  if(typeof HV!=='undefined')HV.evt(n,off?'Información':'Información','USER32',off?1074:1074,off?'El proceso Explorer.exe ha iniciado el apagado del equipo '+n+'.':'El proceso Explorer.exe ha iniciado el reinicio del equipo '+n+'.');render();
+  setTimeout(()=>{if(V(n)!==vm||S.screen[n]!=='boot')return;if(off){S.hv[n].power='off';S.screen[n]='lock';vm.login=null;HV.evt(n,'Información','EventLog',6006,'El servicio Registro de eventos se detuvo.');AUD.add({vm:n,src:'HV',act:'Máquina virtual apagada',res:'OK'});render();return}
+    SYS.afterBoot(n);S.screen[n]='lock';vm.login=null;S.hv[n].boot0=Date.now();HV.evt(n,'Información','EventLog',6005,'Se inició el servicio Registro de eventos.');render()},ms)};
 SYS.afterBoot=n=>{const m=S.m[n];if(m.pend){m.pend=false;if(m.domain){const o=byName(n);if(o)o.os=isSrv(n)?'Windows Server 2012 R2 Standard':'Windows 10 Pro';log(n+' reiniciado: ya forma parte de '+m.domain+'.','o')}else log(n+' reiniciado: ahora está en WORKGROUP.')}
   if(m.promote){m.promote=false;m.dc=true}
   if(m.mode==='dhcp'){const e=renew(n);if(e)log(n+' arranca sin concesión DHCP: '+e,'e')}
   VMS.forEach(x=>{if(x!==n&&S.m[x].mode==='dhcp'&&!S.dhcp.leases[x]&&!S.m[x].rel&&up(x))renew(x)})};
 SYS.signout=n=>{const vm=V(n);vm.wins=[];vm.start=false;vm.ctx=null;vm.pop=null;S.sess[n]=null;S.screen[n]='lock';vm.login=null;render()};
-SYS.bootHTML=n=>{const t=V(n).boot||'Iniciando';return`<div class="boot ${t==='Bienvenido'?'blue':''}">${t==='Bienvenido'?'':`<div style="width:70px;height:70px">${ICO.win.replace('<svg','<svg style="width:70px;height:70px"')}</div>`}<div class="spin"><i></i><i></i><i></i><i></i><i></i></div><div>${esc(t)}</div></div>`};
+SYS.bootHTML=n=>{const t=V(n).boot||'Iniciando';return`<div class="boot ${t==='Bienvenido'?'blue':''}">${t==='Bienvenido'?'':`<div style="width:70px;height:70px">${ICO.win.replace('<svg','<svg style="width:70px;height:70px"')}</div>`}<div class="spin"><i></i><i></i><i></i><i></i><i></i></div><div>${esc(t)}</div>${t!=='Bienvenido'?'<div class="bootnote">Sesión bloqueada mientras la máquina '+(t==='Apagando'?'se apaga':t==='Iniciando'?'arranca':'reinicia')+'</div>':''}</div>`};
 SYS.lockHTML=n=>{const ck=clock();return`<div class="lock ${isSrv(n)?'wp-srv':'wp-w10'}" data-a="lockclick"><div style="position:relative;z-index:1"><div class="clk">${ck.t}</div><div class="dt">${esc(cap(ck.l))}</div></div><div class="cad" style="z-index:1">${isSrv(n)?'Presione Ctrl+Alt+Supr para desbloquear.<br><small>(usa el botón «Ctrl+Alt+Supr» de la barra de la máquina virtual)</small>':'Haz clic o presiona una tecla para iniciar sesión'}</div></div>`};
 ACT.lockclick=c=>{if(isSrv(c.n))return;SYS.toLogin(c.n)};
 SYS.toLogin=n=>{if(S.screen[n]==='boot')return;V(n).login={mode:'last',err:null};V(n).lf={u:'',p:''};S.screen[n]='login';UI.focusNext='[data-lf="p"]';render()};

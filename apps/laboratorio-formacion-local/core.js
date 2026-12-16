@@ -33,15 +33,21 @@ function fresh(){return{v:3,m:{SRV1:mkM('SRV1'),SRV2:mkM('SRV2'),CLIENTE:mkM('CL
   screen:{SRV1:'desk',SRV2:'desk',CLIENTE:'desk'},cur:'SRV1',forest:null,obj:[],sg:[],deleg:[],deleted:[],recycle:false,joins:{},
   dhcp:{on:null,auth:false,scope:null,resv:[],allow:[],deny:[],allowOn:false,denyOn:false,leases:{},bk:{},didBk:false,didRs:false,st:{d:0,o:0,r:0,a:0,n:0},t0:Date.now()},
   fs:['c:','c:\\perflogs','c:\\archivos de programa','c:\\usuarios','c:\\windows','c:\\windows\\system32','c:\\windows\\system32\\dhcp','c:\\windows\\system32\\dhcp\\backup'],
-  log:[],hints:true,sheet:true,seenAll:false,anaReset:false,ver:{}}}
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===3)return x}catch(e){}return fresh()}
+  log:[],hints:true,sheet:true,seenAll:false,anaReset:false,ver:{},...extFresh()}}
+/* extensión v4: hipervisor, auditoría, modos de evaluación */
+const HWSPEC={SRV1:{cpu:2,ram:4096,disk:60},SRV2:{cpu:2,ram:2048,disk:60},CLIENTE:{cpu:2,ram:2048,disk:50}};
+function bootEv(n){const t=Date.now();const e=(d,lvl,src,id,msg,log='Sistema')=>({t:t-d,lvl,src,id,msg,log});return[e(1000,'Información','Service Control Manager',7036,'El servicio Cliente DHCP entró en estado de ejecución.'),e(2000,'Información','EventLog',6005,'Se inició el servicio Registro de eventos.'),e(2100,'Información','EventLog',6009,(n==='CLIENTE'?'Microsoft (R) Windows (R) 10.00. 19045':'Microsoft (R) Windows (R) 6.03. 9600')+' Multiprocessor Free.'),e(3000,'Información','Kernel-General',12,'El sistema operativo se inició.'),e(900,'Advertencia','Time-Service',129,'NtpClient no pudo establecer un par de dominio como origen de hora (el equipo no está en un dominio).'),e(800,'Información','Winlogon',7001,'Notificación de inicio de sesión de usuario para el Programa de experiencia del cliente.','Aplicación'),e(700,'Información','Microsoft-Windows-Security-Auditing',4624,'Se inició sesión correctamente en una cuenta: '+n+'\\'+(n==='CLIENTE'?'Usuario':'Administrador')+'.','Seguridad')]}
+function extFresh(){const hv={};VMS.forEach(n=>hv[n]={power:'on',cpu:HWSPEC[n].cpu,ram:HWSPEC[n].ram,disk:HWSPEC[n].disk,arp:[],ev:bootEv(n),boot0:Date.now()});return{hv,audit:[],mode:{k:'guided',t0:Date.now(),hintLv:{},hintsUsed:0},ord:{},faults:null,traffic:[]}}
+function ensureExt(x){const f=extFresh();Object.keys(f).forEach(k=>{if(x[k]===undefined||x[k]===null&&k!=='faults')x[k]=f[k]});VMS.forEach(n=>{x.hv[n]={...f.hv[n],...(x.hv[n]||{})}});x.mode={...f.mode,...x.mode};return x}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===3)return ensureExt(x)}catch(e){}return fresh()}
 S=load();VMS.forEach(n=>{if(S.screen[n]==='boot')S.screen[n]='lock'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-function log(t,k=''){S.log.unshift({t,k,h:new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})});S.log=S.log.slice(0,80)}
+function log(t,k=''){if(typeof AUD!=='undefined')AUD.fromLog(t,k);S.log.unshift({t,k,h:new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})});S.log=S.log.slice(0,80)}
 
 /* ---------- network ---------- */
 const apipa=n=>'169.254.'+(40+VMS.indexOf(n)*31)+'.'+(17+VMS.indexOf(n)*50);
-const up=n=>S.screen[n]!=='boot';
+const powered=n=>!S.hv||!S.hv[n]||S.hv[n].power==='on';
+const up=n=>S.screen[n]!=='boot'&&powered(n);
 function net(n){const m=S.m[n];
   if(m.mode==='static')return{ip:m.ip,mask:m.mask,dns:m.dns,dns2:m.dns2,gw:m.gw};
   if(m.rel)return{ip:'',mask:'',dns:'',dns2:'',gw:'',rel:true};
