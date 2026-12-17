@@ -1,8 +1,10 @@
 'use strict';
 /* ================= core: state, network, AD, auth ================= */
 const DOMN='formacion.local';
-const MAC={SRV1:'00-15-5D-0A-01-01',SRV2:'00-15-5D-0A-01-02',CLIENTE:'00-15-5D-0A-01-03'};
+const MAC={SRV1:'08-00-27-4B-19-01',SRV2:'08-00-27-4B-19-02',CLIENTE:'08-00-27-4B-19-03'};
 const VMS=['SRV1','SRV2','CLIENTE'];
+const HN=n=>(typeof S!=='undefined'&&S&&S.m&&S.m[n]&&S.m[n].hn)||n;
+const vmIs=(k,v)=>{const x=String(v??'').toLowerCase();return x===k.toLowerCase()||x===HN(k).toLowerCase()};
 const BS='\\';
 const isSrv=n=>n!=='CLIENTE';
 const $=s=>document.querySelector(s);
@@ -85,7 +87,7 @@ function resolve(n,name){const ds=dnsList(n);if(!ds.length)return{err:'nodns'};c
   let q=lc(name).replace(/\.$/,'');const f=S.forest;if(q===f)return{ip:dcIp(),srv:good};
   if(q===('_ldap._tcp.dc._msdcs.'+f))return{ip:dcIp(),srv:good,srvrec:true};
   if(q.endsWith('.'+f))q=q.slice(0,-(f.length+1));if(q.includes('.'))return{err:'nx',srv:good};
-  const h=VMS.find(x=>lc(x)===q);if(!h||!registered(h))return{err:'nx',srv:good};const e=net(h);return e.ip&&!e.apipa?{ip:e.ip,srv:good}:{err:'nx',srv:good}}
+  const h=VMS.find(x=>vmIs(x,q));if(!h||!registered(h))return{err:'nx',srv:good};const e=net(h);return e.ip&&!e.apipa?{ip:e.ip,srv:good}:{err:'nx',srv:good}}
 const reach=(a,b)=>{const x=net(a),y=net(b);return up(b)&&!!x.ip&&!!y.ip&&sameNet(x.ip,y.ip,x.mask||'255.255.255.0')&&sameNet(x.ip,y.ip,y.mask||'255.255.255.0')};
 
 /* ---------- AD ---------- */

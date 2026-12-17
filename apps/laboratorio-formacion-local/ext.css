@@ -103,3 +103,13 @@
 .exampop[hidden]{display:none}.exampop p{margin:0;color:var(--mut)}.exampop select{min-height:30px;margin-left:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .exb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .ct.rub{margin-top:6px;font-size:12.5px}.ct.rub td{padding:3px 4px}.ct.rub td:last-child{text-align:right;white-space:nowrap;font-weight:600}.ct.rub tr.ok td:first-child{color:var(--ok)}
+
+.enun{margin:4px 0 8px;font-size:12.5px;line-height:1.45;background:#f6f8fb;border:1px solid #e1e6ee;border-radius:6px;padding:4px 10px}.enun summary{cursor:pointer;font-weight:600;color:#1e395b}.enun p{margin:4px 0}.enun ul{margin:2px 0 4px;padding-left:18px}.enun li{list-style:disc;padding:0;margin:1px 0}.enun li::before{display:none}
+.win.uacw>.tb{display:none}.win.uacw>.wb{padding:0;background:#fff}.win.uacw .dbtns{background:#f0f0f0;margin:0;padding:10px 12px;border-top:1px solid #dfdfdf}
+.uac{background:#fff;flex:1;display:flex;flex-direction:column;min-height:0}.uach{background:#1f5fa8;color:#fff;padding:0 0 0 14px;font-size:13px;display:flex;align-items:center;justify-content:space-between;height:32px;cursor:default;flex:none}.uacx{border:0;background:transparent;color:#fff;width:44px;height:32px;font-size:12px}.uacx:hover{background:#e81123}
+.uacb{padding:10px 16px 12px;overflow:auto;flex:1}.uacb *{box-sizing:border-box}.uacq{font-size:17px;line-height:1.3;margin:2px 0 10px;color:#1b1f24}.uacapp{display:flex;gap:10px;align-items:center;margin-bottom:10px}.uacb .note{display:block;margin:6px 0}.uacb .inp{display:block;width:100%;max-width:100%;margin:6px 0 0}.uace{color:#c42b1c;margin-top:6px}
+.ctx .sub.fl{left:auto;right:100%}
+.screen .inp,.screen select.inp{box-sizing:border-box;max-width:100%}
+.win .btn{flex-shrink:0}.win .inp{min-width:0}
+.cwc{min-height:0}.cww{min-height:0;overflow:auto}.cw .wzf,.wz .wzf{flex:none}.smh .crumb{min-width:0;flex:0 1 auto}
+.smh .crumb{border:0;height:auto;padding:0;cursor:default;display:block;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.smh .sp{flex:0 0 4px}

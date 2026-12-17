@@ -2,7 +2,7 @@
 /* ================= hv: hipervisor, energía, instantáneas, red virtual, auditoría ================= */
 const HV={traffic:[]};
 const SNKEY='labFormacion3_snaps';
-const VSWITCH='LAN-Formacion (conmutador privado)';
+const VSWITCH='Red interna «intnet»';
 
 /* ---------- registro de eventos por máquina ---------- */
 HV.evt=(n,lvl,src,id,text,logn)=>{if(!S.hv||!S.hv[n])return;const L=S.hv[n].ev;L.unshift({t:Date.now(),lvl,src,id,msg:text,log:logn||(src==='PowerShell'?'Windows PowerShell':/^Microsoft-Windows-Security|^Seguridad/.test(src)?'Seguridad':src==='Laboratorio'||src==='MsiInstaller'?'Aplicación':'Sistema')});if(L.length>400)L.length=400};
@@ -45,7 +45,7 @@ HV.offHTML=n=>{const p=S.hv[n].power;return`<div class="vmoff"><div class="vmoff
 ACT.hvstart=c=>HV.start(c.n);
 
 /* ---------- red virtual: vNIC, ARP, rutas ---------- */
-HV.vnic=n=>{const e=net(n);return{name:'Ethernet0',sw:VSWITCH,mac:MAC[n],ip:e.ip||'',mask:e.mask||'',gw:e.gw||'',dns:dnsList(n),link:powered(n)&&S.screen[n]!=='boot'&&!S.m[n].nicOff,apipa:!!e.apipa,mode:S.m[n].mode}};
+HV.vnic=n=>{const e=net(n);return{name:'Ethernet',sw:VSWITCH,mac:MAC[n],ip:e.ip||'',mask:e.mask||'',gw:e.gw||'',dns:dnsList(n),link:powered(n)&&S.screen[n]!=='boot'&&!S.m[n].nicOff,apipa:!!e.apipa,mode:S.m[n].mode}};
 HV.arp=n=>{const me=net(n);if(!me.ip)return[];const L=[];
   VMS.forEach(h=>{if(h===n||!reach(n,h))return;const used=S.hv[n].arp.includes(h)||(h==='SRV1'&&S.m[n].domain&&!S.m[n].pend)||(S.dhcp.leases[n]&&S.dhcp.on===h)||(n===S.dhcp.on&&S.dhcp.leases[h]);if(used)L.push({ip:net(h).ip,mac:MAC[h].toLowerCase(),t:'dinámico'})});
   const bc=me.apipa?'169.254.255.255':me.mask?nIp(ipN(netOf(me.ip,me.mask))+Math.pow(2,32-maskLen(me.mask))-1):'';
@@ -122,5 +122,5 @@ HV.cliTraffic=(x,l,line,nl,er)=>{const words=String(line).trim().split(/\s+/);co
   if(l==='nslookup'||l==='resolve-dnsname'){const q=words.find((v,i)=>i>0&&!v.startsWith('-'));if(q)HV.dnsQ(x,q,!er&&!/timed out|agotó/.test(txt));return}
   if(l==='ipconfig'&&/\/release/i.test(line)&&S.dhcp.on&&S.dhcp.on!==x)HV.pkt('DHCP',x,S.dhcp.on,'DHCPRELEASE');
   if(/-ad/.test(l)&&l!=='add-computer'&&dc&&!er)HV.seq([['LDAP',x,dc,'ADWS (TCP 9389) · '+words[0]],['LDAP',dc,x,'respuesta '+(/^(new|set|add|remove|enable|disable|move)-/.test(l)?'modifyResponse success':'searchResEntry')]]);
-  if(l==='enter-pssession'&&!er){const t=words[words.length-1];const h=VMS.find(z=>lc(z)===lc(String(t).split('.')[0]));if(h)HV.seq([['Kerberos',x,dc||h,'TGS-REQ HTTP/'+lc(h)],['WinRM',x,h,'WS-Man (TCP 5985) sesión remota']])}
+  if(l==='enter-pssession'&&!er){const t=words[words.length-1];const h=VMS.find(z=>vmIs(z,lc(String(t).split('.')[0])));if(h)HV.seq([['Kerberos',x,dc||h,'TGS-REQ HTTP/'+lc(h)],['WinRM',x,h,'WS-Man (TCP 5985) sesión remota']])}
   if(l==='gpupdate'&&dc&&!er)HV.seq([['LDAP',x,dc,'búsqueda de GPO'],['SMB',x,dc,'\\\\'+S.forest+'\\SYSVOL']])};
