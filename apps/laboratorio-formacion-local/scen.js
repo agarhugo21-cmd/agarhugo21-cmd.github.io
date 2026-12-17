@@ -183,3 +183,17 @@ SCX.fit=()=>{const scr=document.querySelector('#screen');if(!scr)return;const sr
     if(dx||dy){m.style.left=(parseFloat(m.style.left||0)+dx)+'px';m.style.top=(parseFloat(m.style.top||0)+dy)+'px';const vm=UI.vm[S.cur];if(vm&&vm.ctx){vm.ctx.x+=dx;vm.ctx.y+=dy}}
     m.querySelectorAll('.sub').forEach(sb=>{sb.classList.remove('fl');sb.style.top='';const p=sb.parentElement.getBoundingClientRect();const b=sb.getBoundingClientRect();
       if(p.right+b.width>sr.right-2)sb.classList.add('fl');const h=b.height;const top=p.top-3;if(top+h>sr.bottom-2)sb.style.top=Math.max(sr.top-p.top,sr.bottom-2-h-p.top)+'px'})})};
+
+/* ---------- enunciados en grande ---------- */
+SCX.enun=k=>{const ch=checks();const all=k==='all';let cur=all?0:+k;document.querySelector('#enunOv')?.remove();
+  const ov=document.createElement('div');ov.id='enunOv';ov.className='enov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Enunciados del examen');
+  const draw=()=>{const tot=ch.reduce((a,c)=>a+c.s.reduce((b,x)=>b+x[2],0),0);
+    ov.innerHTML=`<div class="enbox"><div class="enhd"><div><b>Examen ASO (RA1) · Enunciados</b><small>Máquinas virtuales SRV1, SRV2 y CLIENTE en la red interna 172.16.25.0/24 · ${String(Math.round(tot*10)/10).replace('.',',')} puntos</small></div><button class="enx" data-encl aria-label="Cerrar">✕</button></div>
+    <div class="entabs">${ch.map((c,i)=>`<button data-ent="${i}" class="${i===cur?'on':''}">Ejercicio ${i+1}</button>`).join('')}<button data-ent="-1" class="${cur===-1?'on':''}">Todos</button></div>
+    <div class="enbody">${(cur===-1?ch.map((c,i)=>[c,i]):[[ch[cur],cur]]).map(([c,i])=>`<section><h2>${esc(c.t)}</h2>${c.e}<p class="enpts">Puntuación: ${c.s.map(x=>esc(x[1])).join(' · ')}</p></section>`).join('')}</div>
+    <div class="enft">${cur>0?`<button data-ent="${cur-1}">‹ Anterior</button>`:'<span></span>'}<button data-encl class="pri">Volver al laboratorio</button>${cur>=0&&cur<ch.length-1?`<button data-ent="${cur+1}">Siguiente ›</button>`:'<span></span>'}</div></div>`};
+  draw();document.body.appendChild(ov);ov.querySelector('.enx').focus();
+  ov.addEventListener('click',e=>{const t=e.target.closest('[data-ent]');if(t){cur=+t.dataset.ent;draw();ov.querySelector('.enbody').scrollTop=0;(ov.querySelector('.entabs .on')||ov).focus();return}if(e.target===ov||e.target.closest('[data-encl]'))ov.remove()});
+};
+document.addEventListener('keydown',e=>{const ov=document.querySelector('#enunOv');if(!ov)return;e.stopPropagation();if(e.key==='Escape'){e.preventDefault();ov.remove()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-enun]');if(b&&!b.closest('#screen')){e.preventDefault();e.stopPropagation();SCX.enun(b.dataset.enun)}},true);
