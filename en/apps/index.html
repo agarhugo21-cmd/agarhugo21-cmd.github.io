@@ -38,19 +38,18 @@
 <link rel="stylesheet" href="/fuentes/fuentes.css">
 <link rel="stylesheet" href="/estilos.css?v=202612091230">
 <style>
-.ia-note{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:18px 22px;border:1px solid #d97757;border-left-width:4px;border-radius:12px;background:rgba(217,119,87,.08)}
-.ia-note .ia-tag{font:600 12px var(--mono);letter-spacing:.08em;color:#f0a37f;border:1px solid #d97757;border-radius:6px;padding:5px 10px;white-space:nowrap}
-.ia-note p{color:var(--fg-2);font-size:15.5px;margin:0}
-.ia-note b{color:var(--fg);font-weight:600}
 .pj .media.lab{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#11202e,#0b121b);font:500 13px/1.7 var(--mono);color:#cfe0f2;padding:20px;text-align:left}
 .pj .media.lab pre{margin:0;white-space:pre-wrap}
 .pj .media.lab .c{color:var(--cyan)} .pj .media.lab .g{color:var(--up)} .pj .media.lab .d{color:#5d6d82}
 .badge.ia{border-color:#d97757;color:#f0a37f}
-@media (max-width:620px){.ia-note{grid-template-columns:minmax(0,1fr)}}
 .pj .media.lab{aspect-ratio:auto;min-height:220px;padding-top:58px}
-.ok-note{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:16px 22px;border:1px solid rgba(61,220,132,.55);border-left-width:4px;border-radius:12px;background:rgba(61,220,132,.07)}
+.ok-note{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;padding:16px 22px;border:1px solid rgba(61,220,132,.55);border-left-width:4px;border-radius:12px;background:rgba(61,220,132,.07)}
 .ok-note .ok-tag{font:600 12px var(--mono);letter-spacing:.08em;color:var(--up);border:1px solid rgba(61,220,132,.6);border-radius:6px;padding:5px 10px;white-space:nowrap}
 .ok-note p{color:var(--fg-2);font-size:15.5px;margin:0}.ok-note b{color:var(--fg);font-weight:600}
+.howto{margin-top:34px;padding:16px 0 0;border-top:1px solid var(--line,rgba(255,255,255,.12));max-width:860px}
+.howto h2{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2);margin:0 0 6px}
+.howto p{color:var(--fg-2);font-size:14.5px;margin:0}.howto b{color:var(--fg);font-weight:600}
+.ok-note details{margin-top:2px;grid-column:1/-1}.ok-note summary{cursor:pointer;color:var(--up);font-size:14px}.ok-note details p{margin-top:8px;font-size:14.5px}
 @media (max-width:620px){.ok-note{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -102,13 +101,9 @@
     <p class="crumb"><a href="/en/">← Back to the map</a></p>
     <h1 class="ay-h1">Practice apps</h1>
     <p class="intro">Interactive simulators I use to prepare the practical exams of my ASIR (network and systems administration) courses. The apps themselves are in Spanish.</p>
-    <div class="ia-note" role="note">
-      <span class="ia-tag">MY IDEA · BUILT WITH CLAUDE</span>
-      <p>These apps <b>come from my own creative idea</b>: I decided what they had to practise, based them on my class labs, and kept testing and improving them. They were built through the interface of <b>Claude, by Anthropic</b>, following my directions. They are practice simulations: they do not replace class notes or the teacher.</p>
-    </div>
     <div class="ok-note" role="note">
       <span class="ok-tag">✔ TESTED</span>
-      <p><b>They work 100%.</b> Checked on 17 December 2026: all 6 exercises of the ASO exam lab (RA1) can be completed and are graded correctly, with end-to-end automated tests, more than 1,300 random clicks without errors and a check of every window on large and mobile screens. The ACL lab, also checked on 16 December, correctly solves all 3,600 exercises tested across every level, plus 2,400 “Find the fault” tasks, and flags as wrong every one of the 6,000+ solutions with typical mistakes it was given (ACL in the wrong direction, no final <code>permit</code>…). No errors on desktop, tablet or mobile. Your progress is saved only in your own browser: everyone has their own and nobody sees anyone else's.</p>
+      <p><b>Thoroughly tested:</b> end-to-end automated tests and thousands of cases without errors, on desktop, tablet and mobile. Your progress is saved only in your own browser.</p><details><summary>See the test details</summary><p>Checked on 17 December 2026: all 6 exercises of the ASO exam lab (RA1) can be completed and are graded correctly, with end-to-end automated tests, more than 1,300 random clicks without errors and a check of every window on large and mobile screens. The ACL lab, also checked on 16 December, correctly solves all 3,600 exercises tested across every level, plus 2,400 “Find the fault” tasks, and flags as wrong every one of the 6,000+ solutions with typical mistakes it was given (ACL in the wrong direction, no final <code>permit</code>…). No errors on desktop, tablet or mobile. Your progress is saved only in your own browser: everyone has their own and nobody sees anyone else's.</p></details>
     </div>
     <div class="pjs">
       <article class="pj">
@@ -146,6 +141,10 @@
         </div>
       </article>
     </div>
+    <aside class="howto" aria-labelledby="howto-h">
+      <h2 id="howto-h">How they are made</h2>
+      <p>I designed them from my ASIR coursework labs: <b>I chose what to practise, prepared the scenarios and the typical mistakes, and checked them with automated tests</b>. To write the code I used Claude (Anthropic) as a development assistant. They are practice simulations and do not replace class notes or the teacher.</p>
+    </aside>
     <div id="opiniones"></div>
   </div>
 </section>
