@@ -140,11 +140,11 @@ $usuarios = <span class="kw">Import-Csv</span> usuarios.csv -Delimiter <span cla
 }</pre>
         </div>
         <div class="bd">
-          <p class="if-line">Gi0/3 · <b>up/up</b> · systems</p>
-          <h3>Systems lab</h3>
-          <p>Class labs with virtual machines in VirtualBox and VMware: an Active Directory domain on Windows Server and Linux servers running DHCP, DNS and web. The highlight is a PowerShell script that creates domain users from a CSV file and runs on its own as a scheduled task.</p>
-          <div class="nums"><div><b>10</b><span>users per run</span></div><div><b>1</b><span>scheduled task</span></div><div><b>5</b><span>fields per user</span></div></div>
-          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>PowerShell</span><span>Linux</span><span>VirtualBox</span><span>VMware</span></div>
+          <p class="if-line">Gi0/3 · <b>up/up</b> · systems · first-term final project</p>
+          <h3>Automated user creation with PowerShell and AI</h3>
+          <p>Final project for the first term of Operating Systems Administration. A PowerShell script reads a CSV file and creates the users in the Active Directory domain, with error handling, and runs on its own as a scheduled task. I prepared it with the help of AI (Claude): I checked every parameter it suggested and fixed whatever did not work.</p>
+          <div class="nums"><div><b>10</b><span>users per run</span></div><div><b>3</b><span>AI answers checked</span></div><div><b>1</b><span>scheduled task</span></div></div>
+          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>PowerShell</span><span>CSV</span><span>Scheduled tasks</span><span>AI, verified</span></div>
           <div class="acts"><button class="btn pri" type="button" data-open="ad-ps">See the script</button><a class="btn" href="/trabajos/hugo-gonzalez-alta-usuarios-ad-powershell.pdf" target="_blank" rel="noopener">Report (PDF in Spanish)</a></div>
         </div>
       </article>
@@ -687,7 +687,7 @@ K'    = <span class="kw">Cifrar</span>(PubB, K)        <span class="cm"># solo B
 
 <dialog id="dlg-ad-ps" aria-label="Creating Active Directory users with PowerShell">
   <div class="vw lab-vw">
-    <header><span>Creating Active Directory users with PowerShell · 2nd year ASIR</span><button class="x" type="button" data-close>Close ✕</button></header>
+    <header><span>Automated user creation with PowerShell and AI · First-term final project · Operating Systems Administration</span><button class="x" type="button" data-close>Close ✕</button></header>
     <div class="lab-dl">
       <div class="lab-big"><pre class="code" style="height:auto;max-height:75vh;border-radius:8px"><span class="cm"># CrearUsuarios.ps1 · alta de usuarios desde un CSV</span>
 <span class="kw">Import-Module</span> ActiveDirectory
@@ -719,7 +719,7 @@ $usuarios = <span class="kw">Import-Csv</span> -Path $ruta -Delimiter <span clas
   }
 }</pre></div>
       <div class="lab-info">
-        <p>2nd-year ASIR lab on the <code>Formacion.local</code> lab domain (Windows Server, 2016 functional level). Instead of creating users one by one, a script reads them from a CSV file and creates them all.</p>
+        <p>First-term final project for Operating Systems Administration (2nd year ASIR), on the <code>Formacion.local</code> lab domain (Windows Server, 2016 functional level). Instead of creating users one by one, a script reads them from a CSV file and creates them all.</p>
         <h4>What I did</h4>
         <ul><li>A user file in Excel (first name, surname, username, password and department) exported to CSV</li><li>A script with <code>Import-Csv</code>, a <code>foreach</code> loop and <code>New-ADUser</code>, with the parameters grouped in a hash table (splatting)</li><li>Error handling with <code>try / catch</code> and <code>-ErrorAction Stop</code>: a green message for each user created and a red one with the reason if it fails</li><li>Enabled accounts in the <code>Form</code> OU, forced to change their password at first sign-in</li><li>A scheduled task, <code>AltaUsuarios</code>, registered with <code>Register-ScheduledTask</code>: daily at 8:00 under the SYSTEM account, without storing the administrator password</li></ul>
         <h4>Problems and how I solved them</h4>
@@ -1090,7 +1090,7 @@ cp .env.example .env
     </div>
   </div>
 </dialog>
-<script src="/en/main.js?v=202612112030"></script>
+<script src="/en/main.js?v=202612181330"></script>
 <script src="/vigenere.js?v=202612030100"></script>
 <script src="/cookies.js?v=202612151300"></script>
 <script>
