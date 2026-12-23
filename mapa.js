@@ -77,7 +77,7 @@ svg.querySelectorAll('a.eq').forEach(function(a){var id=a.dataset.id;a.addEventL
 /* ---------- presentación ---------- */
 var intro=document.getElementById('intro'),caps=[].slice.call(intro.querySelectorAll('.cap')),barra=intro.querySelector('.avance i');
 caps.forEach(function(c){var n=0;(function w(e){[].slice.call(e.childNodes).forEach(function(x){if(x.nodeType===3){var f=document.createDocumentFragment();x.nodeValue.split(/(\s+)/).forEach(function(s){if(!s.trim()){f.appendChild(document.createTextNode(s));return;}var o=document.createElement('span'),i=document.createElement('span');o.className='pal';i.textContent=s;i.style.setProperty('--n',n++);o.appendChild(i);f.appendChild(o);});e.replaceChild(f,x);}else w(x);});})(c);});
-var FIN=2900;
+var FIN=2700;
 /* [instante, equipo al que mira la cámara, zoom] */
 var CAM=[[0,'core',4.4],[1250,'core',3.5],[FIN,null,1]];
 var LUZ={core:60,proyectos:1250,habilidades:1370,'sobre-mi':1490,ayuda:1610,contacto:1730,trayectoria:1850,consola:1970,apps:2090};
