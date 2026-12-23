@@ -97,8 +97,8 @@ function pinta(t){
   barra.style.transform='scaleX('+Math.min(1,t/FIN)+')';}
 function acaba(){enMarcha=false;pinta(FIN);cam.removeAttribute('transform');caps.forEach(function(c){c.classList.remove('on');c.classList.add('ido');});
   raiz.classList.remove('en-intro');raiz.classList.add('intro-fin','intro-lista');intro.setAttribute('aria-hidden','true');intro.inert=true;try{localStorage.setItem('presentacion','1');}catch(e){}}
-function paso(ts){if(!enMarcha)return;if(!t0)t0=ts;var t=ts-t0;if(t>=FIN){acaba();return;}pinta(t);requestAnimationFrame(paso);}
-function empieza(){scrollTo(0,0);raiz.classList.remove('intro-fin');raiz.classList.add('en-intro','intro-lista');intro.inert=false;intro.removeAttribute('aria-hidden');T=mira();t0=0;enMarcha=true;foco(null);pinta(0);requestAnimationFrame(paso);}
+function paso(ts){if(!enMarcha)return;var t=Math.max(0,ts-t0);if(t>=FIN){acaba();return;}pinta(t);requestAnimationFrame(paso);}
+function empieza(){scrollTo(0,0);raiz.classList.remove('intro-fin');raiz.classList.add('en-intro','intro-lista');intro.inert=false;intro.removeAttribute('aria-hidden');T=mira();t0=performance.now();enMarcha=true;foco(null);pinta(0);requestAnimationFrame(paso);}
 document.getElementById('saltar').addEventListener('click',acaba);
 document.getElementById('repetir').addEventListener('click',function(){empieza();document.getElementById('saltar').focus({preventScroll:true});});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&enMarcha)acaba();});
