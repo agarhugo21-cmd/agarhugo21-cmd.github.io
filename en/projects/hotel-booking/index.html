@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReservaHoteles: a web app on Docker · Hugo González García</title>
+<meta name="description" content="Databases exam project at Digitech FP: a website to search hotels by city, dates and rooms and book without ever going over a hotel's capacity. The code…">
+<meta property="og:title" content="ReservaHoteles: a web app on Docker · Hugo González García">
+<meta property="og:description" content="Databases exam project at Digitech FP: a website to search hotels by city, dates and rooms and book without ever going over a hotel's capacity. The code…">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://hugogonzalezgarcia.es/en/projects/hotel-booking/">
+<link rel="alternate" hreflang="es" href="https://hugogonzalezgarcia.es/proyectos/reserva-hoteles/">
+<link rel="alternate" hreflang="en" href="https://hugogonzalezgarcia.es/en/projects/hotel-booking/">
+<link rel="alternate" hreflang="x-default" href="https://hugogonzalezgarcia.es/proyectos/reserva-hoteles/">
+<meta name="author" content="Hugo González García">
+<meta name="robots" content="index, follow">
+<meta property="og:url" content="https://hugogonzalezgarcia.es/en/projects/hotel-booking/">
+<meta property="og:site_name" content="Hugo González García">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://hugogonzalezgarcia.es/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugo González García · Systems, networks and databases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hugogonzalezgarcia.es/og.png">
+<meta name="theme-color" content="#0a0f16">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hugo González García","url":"https://hugogonzalezgarcia.es/en/","image":"https://hugogonzalezgarcia.es/og.png",
+"jobTitle":"Network and Systems Administration (ASIR) student",
+"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},
+"alumniOf":[{"@type":"EducationalOrganization","name":"Digitech FP Madrid","url":"https://www.digitechfp.com"},{"@type":"EducationalOrganization","name":"Colegio Paula Frassinetti"}],
+"knowsAbout":["Cisco networks","OSPF","EIGRP","VLAN","Windows Server","Active Directory","Linux","MySQL","Oracle","Python","HTML","CSS","JavaScript"],
+"award":"ASTI Robotics Challenge 2026 finalist",
+"sameAs":["https://www.linkedin.com/in/hugo-gonz%C3%A1lez-garc%C3%ADa-54010b175/","https://github.com/agarhugo21-cmd"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="/estilos.css?v=202612232130">
+</head>
+<body class="pg-pj">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="host" href="/en/"><span class="led blink"></span><span><b>HUGO-R1</b><span class="full">#</span></span></a>
+    <ul class="nav" id="nav">
+      <li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="/en/about/"><small>10</small>about me</a></li>
+      <li><a href="/en/skills/"><small>20</small>skills</a></li>
+      <li><a href="/en/projects/" data-cur="1" class="on" aria-current="page"><small>30</small>projects</a></li>
+      <li><a href="/en/experience/"><small>40</small>experience</a></li>
+      <li><a href="/en/help/"><small>50</small>IT help</a></li>
+      <li><a href="/en/apps/"><small>60</small>apps</a></li>
+    </ul>
+    <span class="uptime" id="uptime">uptime ASIR: —</span>
+    <div class="bar-ctas">
+      <a class="lang-sw" href="/proyectos/reserva-hoteles/" hreflang="es" lang="es" title="Versión en español"><span>ES</span><span class="on">EN</span></a>
+      <a class="bar-link" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>CV ↓</a>
+      <a class="cta-sm" href="/en/contact/">Contact</a>
+    </div>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <div class="mnav-in">
+      <a style="--k:0" href="/en/about/"><small>10</small>About me</a>
+      <a style="--k:1" href="/en/skills/"><small>20</small>Skills</a>
+      <a style="--k:2" href="/en/projects/" data-cur="1" class="on" aria-current="page"><small>30</small>Projects</a>
+      <a style="--k:3" href="/en/experience/"><small>40</small>Experience</a>
+      <a style="--k:5" href="/en/help/"><small>50</small>IT help</a>
+      <a style="--k:5" href="/en/apps/"><small>60</small>Practice apps</a>
+      <a style="--k:6" href="/en/contact/"><small>99</small>Contact</a>
+      <div class="mnav-ctas" style="--k:7">
+        <a class="lang-sw m" href="/proyectos/reserva-hoteles/" hreflang="es" lang="es" title="Versión en español"><span>ES</span><span class="on">EN</span></a>
+        <a class="cta-sm" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>Download CV ↓</a>
+      </div>
+    </div>
+  </nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="page-top" id="proyecto">
+  <div class="wrap">
+    <p class="crumb"><a href="/en/projects/">← All projects</a></p>
+    <h1 class="ay-h1">ReservaHoteles: a web app on Docker</h1>
+    <p class="pj-ln">Databases · deployment</p>
+    <div class="pj-cab">
+      <div class="media">
+          <img src="/trabajos/hoteles-tarjeta.webp" alt="Search page of the ReservaHoteles app">
+          <span class="badge"><span class="led amber"></span>Docker</span>
+        </div>
+      <div class="bd">
+          <p>Databases exam project at Digitech FP: a website to search hotels by city, dates and rooms and book without ever going over a hotel's capacity. The code was generated with the help of AI; my part was getting it running, testing it and defending it in front of the teacher by explaining every process it carries out from start to finish.</p>
+          <div class="nums"><div><b>4</b><span>containers</span></div><div><b>4</b><span>API routes</span></div><div><b>1</b><span>procedure + trigger</span></div></div>
+          <div class="chips"><span>Docker Compose</span><span>Nginx</span><span>Flask</span><span>MySQL</span><span>REST API</span><span>Triggers</span></div>
+          <div class="acts"><a class="btn pri" href="#detalle">See how it works and deploy it</a><a class="btn" href="/trabajos/hoteles-app-hugo-gonzalez.zip" download>Download (ZIP)</a></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="pj-det" id="detalle">
+  <div class="wrap">
+    <h2 class="sr-only">Details</h2>
+
+    <div class="lab-dl">
+      <div class="lab-big" style="display:flex;flex-direction:column;gap:14px">
+        <img src="/trabajos/hoteles-buscador.webp" alt="Searching hotels by city, dates and rooms" loading="lazy" style="width:100%;height:auto;border-radius:8px">
+        <img src="/trabajos/hoteles-reserva.webp" alt="A hotel page with the total calculated and the booking confirmed" loading="lazy" style="width:100%;height:auto;border-radius:8px">
+        <pre class="code" style="height:auto;border-radius:8px">Navegador ─► Nginx :8080 ─┬─► web (HTML, CSS, JS)
+                          └─► /api/ ─► Flask + Gunicorn
+                                        └─► MySQL 8
+                                            ├ sp_crear_reserva
+                                            └ tr_auditoria_reservas</pre>
+      </div>
+      <div class="lab-info">
+        <p>Databases exam project. The application was generated with the help of AI and I presented it by answering the teacher's questions about the processes it carries out: from the moment a user searches until the booking is stored and audited.</p>
+        <h3>What it does</h3>
+        <ul><li><b>Search</b>: filters by city, dates and rooms, and hides hotels that have no space on those dates</li><li><b>Booking</b>: the <code>sp_crear_reserva</code> stored procedure checks occupancy day by day before inserting</li><li><b>Auditing</b>: the <code>tr_auditoria_reservas</code> trigger records every new booking with its date and time</li><li><b>Validation</b> in the browser, in the API and in the database: past dates, check-out before check-in, empty fields, non-existent hotel and no capacity</li></ul>
+        <h3>How to deploy it</h3>
+<pre class="code"><span class="cm"># 1. Descarga el ZIP, descomprímelo y entra en la carpeta</span>
+cd hoteles-app
+
+<span class="cm"># 2. Crea la configuración y cambia las contraseñas</span>
+cp .env.example .env
+
+<span class="cm"># 3. Arranca los contenedores</span>
+<span class="kw">docker compose</span> up -d --build
+
+<span class="cm"># 4. Abre http://localhost:8080</span>
+<span class="cm"># (opcional) phpMyAdmin en http://localhost:8081</span>
+<span class="kw">docker compose</span> --profile admin up -d</pre>
+        <p>All you need is Docker. The README in the ZIP explains every step, the <code>.env</code> variables, useful commands and what to do if something goes wrong.</p>
+        <h3>Ready for anyone to use</h3>
+        <ul><li>Passwords and ports in a <code>.env</code> file, and the app connects with its own user instead of root</li><li>MySQL is not exposed outside Docker and the data is kept in a volume</li><li>Backend served with Gunicorn and dependencies pinned to fixed versions</li><li>Fixed the availability calculation when a booking starts before the searched dates, and tested it with edge cases</li></ul>
+        <div class="acts"><a class="btn pri" href="/trabajos/hoteles-app-hugo-gonzalez.zip" download>Download the app (ZIP)</a></div>
+      </div>
+    </div>
+  
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="wrap">
+    <div class="cta-box">
+      <div><h2>Looking for an intern in systems or networks in Madrid?</h2><p>I am in my 2nd year of ASIR at Digitech FP Madrid and keen to apply all of this in a company. Let's talk.</p></div>
+      <div class="acts"><a class="btn pri" href="/en/contact/">Get in touch</a><a class="btn" href="/CV-Hugo-Gonzalez-Garcia-EN.pdf" download>Download CV</a></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Other projects"><div class="wrap"><a class="pg-prev" href="/en/projects/mysql-triggers/"><small>← Previous</small>Triggers for a shop</a><a class="pg-next" href="/en/projects/robotics-masters/"><small>Next →</small>Robotics Masters</a></div></nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/en/apps/">Practice apps</a> · <a href="/en/tools/">Subnet calculator</a> · <a href="/en/privacy/">Privacy and legal notice</a> · <a href="/en/privacy/#cookies" data-cookies>Cookies</a> · HUGO-R1 · all interfaces up</span></div></footer>
+
+
+<!-- código SQL -->
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/en/main.js?v=202612232130"></script>
+<script src="/cookies.js?v=202612151300"></script>
+<script>
+/* ---------- menú flotante, progreso y animaciones ---------- */
+(function(){
+  var bar=document.getElementById('bar'),prog=document.getElementById('progress'),btn=document.getElementById('menu-btn'),mnav=document.getElementById('mnav');
+  function onScroll(){var h=document.documentElement,y=h.scrollTop,m=h.scrollHeight-h.clientHeight;bar.classList.toggle('scrolled',y>12);prog.style.setProperty('--p',m>0?(y/m).toFixed(4):0);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');mnav.classList.toggle('open',o);}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true');});
+  mnav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  document.addEventListener('click',function(e){if(!bar.contains(e.target))setMenu(false);});
+  if('IntersectionObserver' in window){
+    var ml=[].slice.call(mnav.querySelectorAll('.mnav-in > a'));
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ml.forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',a.dataset.cur==='1'||h.slice(-(e.target.id.length+1))==='#'+e.target.id);});});},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var sel='main section .sec-head, main section h2, main section .intro, .lab, .ay-lead, .ay-card, .pj, .hop, .cert, .cc, .ay-biz, .ay-how, .ay-safe, .ay-cta, #contacto .ay-form, .term-wrap .screen';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return el.getBoundingClientRect().top>window.innerHeight*0.92;});
+  els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel);});el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.classList.add('rv');});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('in');ro.unobserve(el);
+    setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--i');},1400);}});},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){ro.observe(el);});
+})();
+
+/* ---------- menú v3: indicador deslizante y apertura al pasar el ratón ---------- */
+(function(){
+  var nav=document.getElementById("nav"),ind=nav&&nav.querySelector(".nav-ind");
+  if(ind){
+    var links=[].slice.call(nav.querySelectorAll("a"));
+    function go(a){if(!a){ind.style.opacity=0;return;}ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.parentNode.offsetLeft+"px)";ind.style.opacity=1;}
+    function active(){return nav.querySelector("a.on");}
+    links.forEach(function(a){a.addEventListener("mouseenter",function(){go(a);});a.addEventListener("focus",function(){go(a);});});
+    nav.addEventListener("mouseleave",function(){go(active());});
+    new MutationObserver(function(){if(!nav.matches(":hover"))go(active());}).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});
+    window.addEventListener("resize",function(){go(active());});
+  }
+  var bar=document.getElementById("bar"),btn=document.getElementById("menu-btn"),mnav=document.getElementById("mnav");
+  if(!bar||!btn||!mnav||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  var tm;
+  function open(o){btn.setAttribute("aria-expanded",o);btn.setAttribute("aria-label",o?"Close menu":"Open menu");mnav.classList.toggle("open",o);}
+  btn.addEventListener("mouseenter",function(){clearTimeout(tm);if(getComputedStyle(btn).display!=="none")open(true);});
+  mnav.addEventListener("mouseenter",function(){clearTimeout(tm);});
+  bar.addEventListener("mouseleave",function(){tm=setTimeout(function(){open(false);},250);});
+})();
+</script>
+<script src="/efectos.js?v=202611271308"></script>
+</body>
+</html>

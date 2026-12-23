@@ -54,22 +54,22 @@
   '@media (max-width:900px){#opiniones .op-grid{grid-template-columns:minmax(0,1fr)}}'+
   '#opiniones .op-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}'+
   '@media (max-width:520px){#opiniones .op-sum{grid-template-columns:minmax(0,1fr)}}'+
-  '#opiniones .op-s{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}'+
+  '#opiniones .op-s{padding:14px 16px;border:1px solid var(--line);border-radius:3px;background:var(--bg-2)}'+
   '#opiniones .op-s b{display:block;font:500 13.5px var(--mono);color:var(--fg-2);margin-bottom:4px}'+
   '#opiniones .op-s .op-avg{font:600 26px var(--body);color:var(--fg);margin-right:8px}'+
   '#opiniones .op-s small{color:var(--dim);font-size:13.5px}'+
   '#opiniones .stars{color:var(--amber);letter-spacing:2px;font-size:16px;white-space:nowrap}'+
   '#opiniones .stars i{font-style:normal;color:var(--line-2)}'+
   '#opiniones .op-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}'+
-  '#opiniones .op-tabs button{font:500 13.5px var(--mono);color:var(--fg-2);background:var(--panel);border:1px solid var(--line-2);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}'+
+  '#opiniones .op-tabs button{font:500 13.5px var(--mono);color:var(--fg-2);background:var(--panel);border:1px solid var(--line-2);border-radius:3px;padding:9px 14px;cursor:pointer;min-height:40px}'+
   '#opiniones .op-tabs button[aria-pressed="true"]{color:var(--bg);background:var(--cyan);border-color:var(--cyan)}'+
   '#opiniones .op-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}'+
-  '#opiniones .op-list li{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}'+
+  '#opiniones .op-list li{padding:16px 18px;border:1px solid var(--line);border-radius:3px;background:var(--bg-2)}'+
   '#opiniones .op-hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}'+
   '#opiniones .op-who{font-weight:600;color:var(--fg)}'+
   '#opiniones .op-meta{font:400 12.5px var(--mono);color:var(--dim);margin-top:2px}'+
   '#opiniones .op-txt{margin:10px 0 0;color:var(--fg-2);white-space:pre-line;overflow-wrap:anywhere}'+
-  '#opiniones .op-empty{margin:14px 0 0;padding:18px;border:1px dashed var(--line-2);border-radius:12px;color:var(--dim)}'+
+  '#opiniones .op-empty{margin:14px 0 0;padding:18px;border:1px dashed var(--line-2);border-radius:3px;color:var(--dim)}'+
   '#opiniones .ay-form h3{margin:0;font-size:22px}'+
   '#opiniones .op-note{margin:-6px 0 0;font-size:14px;color:var(--dim)}'+
   '#opiniones fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;min-width:0}'+

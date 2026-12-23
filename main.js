@@ -15,13 +15,13 @@ tick();setInterval(tick,30000);
 
 /* ---------- habilidades (niveles tomados de su CV en Notion) ---------- */
 var IFS=[
-  ['Gi0/1','Redes',['Packet Tracer','Cisco IOS','RIP','OSPF','EIGRP','VLAN e inter-VLAN','TCP/IP','Subnetting'],'solida',[['Red empresarial en Packet Tracer','/proyectos/#p4'],['Laboratorios de Packet Tracer','/proyectos/#laboratorios']]],
+  ['Gi0/1','Redes',['Packet Tracer','Cisco IOS','RIP','OSPF','EIGRP','VLAN e inter-VLAN','TCP/IP','Subnetting'],'solida',[['Red empresarial en Packet Tracer','/proyectos/red-empresarial/'],['Laboratorios de Packet Tracer','/proyectos/#laboratorios']]],
   ['Gi0/2','Hardware',['Montaje de equipos','Mantenimiento'],'solida'],
-  ['Gi0/3','Sistemas',['Windows Server','Active Directory','PowerShell','Linux','Usuarios y permisos'],'labs',[['Alta de usuarios con PowerShell e IA','/proyectos/#p5']]],
+  ['Gi0/3','Sistemas',['Windows Server','Active Directory','PowerShell','Linux','Usuarios y permisos'],'labs',[['Alta de usuarios con PowerShell e IA','/proyectos/alta-usuarios-powershell/']]],
   ['Gi0/4','Servicios',['DHCP','DNS','Servidor web'],'labs',[['Laboratorio examen ASO (RA1)','/apps/']]],
-  ['Gi0/5','Virtualización',['VirtualBox','VMware','Docker'],'labs',[['Alta de usuarios con PowerShell e IA','/proyectos/#p5'],['ReservaHoteles en Docker','/proyectos/#p6']]],
-  ['Gi0/6','Bases de datos',['MySQL','Oracle · visto en clase','MySQL Workbench','Triggers','Procedimientos y funciones'],'labs',[['Triggers para una tienda','/proyectos/#p3'],['ReservaHoteles','/proyectos/#p6']]],
-  ['Gi0/7','Desarrollo',['HTML','CSS','JavaScript','Python','Arduino'],'labs',[['La Casa Antigua 1899','/proyectos/#p2'],['Robotics Masters','/proyectos/#p1'],['Bots de Discord y Telegram (servicio gratuito)','/ayuda/#bots']]],
+  ['Gi0/5','Virtualización',['VirtualBox','VMware','Docker'],'labs',[['Alta de usuarios con PowerShell e IA','/proyectos/alta-usuarios-powershell/'],['ReservaHoteles en Docker','/proyectos/reserva-hoteles/']]],
+  ['Gi0/6','Bases de datos',['MySQL','Oracle · visto en clase','MySQL Workbench','Triggers','Procedimientos y funciones'],'labs',[['Triggers para una tienda','/proyectos/triggers-mysql/'],['ReservaHoteles','/proyectos/reserva-hoteles/']]],
+  ['Gi0/7','Desarrollo',['HTML','CSS','JavaScript','Python','Arduino'],'labs',[['La Casa Antigua 1899','/proyectos/#p2'],['Robotics Masters','/proyectos/robotics-masters/'],['Bots de Discord y Telegram (servicio gratuito)','/ayuda/#bots']]],
   ['Gi0/8','Ciberseguridad',['Nmap','VPN IPsec','Cisco ASA','RADIUS / AAA','Port security','Criptografía','PKI'],'labs',[['Laboratorios de ciberseguridad','/proyectos/#laboratorios'],['Seguridad y alta disponibilidad','/proyectos/#seguridad']]],
   ['Gi0/9','Cloud',['AWS','IAM','Amazon S3','Consola de AWS'],'aprendiendo',[['Laboratorios de AWS Skill Builder','/trayectoria/']]],
   ['Gi0/10','Idiomas',['Inglés B2'],'b2']
@@ -30,56 +30,6 @@ var tb=$('#if-body');
 if(!tb.children.length)IFS.forEach(function(r){var tr=document.createElement('tr');var LV={solida:['Base sólida','ok'],labs:['En prácticas y labs','lab'],aprendiendo:['Aprendiendo','new'],b2:['Nivel B2','ok']};var lv=LV[r[3]]||[r[3],'lab'];
   tr.innerHTML='<td class="port">'+r[0]+'</td><td class="area">'+r[1]+'</td><td><div class="chips">'+r[2].map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+'</div>'+(r[4]?'<p class="ev">Lo demuestro en: '+r[4].map(function(e){return '<a href="'+e[1]+'">'+esc(e[0])+'</a>';}).join(' · ')+'</p>':'')+'</td><td><span class="lvl '+lv[1]+'">'+lv[0]+'</span></td><td><span class="st"><span class="led"></span>connected</span></td>';
   tb.appendChild(tr);});
-
-/* ---------- topología de la portada ---------- */
-var NS='http://www.w3.org/2000/svg';
-var core={id:'core',x:260,y:240,w:150,h:64,t:'HUGO-R1',s:'core · 10.0.0.1'};
-var N=[
-  {id:'sobre-mi',x:86,y:64,t:'Sobre mí',s:'VLAN 10'},
-  {id:'habilidades',x:260,y:64,t:'Habilidades',s:'VLAN 20'},
-  {id:'proyectos',x:434,y:64,t:'Proyectos',s:'VLAN 30'},
-  {id:'trayectoria',x:434,y:240,t:'Trayectoria',s:'VLAN 40'},
-  {id:'ayuda',x:434,y:416,t:'Ayuda',s:'VLAN 50'},
-  {id:'apps',x:260,y:416,t:'Apps',s:'VLAN 60'},
-  {id:'contacto',x:86,y:416,t:'Contacto',s:'VLAN 99'},
-  {id:'consola',x:86,y:240,t:'Consola',s:'CLI'}
-];
-var gL=$('#links'),gP=$('#pkts'),gN=$('#nodes');
-function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
-var lines={};
-N.forEach(function(n){var l=el('line',{x1:core.x,y1:core.y,x2:n.x,y2:n.y,'class':'link'});gL.appendChild(l);lines[n.id]=l;});
-function drawNode(n,isCore){
-  var w=n.w||124,h=n.h||52,g=el('g',{'class':'node'+(isCore?' core':''),transform:'translate('+(n.x-w/2)+','+(n.y-h/2)+')'});
-  g.appendChild(el('rect',{width:w,height:h,rx:8}));
-  var led=el('circle',{cx:w-12,cy:12,r:3.5,fill:'#3ddc84'});g.appendChild(led);
-  var t=el('text',{x:14,y:isCore?34:24,'class':'ttl'});t.textContent=n.t;g.appendChild(t);
-  var s=el('text',{x:14,y:isCore?52:40,'class':'sub'});s.textContent=n.s;g.appendChild(s);
-  var host=g;
-  if(!isCore){host=el('a',{href:(n.id==='contacto'||n.id==='consola')?'#'+n.id:'/'+n.id+'/','aria-label':n.t+' ('+n.s+')'});
-    /* zona táctil invisible 16 px más ancha por cada lado: en el móvil el equipo se ve igual pero se pulsa mejor */
-    host.appendChild(el('rect',{'class':'hit',x:n.x-w/2-16,y:n.y-h/2-16,width:w+32,height:h+32,rx:12}));host.appendChild(g);
-    var go=function(){burst(n);setTimeout(function(){var d=document.getElementById(n.id);if(d&&(n.id==='contacto'||n.id==='consola'))d.scrollIntoView({behavior:reduce?'auto':'smooth'});else location.href='/'+n.id+'/';},reduce?0:380);};
-    host.addEventListener('click',function(e){e.preventDefault();go();});
-    host.addEventListener('mouseenter',function(){lines[n.id].classList.add('hot');});
-    host.addEventListener('mouseleave',function(){lines[n.id].classList.remove('hot');});}
-  gN.appendChild(host);
-}
-N.forEach(function(n){drawNode(n,false);});drawNode(core,true);
-
-var P=[];
-function spawn(n,out,fast){var c=el('circle',{r:fast?4.5:3,fill:out?'#47c6ff':'#ffb547'});gP.appendChild(c);
-  P.push({c:c,n:n,out:out,t:0,sp:fast?0.045:0.008+Math.random()*0.006});}
-function burst(n){for(var i=0;i<3;i++)setTimeout(function(){spawn(n,true,true);},i*90);}
-var last=0;
-function loop(ts){
-  if(ts-last>420&&P.length<16){last=ts;spawn(N[Math.floor(Math.random()*N.length)],Math.random()<.55,false);}
-  P=P.filter(function(p){p.t+=p.sp;var t=Math.min(1,p.t),a=p.out?{x:core.x,y:core.y}:p.n,b=p.out?p.n:{x:core.x,y:core.y};
-    p.c.setAttribute('cx',a.x+(b.x-a.x)*t);p.c.setAttribute('cy',a.y+(b.y-a.y)*t);
-    p.c.setAttribute('opacity',Math.sin(Math.PI*t).toFixed(2));
-    if(t>=1){p.c.remove();return false;}return true;});
-  if(!document.hidden)requestAnimationFrame(loop);
-}
-if(!reduce){requestAnimationFrame(loop);document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(loop);});}
 
 /* ---------- navegación activa ---------- */
 var navLinks=[].slice.call(document.querySelectorAll('#nav a'));
@@ -98,7 +48,9 @@ function show(){img.src='/asti-'+pad(k+1)+'.jpg';cnt.textContent=(k+1)+' / '+S;
 $('#prev').onclick=function(){k=(k+S-1)%S;show();};
 $('#next').onclick=function(){k=(k+1)%S;show();};
 $('#dlg-asti').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){k=(k+1)%S;show();}if(e.key==='ArrowLeft'){k=(k+S-1)%S;show();}});
-function openDlg(name){var d=document.getElementById('dlg-'+name);if(!d){location.href='/proyectos/?abrir='+name;return;}if(name==='asti'){k=0;show();}if(d.showModal)d.showModal();else d.setAttribute('open','');}
+/* cada proyecto tiene su página; los enlaces antiguos (?abrir=…) llevan a ella */
+var PAG={"asti-ficha":"/proyectos/robotics-masters/","redes":"/proyectos/red-empresarial/","ad-ps":"/proyectos/alta-usuarios-powershell/","sql":"/proyectos/triggers-mysql/","hoteles":"/proyectos/reserva-hoteles/"};
+function openDlg(name){if(PAG[name]&&!document.getElementById('dlg-'+name)){location.href=PAG[name];return;}var d=document.getElementById('dlg-'+name);if(!d){location.href='/proyectos/?abrir='+name;return;}if(name==='asti'){k=0;show();}if(d.showModal)d.showModal();else d.setAttribute('open','');}
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openDlg(b.dataset.open);});});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close();});});
 document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close();});});
@@ -187,7 +139,7 @@ C.subnet=function(arg){if(!arg){out('<span class="r">Uso:</span> subnet 192.168.
   }catch(e){out('<span class="r">% '+esc(e.message)+'</span>');}};
 var HELP={"whoami": "Muestra quién soy en dos líneas.", "show version": "Ficha rápida: estudios, idiomas y disponibilidad.", "show ip interface brief": "Mis áreas de conocimiento en formato de tabla de interfaces.", "show interfaces": "Cada área con sus tecnologías, su nivel y dónde lo demuestro.", "show inventory": "Proyectos, laboratorios y CV.", "proyectos": "Lista numerada de proyectos. Ábrelos con proyecto <n>.", "cv": "Descarga mi CV en PDF.", "subnet": "Calcula red, broadcast, hosts, máscara y wildcard. Ejemplo: subnet 10.0.0.0/30", "traceroute": "Mi trayectoria, salto a salto.", "certificaciones": "Cursos y logros con enlace para verificarlos.", "contacto": "Email, teléfono, LinkedIn y GitHub.", "ping hugo": "Comprueba si estoy disponible.", "history": "Lista de comandos que has escrito. Usa las flechas para repetirlos.", "clear": "Limpia la pantalla (también con Ctrl+L)."};
 C.robot=function(){out('<span class="c">'+"         .---------.\n         |  o   o  |   ( beep )\n         |   ___   |\n         '---|_|---'\n       .-----------.\n   [O]=|  ARDUINO  |=[O]\n   [O]=|  MEGA2560 |=[O]\n       '-----------'".replace(/</g,'&lt;')+'</span>\nFinalista del ASTI Robotics Challenge 2026 con Robotics Masters.\nRuedas mecanum: se mueve en cualquier dirección. Lo programé yo.');};
-var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">Si no se abre:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">abrir la web del restaurante</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/proyectos/#p5';},function(){location.href='/proyectos/#laboratorios';},function(){location.href='/proyectos/#seguridad';},function(){openDlg('hoteles');}];
+var PJ=[function(){openDlg('asti');},function(){window.open(REST_URL,'_blank','noopener');out('<span class="d">Si no se abre:</span> <a href="'+REST_URL+'" target="_blank" rel="noopener">abrir la web del restaurante</a>');},function(){openDlg('sql');},function(){openDlg('redes');},function(){location.href='/proyectos/alta-usuarios-powershell/';},function(){location.href='/proyectos/#laboratorios';},function(){location.href='/proyectos/#seguridad';},function(){openDlg('hoteles');}];
 function run(raw){var c=raw.trim().replace(/\s+/g,' ');echo(c);if(!c)return;var l=c.toLowerCase();
   if(c){hist.push(c);hi=hist.length;}
   var m=l.match(/^proyecto\s+(\d)$/);
@@ -212,5 +164,8 @@ scr.addEventListener('click',function(){if(!getSelection().toString())inp.focus(
 document.querySelectorAll('#quick button').forEach(function(b){b.addEventListener('click',function(){run(b.textContent);});});
 out('<span class="d">HUGO-R1 · Cisco-style IOS · conectado desde '+(location.hostname||'local')+'</span>');
 out('Bienvenido. Escribe <span class="c">help</span> para ver los comandos.');
-try{var ab=new URLSearchParams(location.search).get('abrir');if(ab&&document.getElementById('dlg-'+ab))setTimeout(function(){openDlg(ab);},400);}catch(e){}
+try{var ab=new URLSearchParams(location.search).get('abrir');if(ab&&PAG[ab])location.replace(PAG[ab]);else if(ab&&document.getElementById('dlg-'+ab))setTimeout(function(){openDlg(ab);},400);}catch(e){}
+
+/* ---------- contacto: cada vía es un puerto y al pasar por encima se conecta el cable ---------- */
+document.querySelectorAll('.cc').forEach(function(c){var s=document.createElement('span');s.className='jack';s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 54 60" width="54" height="60"><rect x="1" y="1" width="52" height="42" rx="2" fill="#24344a"/><path d="M8 8h38v28h-9v5H17v-5H8z" fill="#05080c"/><path d="M13 8v7M18 8v7M23 8v7M28 8v7M33 8v7M38 8v7" stroke="#ffb547" stroke-width="2"/><g class="enc"><rect x="13" y="16" width="28" height="24" rx="1" fill="#9fdcf7"/><rect x="21" y="36" width="12" height="28" fill="#47c6ff"/></g><rect x="4" y="38" width="7" height="4" class="lz"/></svg>';c.insertBefore(s,c.firstChild);});
 })();

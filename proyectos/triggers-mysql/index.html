@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Triggers para una tienda · Hugo González García</title>
+<meta name="description" content="Práctica final de bases de datos en MySQL. Diez triggers que mantienen solos la coherencia de los pedidos: copian precios, calculan subtotales y totales…">
+<meta property="og:title" content="Triggers para una tienda · Hugo González García">
+<meta property="og:description" content="Práctica final de bases de datos en MySQL. Diez triggers que mantienen solos la coherencia de los pedidos: copian precios, calculan subtotales y totales…">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://hugogonzalezgarcia.es/proyectos/triggers-mysql/">
+<link rel="alternate" hreflang="es" href="https://hugogonzalezgarcia.es/proyectos/triggers-mysql/">
+<link rel="alternate" hreflang="en" href="https://hugogonzalezgarcia.es/en/projects/mysql-triggers/">
+<link rel="alternate" hreflang="x-default" href="https://hugogonzalezgarcia.es/proyectos/triggers-mysql/">
+<meta name="author" content="Hugo González García">
+<meta name="robots" content="index, follow">
+<meta property="og:url" content="https://hugogonzalezgarcia.es/proyectos/triggers-mysql/">
+<meta property="og:site_name" content="Hugo González García">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://hugogonzalezgarcia.es/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugo González García · Sistemas, redes y bases de datos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hugogonzalezgarcia.es/og.png">
+<meta name="theme-color" content="#0a0f16">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hugo González García","url":"https://hugogonzalezgarcia.es/","image":"https://hugogonzalezgarcia.es/og.png",
+"jobTitle":"Estudiante de Administración de Sistemas Informáticos en Red (ASIR)",
+"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},
+"alumniOf":[{"@type":"EducationalOrganization","name":"Digitech FP Madrid","url":"https://www.digitechfp.com"},{"@type":"EducationalOrganization","name":"Colegio Paula Frassinetti"}],
+"knowsAbout":["Redes Cisco","OSPF","EIGRP","VLAN","Windows Server","Active Directory","Linux","MySQL","Oracle","Python","HTML","CSS","JavaScript"],
+"award":"Finalista ASTI Robotics Challenge 2026",
+"sameAs":["https://www.linkedin.com/in/hugo-gonz%C3%A1lez-garc%C3%ADa-54010b175/","https://github.com/agarhugo21-cmd"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="/estilos.css?v=202612232130">
+</head>
+<body class="pg-pj">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="host" href="/"><span class="led blink"></span><span><b>HUGO-R1</b><span class="full">#</span></span></a>
+    <ul class="nav" id="nav">
+      <li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="/sobre-mi/"><small>10</small>sobre mí</a></li>
+      <li><a href="/habilidades/"><small>20</small>habilidades</a></li>
+      <li><a href="/proyectos/" data-cur="1" class="on" aria-current="page"><small>30</small>proyectos</a></li>
+      <li><a href="/trayectoria/"><small>40</small>trayectoria</a></li>
+      <li><a href="/ayuda/"><small>50</small>ayuda IT</a></li>
+      <li><a href="/apps/"><small>60</small>apps</a></li>
+    </ul>
+    <span class="uptime" id="uptime">uptime ASIR: —</span>
+    <div class="bar-ctas">
+      <a class="lang-sw" href="/en/projects/mysql-triggers/" hreflang="en" lang="en" title="English version"><span class="on">ES</span><span>EN</span></a>
+      <a class="bar-link" href="/CV-Hugo-Gonzalez-Garcia.pdf" download>CV ↓</a>
+      <a class="cta-sm" href="/contacto/">Contacto</a>
+    </div>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menú">
+    <div class="mnav-in">
+      <a style="--k:0" href="/sobre-mi/"><small>10</small>Sobre mí</a>
+      <a style="--k:1" href="/habilidades/"><small>20</small>Habilidades</a>
+      <a style="--k:2" href="/proyectos/" data-cur="1" class="on" aria-current="page"><small>30</small>Proyectos</a>
+      <a style="--k:3" href="/trayectoria/"><small>40</small>Trayectoria</a>
+      <a style="--k:5" href="/ayuda/"><small>50</small>Ayuda informática</a>
+      <a style="--k:5" href="/apps/"><small>60</small>Apps de práctica</a>
+      <a style="--k:6" href="/contacto/"><small>99</small>Contacto</a>
+      <div class="mnav-ctas" style="--k:7">
+        <a class="lang-sw m" href="/en/projects/mysql-triggers/" hreflang="en" lang="en" title="English version"><span class="on">ES</span><span>EN</span></a>
+        <a class="cta-sm" href="/CV-Hugo-Gonzalez-Garcia.pdf" download>Descargar CV ↓</a>
+      </div>
+    </div>
+  </nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="page-top" id="proyecto">
+  <div class="wrap">
+    <p class="crumb"><a href="/proyectos/">← Todos los proyectos</a></p>
+    <h1 class="ay-h1">Triggers para una tienda</h1>
+    <p class="pj-ln">Bases de datos</p>
+    <div class="pj-cab">
+      <div class="media">
+<pre class="code" aria-label="Fragmento del trigger comprobar_stock"><span class="cm">-- Bloquea pedidos sin stock suficiente</span>
+<span class="kw">CREATE TRIGGER</span> comprobar_stock
+<span class="kw">BEFORE INSERT ON</span> detalle_pedidos
+<span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">DECLARE</span> stock_actual <span class="kw">INT</span>;
+  <span class="kw">SELECT</span> stock <span class="kw">INTO</span> stock_actual
+    <span class="kw">FROM</span> productos
+   <span class="kw">WHERE</span> id_producto = NEW.id_producto;
+  <span class="kw">IF</span> stock_actual &lt; NEW.cantidad <span class="kw">THEN</span>
+    <span class="kw">SIGNAL SQLSTATE</span> <span class="s">'45000'</span>
+      <span class="kw">SET</span> MESSAGE_TEXT = <span class="s">'Stock insuficiente'</span>;
+  <span class="kw">END IF</span>;
+<span class="kw">END</span> $</pre>
+        </div>
+      <div class="bd">
+          <p>Práctica final de bases de datos en MySQL. Diez triggers que mantienen solos la coherencia de los pedidos: copian precios, calculan subtotales y totales, descuentan y devuelven stock, bloquean ventas sin existencias y dejan registro de los cambios.</p>
+          <div class="nums"><div><b>10</b><span>triggers</span></div><div><b>3</b><span>tablas de registro</span></div></div>
+          <div class="chips"><span>MySQL</span><span>Triggers</span><span>SIGNAL</span><span>Auditoría</span></div>
+          <div class="acts"><a class="btn pri" href="#detalle">Leer el código</a><a class="btn" href="https://github.com/agarhugo21-cmd/mysql-triggers-tienda" target="_blank" rel="noopener">Repositorio en GitHub ↗</a></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="pj-det" id="detalle">
+  <div class="wrap">
+    <h2 class="sr-only">Detalle</h2>
+
+<pre class="code" style="max-height:74vh">
+<span class="cm">-- 1. Registrar cada cliente nuevo</span>
+<span class="kw">CREATE TRIGGER</span> insertar_cliente <span class="kw">AFTER INSERT ON</span> clientes <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">INSERT INTO</span> auditoria_general (tabla_afectada, operacion, descripcion)
+  <span class="kw">VALUES</span> (<span class="s">'clientes'</span>, <span class="s">'insert'</span>, CONCAT(<span class="s">'Se ha insertado el cliente: '</span>, NEW.nombre));
+<span class="kw">END</span> $
+
+<span class="cm">-- 2. Copiar el precio del producto al detalle del pedido</span>
+<span class="kw">CREATE TRIGGER</span> precio_producto <span class="kw">BEFORE INSERT ON</span> detalle_pedidos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">SET</span> NEW.precio_unitario = (<span class="kw">SELECT</span> precio <span class="kw">FROM</span> productos <span class="kw">WHERE</span> id_producto = NEW.id_producto);
+<span class="kw">END</span> $
+
+<span class="cm">-- 3. Calcular el subtotal</span>
+<span class="kw">CREATE TRIGGER</span> subtotal <span class="kw">BEFORE INSERT ON</span> detalle_pedidos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">SET</span> NEW.subtotal = NEW.cantidad * NEW.precio_unitario;
+<span class="kw">END</span> $
+
+<span class="cm">-- 4. Sumar la línea al total del pedido</span>
+<span class="kw">CREATE TRIGGER</span> actualizar_pedido <span class="kw">AFTER INSERT ON</span> detalle_pedidos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">UPDATE</span> pedidos <span class="kw">SET</span> total = total + NEW.subtotal <span class="kw">WHERE</span> id_pedido = NEW.id_pedido;
+<span class="kw">END</span> $
+
+<span class="cm">-- 5. Descontar el stock vendido</span>
+<span class="kw">CREATE TRIGGER</span> actualizar_stock <span class="kw">AFTER INSERT ON</span> detalle_pedidos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">UPDATE</span> productos <span class="kw">SET</span> stock = stock - NEW.cantidad <span class="kw">WHERE</span> id_producto = NEW.id_producto;
+<span class="kw">END</span> $
+
+<span class="cm">-- 6. Bloquear pedidos sin stock suficiente</span>
+<span class="kw">CREATE TRIGGER</span> comprobar_stock <span class="kw">BEFORE INSERT ON</span> detalle_pedidos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">DECLARE</span> stock_actual <span class="kw">INT</span>;
+  <span class="kw">SELECT</span> stock <span class="kw">INTO</span> stock_actual <span class="kw">FROM</span> productos <span class="kw">WHERE</span> id_producto = NEW.id_producto;
+  <span class="kw">IF</span> stock_actual &lt; NEW.cantidad <span class="kw">THEN</span>
+    <span class="kw">SIGNAL SQLSTATE</span> <span class="s">'45000'</span> <span class="kw">SET</span> MESSAGE_TEXT = <span class="s">'Stock insuficiente para realizar pedido'</span>;
+  <span class="kw">END IF</span>;
+<span class="kw">END</span> $
+
+<span class="cm">-- 7. Avisar cuando el stock baja del mínimo</span>
+<span class="kw">CREATE TRIGGER</span> aviso_stock_minimo <span class="kw">AFTER UPDATE ON</span> productos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">IF</span> NEW.stock &lt; NEW.stock_minimo <span class="kw">THEN</span>
+    <span class="kw">INSERT INTO</span> aviso_stock (id_producto, mensaje)
+    <span class="kw">VALUES</span> (NEW.id_producto, CONCAT(<span class="s">'El producto '</span>, NEW.nombre, <span class="s">' tiene stock bajo: '</span>, NEW.stock));
+  <span class="kw">END IF</span>;
+<span class="kw">END</span> $
+
+<span class="cm">-- 8. Guardar el historial de precios</span>
+<span class="kw">CREATE TRIGGER</span> cambio_precio <span class="kw">AFTER UPDATE ON</span> productos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">IF</span> OLD.precio &lt;&gt; NEW.precio <span class="kw">THEN</span>
+    <span class="kw">INSERT INTO</span> auditoria_precios (id_producto, precio_anterior, precio_nuevo, fecha_cambio)
+    <span class="kw">VALUES</span> (NEW.id_producto, OLD.precio, NEW.precio, NOW());
+  <span class="kw">END IF</span>;
+<span class="kw">END</span> $
+
+<span class="cm">-- 9. Recalcular el total al borrar una línea</span>
+<span class="kw">CREATE TRIGGER</span> recalcular_pedido <span class="kw">AFTER DELETE ON</span> detalle_pedidos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">UPDATE</span> pedidos
+     <span class="kw">SET</span> total = (<span class="kw">SELECT</span> IFNULL(SUM(subtotal), 0) <span class="kw">FROM</span> detalle_pedidos <span class="kw">WHERE</span> id_pedido = OLD.id_pedido)
+   <span class="kw">WHERE</span> id_pedido = OLD.id_pedido;
+<span class="kw">END</span> $
+
+<span class="cm">-- 10. Devolver el stock al borrar una línea</span>
+<span class="kw">CREATE TRIGGER</span> devolver_stock <span class="kw">AFTER DELETE ON</span> detalle_pedidos <span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">UPDATE</span> productos <span class="kw">SET</span> stock = stock + OLD.cantidad <span class="kw">WHERE</span> id_producto = OLD.id_producto;
+<span class="kw">END</span> $
+</pre>
+  
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="wrap">
+    <div class="cta-box">
+      <div><h2>¿Buscas a alguien para prácticas de sistemas o redes en Madrid?</h2><p>Estudio 2.º de ASIR en Digitech FP Madrid y tengo ganas de aplicar todo esto en una empresa. Hablemos.</p></div>
+      <div class="acts"><a class="btn pri" href="/contacto/">Contactar</a><a class="btn" href="/CV-Hugo-Gonzalez-Garcia.pdf" download>Descargar CV</a></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Otros proyectos"><div class="wrap"><a class="pg-prev" href="/proyectos/alta-usuarios-powershell/"><small>← Anterior</small>Alta automática de usuarios con PowerShell e IA</a><a class="pg-next" href="/proyectos/reserva-hoteles/"><small>Siguiente →</small>ReservaHoteles: app web en Docker</a></div></nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/apps/">Apps de práctica</a> · <a href="/herramientas/">Calculadora de subredes</a> · <a href="/privacidad/">Privacidad y aviso legal</a> · <a href="/privacidad/#cookies" data-cookies>Cookies</a> · HUGO-R1 · todas las interfaces up</span></div></footer>
+
+
+<!-- código SQL -->
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/main.js?v=202612232130"></script>
+<script src="/cookies.js?v=202612151300"></script>
+<script>
+/* ---------- menú flotante, progreso y animaciones ---------- */
+(function(){
+  var bar=document.getElementById('bar'),prog=document.getElementById('progress'),btn=document.getElementById('menu-btn'),mnav=document.getElementById('mnav');
+  function onScroll(){var h=document.documentElement,y=h.scrollTop,m=h.scrollHeight-h.clientHeight;bar.classList.toggle('scrolled',y>12);prog.style.setProperty('--p',m>0?(y/m).toFixed(4):0);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setMenu(o){btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mnav.classList.toggle('open',o);}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true');});
+  mnav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  document.addEventListener('click',function(e){if(!bar.contains(e.target))setMenu(false);});
+  if('IntersectionObserver' in window){
+    var ml=[].slice.call(mnav.querySelectorAll('.mnav-in > a'));
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ml.forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',a.dataset.cur==='1'||h.slice(-(e.target.id.length+1))==='#'+e.target.id);});});},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var sel='main section .sec-head, main section h2, main section .intro, .lab, .ay-lead, .ay-card, .pj, .hop, .cert, .cc, .ay-biz, .ay-how, .ay-safe, .ay-cta, #contacto .ay-form, .term-wrap .screen';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return el.getBoundingClientRect().top>window.innerHeight*0.92;});
+  els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel);});el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.classList.add('rv');});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('in');ro.unobserve(el);
+    setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--i');},1400);}});},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){ro.observe(el);});
+})();
+
+/* ---------- menú v3: indicador deslizante y apertura al pasar el ratón ---------- */
+(function(){
+  var nav=document.getElementById("nav"),ind=nav&&nav.querySelector(".nav-ind");
+  if(ind){
+    var links=[].slice.call(nav.querySelectorAll("a"));
+    function go(a){if(!a){ind.style.opacity=0;return;}ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.parentNode.offsetLeft+"px)";ind.style.opacity=1;}
+    function active(){return nav.querySelector("a.on");}
+    links.forEach(function(a){a.addEventListener("mouseenter",function(){go(a);});a.addEventListener("focus",function(){go(a);});});
+    nav.addEventListener("mouseleave",function(){go(active());});
+    new MutationObserver(function(){if(!nav.matches(":hover"))go(active());}).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});
+    window.addEventListener("resize",function(){go(active());});
+  }
+  var bar=document.getElementById("bar"),btn=document.getElementById("menu-btn"),mnav=document.getElementById("mnav");
+  if(!bar||!btn||!mnav||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  var tm;
+  function open(o){btn.setAttribute("aria-expanded",o);btn.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú");mnav.classList.toggle("open",o);}
+  btn.addEventListener("mouseenter",function(){clearTimeout(tm);if(getComputedStyle(btn).display!=="none")open(true);});
+  mnav.addEventListener("mouseenter",function(){clearTimeout(tm);});
+  bar.addEventListener("mouseleave",function(){tm=setTimeout(function(){open(false);},250);});
+})();
+</script>
+<script src="/efectos.js?v=202611271308"></script>
+</body>
+</html>
