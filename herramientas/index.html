@@ -35,7 +35,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612240600">
+<link rel="stylesheet" href="/estilos.css?v=202612241300">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -97,10 +97,10 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/apps/">Apps de práctica</a> · <a href="/herramientas/">Calculadora de subredes</a> · <a href="/privacidad/">Privacidad y aviso legal</a> · <a href="/privacidad/#cookies" data-cookies>Cookies</a> · HUGO-R1 · todas las interfaces up</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/apps/">Apps de práctica</a> · <a href="/herramientas/">Calculadora de subredes</a> · <a href="/privacidad/">Privacidad y aviso legal</a> · <a href="/privacidad/#cookies" data-cookies>Cookies</a></span></div></footer>
 
 <script src="/subred.js?v=202612042350"></script>
-<script src="/main.js?v=202612240600"></script>
+<script src="/main.js?v=202612241300"></script>
 <script src="/cookies.js?v=202612151300"></script>
 <script>
 /* ---------- menú flotante, progreso y animaciones ---------- */
@@ -118,13 +118,6 @@
     var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ml.forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',a.dataset.cur==='1'||h.slice(-(e.target.id.length+1))==='#'+e.target.id);});});},{rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
   }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  var sel='main section .sec-head, main section h2, main section .intro, .ay-lead, .ay-card, .pj, .hop, .cert, .cc, .ay-biz, .ay-how, .ay-safe, .ay-cta, #contacto .ay-form, .term-wrap .screen';
-  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return el.getBoundingClientRect().top>window.innerHeight*0.92;});
-  els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel);});el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.classList.add('rv');});
-  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('in');ro.unobserve(el);
-    setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--i');},1400);}});},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){ro.observe(el);});
 })();
 
 /* ---------- menú v3: indicador deslizante y apertura al pasar el ratón ---------- */

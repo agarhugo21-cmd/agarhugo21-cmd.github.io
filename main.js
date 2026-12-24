@@ -60,17 +60,6 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
   try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar';},1800);},sel);}catch(x){sel();}
 });});
 
-/* ---------- ping en contacto ---------- */
-var pingBox=$('#ping'),pinged=false;
-function runPing(){if(pinged)return;pinged=true;
-  var lines=['HUGO-R1# ping agarhugo21@gmail.com','Type escape sequence to abort.','Sending 5, 100-byte ICMP Echos, timeout is 2 seconds:'],i=0;
-  function add(h){var d=document.createElement('div');d.innerHTML=h;pingBox.appendChild(d);}
-  lines.forEach(function(l){add(esc(l));});
-  var row=document.createElement('div');row.className='g';pingBox.appendChild(row);
-  var n=0,iv=setInterval(function(){row.textContent+='!';n++;if(n===5){clearInterval(iv);add('Success rate is <span class="g">100 percent (5/5)</span>, round-trip min/avg/max = 1/2/4 ms');}},reduce?0:260);
-}
-if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){runPing();o.disconnect();}},{threshold:.4}).observe(pingBox);}else runPing();
-
 /* ---------- consola interactiva ---------- */
 var scr=$('#screen'),inp=$('#cmd'),form=$('#prompt'),hist=[],hi=0;
 function out(h,cls){var d=document.createElement('div');d.className='ln'+(cls?' '+cls:'');d.innerHTML=h;scr.appendChild(d);scr.scrollTop=scr.scrollHeight;}
@@ -163,4 +152,8 @@ document.querySelectorAll('#quick button').forEach(function(b){b.addEventListene
 out('<span class="d">HUGO-R1 · Cisco-style IOS · conectado desde '+(location.hostname||'local')+'</span>');
 out('Bienvenido. Escribe <span class="c">help</span> para ver los comandos.');
 try{var ab=new URLSearchParams(location.search).get('abrir');if(ab&&document.getElementById('dlg-'+ab))setTimeout(function(){openDlg(ab);},400);}catch(e){}
+
+/* si un enlace apunta a algo plegado, se abre */
+function abreHash(){var t=location.hash&&document.getElementById(location.hash.slice(1)),d=t&&t.closest('details:not([open])');if(d){d.open=true;t.scrollIntoView();}}
+addEventListener('hashchange',abreHash);abreHash();
 })();

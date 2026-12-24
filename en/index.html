@@ -36,7 +36,7 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612240600">
+<link rel="stylesheet" href="/estilos.css?v=202612241300">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,15 +105,33 @@
       <p class="ficha-t" aria-hidden="true"><span class="led"></span><b>HUGO-R1#</b> show summary</p>
       <dl>
         <div><dt>Looking for</dt><dd>Internship, dual training or junior role</dd></div>
-        <div><dt>Practice</dt><dd><a href="/en/projects/#laboratorios">10 Packet Tracer labs</a> and <a href="/en/projects/#seguridad">6 in cybersecurity</a></dd></div>
-        <div><dt>Available</dt><dd><b>From March 2027</b></dd></div>
+        <div><dt>Certificate</dt><dd><a href="https://www.credly.com/badges/9e4b54c9-1e8d-414b-a5e9-50c37e8c5df9" target="_blank" rel="noopener">Introduction to Cybersecurity, by Cisco</a></dd></div>
         <div><dt>Where</dt><dd>Madrid, on-site or hybrid</dd></div>
-        <div><dt>Studies</dt><dd>2nd year of ASIR at Digitech FP</dd></div>
         <div><dt>Award</dt><dd><a href="/en/projects/#p1">ASTI Robotics 2026 finalist</a></dd></div>
         <div><dt>Languages</dt><dd>English B2</dd></div>
         <div><dt>Driving licence</dt><dd>B</dd></div>
       </dl>
     </div>
+  </div>
+</section>
+
+<!-- VLAN 30 · destacados -->
+<section id="destacados">
+  <div class="wrap">
+    <div class="sec-head"><span class="vlan">VLAN 30</span><span class="subnet">10.0.30.0/24 · projects</span></div>
+    <h2>Three pieces of work that represent me</h2>
+    <div class="dss">
+      <article class="ds"><p class="ds-k">Systems</p><h3>Automated user creation</h3>
+        <dl><div><dt>Problem</dt><dd>Adding employees one by one is slow and lets mistakes in.</dd></div><div><dt>What I did</dt><dd>A PowerShell script that reads the list, creates the accounts in Active Directory and warns if anything fails.</dd></div><div class="ok"><dt>Result</dt><dd>10 users created on the first run, and the process scheduled to repeat daily.</dd></div></dl>
+        <a class="btn" href="/en/projects/?abrir=ad-ps" aria-label="See the details: Automated user creation">See the details</a></article>
+      <article class="ds"><p class="ds-k">Networks</p><h3>Fixing a VPN between three sites</h3>
+        <dl><div><dt>Problem</dt><dd>Three simulated offices that could not communicate securely.</dd></div><div><dt>What I did</dt><dd>I found an unconfigured router, mismatched parameters and missing routes.</dd></div><div class="ok"><dt>Result</dt><dd>The encrypted tunnels between sites were left working.</dd></div></dl>
+        <a class="btn" href="/en/projects/?abrir=lab-vpn" aria-label="See the details: Fixing a VPN between three sites">See the details</a></article>
+      <article class="ds"><p class="ds-k">Teamwork</p><h3>ASTI Robotics Challenge finalist</h3>
+        <dl><div><dt>Problem</dt><dd>Building a robot able to get through eight different challenges.</dd></div><div><dt>What I did</dt><dd>There were two of us: I programmed the robot, its autonomous modes and the controller driving.</dd></div><div class="ok"><dt>Result</dt><dd>We reached the Grand Final having spent €174.81 of the €250 budget.</dd></div></dl>
+        <a class="btn" href="/en/projects/?abrir=asti-ficha" aria-label="See the details: ASTI Robotics Challenge finalist">See the details</a></article>
+    </div>
+    <p class="ds-all"><a class="btn pri" href="/en/projects/">See all projects</a></p>
   </div>
 </section>
 
@@ -156,7 +174,6 @@
       <div class="sec-head"><span class="vlan">VLAN 99</span><span class="subnet">10.0.99.0/24 · management</span></div>
       <h2>Shall we talk<span>?</span></h2>
       <p class="intro">Looking for someone for an internship or a junior role in systems, networks or support? Or do you need help with your computer or phone? Get in touch however suits you best.</p>
-      <div class="ping" id="ping" aria-live="polite"></div>
       <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">
         <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><div class="lab">Email</div><div class="val" id="mail">agarhugo21@gmail.com</div></div><button type="button" data-copy="mail">Copy</button></div>
         <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><div class="lab">Phone</div><div class="val" id="tel">+34 620 591 880</div></div><button type="button" data-copy="tel">Copy</button></div>
@@ -171,11 +188,11 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/en/apps/">Practice apps</a> · <a href="/en/tools/">Subnet calculator</a> · <a href="/en/privacy/">Privacy and legal notice</a> · <a href="/en/privacy/#cookies" data-cookies>Cookies</a> · HUGO-R1 · all interfaces up</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/en/apps/">Practice apps</a> · <a href="/en/tools/">Subnet calculator</a> · <a href="/en/privacy/">Privacy and legal notice</a> · <a href="/en/privacy/#cookies" data-cookies>Cookies</a></span></div></footer>
 
 <script src="/subred.js?v=202612042350"></script>
-<script src="/mapa.js?v=202612240600"></script>
-<script src="/en/main.js?v=202612240600"></script>
+<script src="/mapa.js?v=202612241300"></script>
+<script src="/en/main.js?v=202612241300"></script>
 <script src="/cookies.js?v=202612151300"></script>
 <script>
 /* ---------- menú flotante, progreso y animaciones ---------- */
@@ -193,13 +210,6 @@
     var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ml.forEach(function(a){var h=a.getAttribute('href');a.classList.toggle('on',a.dataset.cur==='1'||h.slice(-(e.target.id.length+1))==='#'+e.target.id);});});},{rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
   }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  var sel='main section .sec-head, main section h2, main section .intro, .ay-lead, .ay-card, .pj, .hop, .cert, .cc, .ay-biz, .ay-how, .ay-safe, .ay-cta, #contacto .ay-form, .term-wrap .screen';
-  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return el.getBoundingClientRect().top>window.innerHeight*0.92;});
-  els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel);});el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.classList.add('rv');});
-  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add('in');ro.unobserve(el);
-    setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--i');},1400);}});},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){ro.observe(el);});
 })();
 
 /* ---------- menú v3: indicador deslizante y apertura al pasar el ratón ---------- */
@@ -223,6 +233,5 @@
   bar.addEventListener("mouseleave",function(){tm=setTimeout(function(){open(false);},250);});
 })();
 </script>
-<script src="/efectos.js?v=202611271308"></script>
 </body>
 </html>
