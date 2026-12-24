@@ -35,17 +35,18 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2347c6ff'/%3E%3Ccircle cx='6' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='26' cy='8' r='2.5' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='27' r='2.5' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
-<link rel="stylesheet" href="/estilos.css?v=202612232130">
+<link rel="stylesheet" href="/estilos.css?v=202612240330">
 </head>
 <body>
 <script>
-/* presentación: solo en ordenador, solo la primera vez y nunca más de 3 segundos */
-(function(){var r=document.documentElement,v=false;try{v=localStorage.getItem('presentacion')==='1';}catch(e){}
-if(!v&&!location.hash&&matchMedia('(min-width:981px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('en-intro');setTimeout(function(){if(!r.classList.contains('intro-lista'))r.classList.remove('en-intro');},4000);}})();
+/* presentación: solo en ordenador, al llegar a la web desde fuera; no se repite si ya se vio hace menos de 10 minutos ni al volver desde otra página de la web */
+(function(){var r=document.documentElement,n=(performance.getEntriesByType('navigation')[0]||{}).type,dentro=n!=='reload'&&document.referrer.indexOf(location.origin+'/')===0,hace=Infinity;
+try{hace=Date.now()-(+localStorage.getItem('presentacion-vista')||0);}catch(e){}
+if(n!=='back_forward'&&!dentro&&!(hace>=0&&hace<600000)&&!location.hash&&matchMedia('(min-width:981px)').matches){r.classList.add('en-intro');try{localStorage.setItem('presentacion-vista',Date.now());}catch(e){}setTimeout(function(){if(!r.classList.contains('intro-lista'))r.classList.remove('en-intro');},4000);}})();
 </script>
 <div id="intro" role="region" aria-label="Presentación"><div class="cine a"></div>
-<p class="cap" data-de="80" data-a="1500"><span class="chi">Hola, soy</span>Hugo González <span class="con">García</span></p>
-<p class="cap" data-de="1580" data-a="2600">Bienvenido a mi página web.</p>
+<p class="cap" data-de="80" data-a="2300"><span class="chi">Hola, soy</span>Hugo González <span class="con">García</span></p>
+<p class="cap" data-de="2420" data-a="4400">Bienvenido a mi página web.</p>
 <div class="cine b"><div class="avance"><i></i></div><button type="button" id="saltar">Saltar</button></div></div>
 <a class="skip" href="#main">Saltar al contenido</a>
 
@@ -91,36 +92,37 @@ if(!v&&!location.hash&&matchMedia('(min-width:981px)').matches&&!matchMedia('(pr
 <!-- ===================== PORTADA ===================== -->
 <section class="hero" id="inicio" style="padding-block:0">
 <svg id="mapa" role="group" aria-label="Mapa de la web como una red de equipos. Cada equipo lleva a una sección."></svg>
-<div class="pie"><span id="mapa-info">Pulsa un equipo para abrir su página.</span><button type="button" id="repetir"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z" fill="currentColor"/></svg>Ver la presentación</button></div>
+<div class="pie"><span id="mapa-info">Pulsa un equipo para abrir su página.</span></div>
 <div class="wrap"><div class="txt">
-      <p class="status avail"><span class="led"></span><span>Disponible para prácticas FCT, dual o puesto junior · Madrid · presencial o híbrido · <b>desde marzo de 2027</b></span></p>
+      <p class="status avail"><span class="led"></span><span><b>Disponible desde marzo de 2027</b></span></p>
       <h1 class="rise">Hugo González<span class="l2">García</span></h1>
       <p class="role">Estudiante de 2.º de ASIR<i aria-hidden="true"></i><span class="sr-only">, </span>Sistemas<i aria-hidden="true"></i><span class="sr-only">, </span>Redes<i aria-hidden="true"></i><span class="sr-only">, </span>Soporte</p>
-      <p class="lede">Estudio ASIR en <a href="https://www.digitechfp.com" target="_blank" rel="noopener">Digitech FP</a> Madrid. Configuro redes Cisco (VLAN, OSPF, ACL, VPN IPsec), administro Windows Server con Active Directory (con altas automatizadas en PowerShell) y Linux, y trabajo con MySQL.</p>
-      <ul class="proofs" aria-label="Lo que puedes comprobar"><li><a href="/proyectos/#laboratorios">10 labs de Packet Tracer</a></li><li><a href="/proyectos/#seguridad">6 trabajos de ciberseguridad</a></li><li><a href="/proyectos/robotics-masters/">Finalista ASTI Robotics 2026</a></li><li><a href="/ayuda/#empresas">Soporte a usuarios reales</a></li></ul>
+      <p class="lede">Me gusta entender cómo funcionan las redes y los sistemas por dentro: montarlos, romperlos en el laboratorio y volver a dejarlos funcionando. Estudio en <a href="https://www.digitechfp.com" target="_blank" rel="noopener">Digitech FP</a> Madrid, practico con Cisco, Windows Server, Linux y MySQL, y busco mi primera experiencia en una empresa.</p>
       <div class="hero-ctas">
         <a class="btn pri" href="/CV-Hugo-Gonzalez-Garcia.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar CV (PDF)</a>
-        <a class="btn" href="/proyectos/">Ver proyectos técnicos <span aria-hidden="true">→</span></a>
         <a class="btn" href="#contacto">Contactar</a>
       </div>
       </div></div>
 </section>
 
-<!-- resumen para RR. HH. -->
+<!-- VLAN 1 · resumen -->
 <section id="resumen">
   <div class="wrap">
-    <h2>Lo que necesitas saber</h2>
-    <dl class="datos">
-      <div class="clave"><dt>Disponible</dt><dd>Desde marzo de 2027</dd></div>
-      <div><dt>Busco</dt><dd>Prácticas FCT, dual o puesto junior</dd></div>
-      <div><dt>Área</dt><dd>Sistemas, redes o soporte</dd></div>
-      <div><dt>Dónde</dt><dd>Madrid, presencial o híbrido</dd></div>
-      <div><dt>Estudios</dt><dd>2.º de ASIR en Digitech FP (2025-2027)</dd></div>
-      <div><dt>Logro</dt><dd>Finalista del ASTI Robotics Challenge 2026</dd></div>
-      <div><dt>Idiomas</dt><dd>Inglés B2</dd></div>
-      <div><dt>Carnet de conducir</dt><dd>B</dd></div>
-    </dl>
-    <div class="res-ctas"><a class="btn pri" href="/CV-Hugo-Gonzalez-Garcia.pdf" download>Descargar CV (PDF)</a><a class="btn" href="/contacto/">Escríbeme</a></div>
+    <div class="sec-head"><span class="vlan">VLAN 1</span><span class="subnet">10.0.1.0/24 · resumen</span></div>
+    <h2>En resumen</h2>
+    <div class="ficha-r">
+      <p class="ficha-t" aria-hidden="true"><span class="led"></span><b>HUGO-R1#</b> show resumen</p>
+      <dl>
+        <div><dt>Busco</dt><dd>Prácticas FCT, dual o puesto junior</dd></div>
+        <div><dt>Práctica</dt><dd><a href="/proyectos/#laboratorios">10 labs de Packet Tracer</a> y <a href="/proyectos/#seguridad">6 de ciberseguridad</a></dd></div>
+        <div><dt>Disponible</dt><dd><b>Desde marzo de 2027</b></dd></div>
+        <div><dt>Dónde</dt><dd>Madrid, presencial o híbrido</dd></div>
+        <div><dt>Estudios</dt><dd>2.º de ASIR en Digitech FP</dd></div>
+        <div><dt>Logro</dt><dd><a href="/proyectos/#p1">Finalista ASTI Robotics 2026</a></dd></div>
+        <div><dt>Idiomas</dt><dd>Inglés B2</dd></div>
+        <div><dt>Carnet</dt><dd>B</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -182,8 +184,8 @@ if(!v&&!location.hash&&matchMedia('(min-width:981px)').matches&&!matchMedia('(pr
 <footer><div class="wrap"><span>© 2026 Hugo González García · Madrid</span><span><a href="/apps/">Apps de práctica</a> · <a href="/herramientas/">Calculadora de subredes</a> · <a href="/privacidad/">Privacidad y aviso legal</a> · <a href="/privacidad/#cookies" data-cookies>Cookies</a> · HUGO-R1 · todas las interfaces up</span></div></footer>
 
 <script src="/subred.js?v=202612042350"></script>
-<script src="/mapa.js?v=202612232205"></script>
-<script src="/main.js?v=202612232130"></script>
+<script src="/mapa.js?v=202612240330"></script>
+<script src="/main.js?v=202612240330"></script>
 <script src="/cookies.js?v=202612151300"></script>
 <script>
 /* ---------- menú flotante, progreso y animaciones ---------- */
