@@ -33,7 +33,7 @@ var D={
  trayectoria:function(){return box(-54,-44,108,88,74,0,{izq:R(6,7,96,58,'hu')+rep(5,function(i){return R(10+i*18.4,11,15,50,'hoja')+L(15.5+i*18.4,52,i,i==4?'am':'')+R(13+i*18.4,16,9,2,'ln2');}),top:R(24,20,60,48,'ln')});},
  ayuda:function(){return box(-46,-36,92,74,16,0,{k:'calida',top:R(38,10,46,20,'pan')+R(43,16,26,3,'cy')+rep(12,function(i){return R(40+(i%3)*15,36+(i/3|0)*8.5,11,5.5,'hu');})})+box(-40,-34,20,70,11,20,{k:'claro'})+box(-40,-34,20,18,5,16)+box(-40,18,20,18,5,16);},
  apps:function(){return box(-56,-56,50,50,46,0,{k:'cian',top:R(12,12,26,26,'ln')})+box(6,-56,50,50,28,0,{top:R(12,12,26,26,'ln')})+box(-56,6,50,50,28,0,{top:R(12,12,26,26,'ln')})+box(6,6,50,50,64,0,{k:'ambar',izq:R(8,10,34,24,'hu')+L(13,15,1,'')+L(21,15,3,'am'),top:R(12,12,26,26,'ln')});},
- contacto:function(){return box(-44,-34,88,68,20,0,{izq:rep(4,function(i){return L(10+i*9,9,i,i==2?'am':'');})+R(52,7,26,8,'hu')})+box(-36,-26,6,6,62,20)+box(28,-26,6,6,62,20)+'<g class="ondas"><path d="M-22 -72a26 26 0 0 1 44 0"/><path d="M-36 -82a43 43 0 0 1 72 0"/><path d="M-50 -92a60 60 0 0 1 100 0"/></g>';}
+ contacto:function(){return box(-44,-34,88,68,20,0,{izq:rep(4,function(i){return L(10+i*9,9,i,i==2?'am':'');})+R(52,7,26,8,'hu')})+box(-36,-26,6,6,44,20)+box(28,-26,6,6,44,20)+'<g class="ondas"><path d="M-17 -58a20 20 0 0 1 34 0"/><path d="M-29 -66a35 35 0 0 1 58 0"/></g>';}
 };
 var N=[
  {id:'proyectos',v:'VLAN 30',t:'Proyectos',x:-1,y:-1,alto:200},{id:'habilidades',v:'VLAN 20',t:'Habilidades',x:0,y:-1,alto:100},{id:'sobre-mi',v:'VLAN 10',t:'Sobre mí',x:-1,y:0,alto:110},
@@ -48,10 +48,10 @@ function ruta(n){var x=n.x*S,y=n.y*S,o=22,p;
   else p=n.x===n.y?[[n.x*20,-n.y*-o*n.x*n.y],[n.x*S*.5,n.y*o],[n.x*S*.5,y],[x,y]]:[[n.x*20,n.y*o],[n.x*S*.5,n.y*o],[n.x*S*.5,y],[x,y]];
   return 'M'+p.map(function(q){return P(q[0],q[1]).map(function(v){return v.toFixed(1);}).join(' ');}).join('L');}
 var suelo='',G=62.5;for(var i=-22;i<=22;i++){var a=P(i*G,-22*G),b=P(i*G,22*G),c=P(-22*G,i*G),d=P(22*G,i*G);suelo+='M'+a+'L'+b+'M'+c+'L'+d;}
-var W=4*S*K+(movil?200:196),Y0=-S-(movil?282:205),H=2*S+(movil?415:325);
+var W=4*S*K+(movil?200:196),Y0=-S-(movil?282:262),H=2*S+(movil?415:382);
 svg.setAttribute('viewBox',[-W/2,Y0,W,H].join(' '));
 function equipo(n){var p=P(n.x*S,n.y*S);
-  return '<a class="eq" data-id="'+n.id+'" href="'+enlace(n.id)+'" aria-label="'+n.t+' ('+n.v+'). '+DESC[n.id]+'"><g transform="translate('+p.map(function(v){return v.toFixed(1);}).join(' ')+')"><ellipse class="toque" cx="0" cy="-20" rx="100" ry="82"/><g class="sube">'+D[n.id]()+'</g><text class="rot" x="'+(n.id==='habilidades'&&!movil?-20:0)+'" y="'+(movil?({proyectos:-246,habilidades:-158,'sobre-mi':-166,apps:92,consola:66}[n.id]||76):({apps:88,habilidades:76,'sobre-mi':74,consola:58}[n.id]||70))+'">'+n.t+'<tspan class="vl" x="'+(n.id==='habilidades'&&!movil?-20:0)+'" dy="1.2em">'+n.v+'</tspan></text></g></a>';}
+  return '<a class="eq" data-id="'+n.id+'" href="'+enlace(n.id)+'" aria-label="'+n.t+' ('+n.v+'). '+DESC[n.id]+'"><g transform="translate('+p.map(function(v){return v.toFixed(1);}).join(' ')+')"><ellipse class="toque" cx="0" cy="-20" rx="100" ry="82"/><g class="sube">'+D[n.id]()+'</g><text class="rot" x="0" y="'+(movil?({proyectos:-246,habilidades:-158,'sobre-mi':-166,apps:92,consola:66}[n.id]||76):({proyectos:-228,habilidades:-144,'sobre-mi':-152,apps:88,consola:58}[n.id]||70))+'">'+n.t+'<tspan class="vl" x="0" dy="1.2em">'+n.v+'</tspan></text></g></a>';}
 var antes=N.filter(function(n){return n.x+n.y<0||(n.x+n.y===0&&n.x>0);}),desp=N.filter(function(n){return antes.indexOf(n)<0;});
 svg.innerHTML='<g id="cam"><path class="suelo" d="'+suelo+'"/><g id="cables">'+N.map(function(n){return '<path class="cable" data-id="'+n.id+'" pathLength="1" d="'+ruta(n)+'"/><path class="vivo" data-id="'+n.id+'" pathLength="1" d="'+ruta(n)+'"/>';}).join('')+'</g><g id="paq"></g>'+antes.map(equipo).join('')+'<g class="eq" data-id="core">'+D.core()+'</g>'+desp.map(equipo).join('')+'</g>';
 var cam=svg.querySelector('#cam'),gp=svg.querySelector('#paq'),raiz=document.documentElement;
