@@ -901,34 +901,13 @@ table.addr tr:last-child td{border-bottom:0}
 #mapa .pk polygon{fill:#a6e4ff}#mapa .pk.am polygon{fill:#ffb547}
 @media (prefers-reduced-motion:no-preference){.up .l{animation:parp 1.7s steps(1) infinite}.up .cur{animation:parp 1.1s steps(1) infinite}@keyframes parp{0%{opacity:1}62%{opacity:.25}78%{opacity:1}}}
 #mapa .rot .vl{font:500 15px var(--mono);fill:#8fa0b6}#mapa .eq.foco .rot .vl{fill:#47c6ff}
-/* presentación */
-#intro{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .7s}
-.en-intro #intro{visibility:visible;transition:none}
-.en-intro{overflow:hidden}.en-intro .bar{transform:translateY(-140%)}
-.txt,.pie{transition:opacity .5s .15s}.en-intro .txt,.en-intro .pie{opacity:0;visibility:hidden;transition:none}
-.en-intro .hero{z-index:20}
-.en-intro #mapa .rot{opacity:0}#mapa .rot{transition:opacity .4s,fill .15s}
-#intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0f16 38%,rgba(10,15,22,.75) 46%,transparent 58%);opacity:0;transition:opacity .6s}.en-intro #intro::before{opacity:1}
-.cine{position:absolute;left:0;right:0;height:9vh;background:#000;transition:transform .7s cubic-bezier(.6,0,.2,1)}
-.cine.a{top:0;transform:translateY(-101%)}.cine.b{bottom:0;height:max(9vh,68px);transform:translateY(101%);display:flex;align-items:center;justify-content:flex-end;padding:0 max(18px,3vw);pointer-events:auto}
-.en-intro .cine{transform:none}
-.avance{position:absolute;left:0;right:0;top:0;height:3px;background:#1e2a3a}.avance i{display:block;height:100%;background:var(--cyan);transform:scaleX(0);transform-origin:left}
-#saltar{font:600 16px var(--body);color:#fff;background:none;border:1px solid #5a6e8c;border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer}#saltar:hover{border-color:#fff}
-.cap{position:absolute;left:max(20px,5vw);top:50%;width:min(46vw,760px);transform:translateY(-50%);margin:0;font:600 clamp(40px,5vw,88px)/1.02 var(--display);color:var(--fg);letter-spacing:-.01em}
-.cap .con{color:transparent;-webkit-text-stroke:2px var(--fg)}.cap .chi{display:block;font:500 .42em/1.3 var(--body);color:var(--cyan);margin-bottom:.35em;letter-spacing:0}
-.pal{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.12em .04em .14em 0;margin:-.12em 0 -.14em}
-.pal>span{display:inline-block;transform:translateY(125%);transition:transform .32s cubic-bezier(.16,.84,.3,1);transition-delay:calc(var(--n)*40ms)}
-.cap.on .pal>span{transform:none}.cap.ido .pal>span{transform:translateY(-125%);transition-duration:.14s;transition-delay:0s;transition-timing-function:ease-in}
 @media (max-width:980px){
  .hero{height:auto;max-height:none;min-height:0}.hero .wrap{flex-direction:column;align-items:stretch;height:auto;padding-block:0 28px;display:block}
  #mapa{position:relative;left:0;right:auto;top:auto;width:100%;height:auto;z-index:1}
  .txt{width:auto;padding-top:0;margin-top:0}.hero h1{font-size:clamp(46px,13.4vw,84px)}
  .pie{position:static;padding:4px 18px 18px;justify-content:space-between}#mapa .rot{font-size:27px}#mapa .rot .vl{font-size:23px}
- .cap{width:auto;right:20px;top:auto;bottom:calc(max(9vh,68px) + 5vh);transform:none;font-size:clamp(42px,12.4vw,84px)}
 }
 @media (max-width:600px){.hero .proofs{grid-template-columns:1fr}.hero-ctas .btn{width:100%;justify-content:center}#mapa-info{display:none}}
-/* la presentación es solo para ordenador */
-@media (max-width:980px){#intro{display:none!important}}
 @media (min-width:981px){
 .hero h1{font-size:clamp(44px,min(5.5vw,9.4vh),78px)}
 .hero-ctas{flex-wrap:nowrap;gap:10px}.hero-ctas .btn{padding:12px 14px;font-size:15px;white-space:nowrap;gap:8px}
@@ -938,8 +917,6 @@ table.addr tr:last-child td{border-bottom:0}
 @media (min-width:981px){.hero-ctas .btn{padding:12px 11px}.hero-ctas .btn svg{display:none}.hero-ctas .btn{font-size:14.5px}}
 @media (min-width:981px) and (max-width:1120px){.hero-ctas{flex-wrap:wrap}.hero{min-height:690px}.hero-ctas .btn{font-size:14px;padding:9px 10px}}
 
-/* sin animaciones en el sistema: presentación tranquila, solo con fundidos */
-.calma .cap .pal>span{transform:none!important}
 
 /* resumen: una sola ficha, como la salida de un comando */
 #resumen{padding-block:72px}

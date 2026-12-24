@@ -1,4 +1,4 @@
-/* Mapa isométrico de la portada + presentación tipo vídeo */
+/* Mapa isométrico de la portada */
 (function(){
 "use strict";
 var EN=document.documentElement.lang==='en';
@@ -79,35 +79,7 @@ function foco(id){activo=id;svg.classList.toggle('con-foco',!!id);ids.forEach(fu
   if(id){var n=N.filter(function(n){return n.id===id;})[0];info.innerHTML='<b>'+n.t+'</b> '+DESC[id];}else info.innerHTML=base;linea(id);}
 svg.querySelectorAll('a.eq').forEach(function(a){var id=a.dataset.id;a.addEventListener('mouseenter',function(){foco(id);});a.addEventListener('mouseleave',function(){foco(null);});a.addEventListener('focus',function(){foco(id);});a.addEventListener('blur',function(){foco(null);});});
 
-/* ---------- presentación ---------- */
-var intro=document.getElementById('intro'),caps=[].slice.call(intro.querySelectorAll('.cap')),barra=intro.querySelector('.avance i');
-caps.forEach(function(c){var n=0;(function w(e){[].slice.call(e.childNodes).forEach(function(x){if(x.nodeType===3){var f=document.createDocumentFragment();x.nodeValue.split(/(\s+)/).forEach(function(s){if(!s.trim()){f.appendChild(document.createTextNode(s));return;}var o=document.createElement('span'),i=document.createElement('span');o.className='pal';i.textContent=s;i.style.setProperty('--n',n++);o.appendChild(i);f.appendChild(o);});e.replaceChild(f,x);}else w(x);});})(c);});
-var FIN=4500;
-/* [instante, equipo al que mira la cámara, zoom] */
-var CAM=[[0,'core',4.4],[2300,'core',3.4],[FIN,null,1]];
-var LUZ={core:60,proyectos:2300,habilidades:2480,'sobre-mi':2660,ayuda:2840,contacto:3020,trayectoria:3200,consola:3380,apps:3560};
-function centro(id){if(!id||id==='core')return [0,-20];var n=N.filter(function(n){return n.id===id;})[0],p=P(n.x*S,n.y*S);return [p[0],p[1]-(id==='proyectos'?70:25)];}
-function mira(){var m=svg.getScreenCTM();if(!m)return [0,0];var p=svg.createSVGPoint();p.x=innerWidth*(movil?.5:.755);p.y=innerHeight*(movil?.36:.5);p=p.matrixTransform(m.inverse());return [p.x,p.y];}
-var T=mira(),enMarcha=false,t0=0,calma=false; /* calma: sin movimiento de cámara, solo fundidos */
-function suave(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
-function pinta(t){
-  var i=0;while(i<CAM.length-2&&t>=CAM[i+1][0])i++;var A=CAM[i],B=CAM[i+1],r=Math.max(0,Math.min(1,(t-A[0])/(B[0]-A[0]))),u=A[1]===B[1]?r:suave(r);
-  var a=centro(A[1]),b=B[1]?centro(B[1]):[0,0],z=Math.exp(Math.log(A[2])+(Math.log(B[2])-Math.log(A[2]))*u);
-  var ax=T[0]-A[2]*a[0],ay=T[1]-A[2]*a[1];
-  /* se interpola el punto mirado y el lugar de la pantalla donde queda */
-  var fx=a[0]+(b[0]-a[0])*u,fy=a[1]+(b[1]-a[1])*u,tx=B[1]?T[0]:T[0]*(1-u),ty=B[1]?T[1]:T[1]*(1-u);
-  if(calma)cam.removeAttribute('transform');else cam.setAttribute('transform','translate('+(tx-z*fx).toFixed(2)+' '+(ty-z*fy).toFixed(2)+') scale('+z.toFixed(4)+')');
-  Object.keys(LUZ).forEach(function(k){arriba(k,t>=LUZ[k]);});
-  caps.forEach(function(c){c.classList.toggle('on',t>=+c.dataset.de&&t<+c.dataset.a);c.classList.toggle('ido',t>=+c.dataset.a);var v=(t-c.dataset.de)/250,w=(c.dataset.a-t)/200;c.style.opacity=calma?Math.max(0,Math.min(1,v,w)):'';});
-  barra.style.transform='scaleX('+Math.min(1,t/FIN)+')';}
-function acaba(){enMarcha=false;pinta(FIN);cam.removeAttribute('transform');caps.forEach(function(c){c.classList.remove('on');c.classList.add('ido');});
-  raiz.classList.remove('en-intro','calma');raiz.classList.add('intro-fin','intro-lista');intro.setAttribute('aria-hidden','true');intro.inert=true;}
-function paso(ts){if(!enMarcha)return;var t=Math.max(0,ts-t0);if(t>=FIN){acaba();return;}pinta(t);requestAnimationFrame(paso);}
-function empieza(){scrollTo(0,0);raiz.classList.remove('intro-fin');raiz.classList.toggle('calma',calma);raiz.classList.add('en-intro','intro-lista');intro.inert=false;intro.removeAttribute('aria-hidden');T=mira();t0=performance.now();enMarcha=true;foco(null);pinta(0);requestAnimationFrame(paso);}
-document.getElementById('saltar').addEventListener('click',acaba);
-addEventListener('keydown',function(e){if(e.key==='Escape'&&enMarcha)acaba();});
-addEventListener('resize',function(){if(enMarcha)T=mira();});
-if(!movil&&raiz.classList.contains('en-intro')){calma=reduce;empieza();}else acaba();
+['core'].concat(ids).forEach(function(i){arriba(i,true);});
 /* en la portada el mapa hace de menú: los enlaces de la barra aparecen al dejar atrás el mapa */
 new IntersectionObserver(function(e){raiz.classList.toggle('sobre-mapa',e[e.length-1].intersectionRatio>.35);},{threshold:[0,.35,.5]}).observe(document.getElementById('inicio'));
 })();
